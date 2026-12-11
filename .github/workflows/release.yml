@@ -1,0 +1,92 @@
+# Publishing a GitHub release tagged vX.Y.Z builds the signed APK and attaches it, together with
+# update.json, to that release. Installed copies of Siraq read update.json from the latest
+# release and offer the update in the app.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   SIRAQ_KEYSTORE_BASE64     the release keystore, base64-encoded (never commit the .jks)
+#   SIRAQ_KEYSTORE_PASSWORD   SIRAQ_KEY_ALIAS   SIRAQ_KEY_PASSWORD
+#   SUPABASE_URL   SUPABASE_PUBLISHABLE_KEY   GOOGLE_WEB_CLIENT_ID   (same values as your .env)
+name: Release APK
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event.release.tag_name }}
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Check the tag and the signing key
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          KEYSTORE_B64: ${{ secrets.SIRAQ_KEYSTORE_BASE64 }}
+        run: |
+          # The tag must be vMAJOR.MINOR.PATCH: the app derives its version code from it.
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Tag '$TAG' must look like v1.2.3"; exit 1; }
+          # Unsigned (or differently signed) APKs can't update an installed copy, so stop here.
+          [ -n "$KEYSTORE_B64" ] || { echo "::error::Secret SIRAQ_KEYSTORE_BASE64 is missing"; exit 1; }
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/siraq-release.jks"
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+
+      - name: Build the release APK
+        env:
+          SIRAQ_KEYSTORE_FILE: ${{ runner.temp }}/siraq-release.jks
+          SIRAQ_KEYSTORE_PASSWORD: ${{ secrets.SIRAQ_KEYSTORE_PASSWORD }}
+          SIRAQ_KEY_ALIAS: ${{ secrets.SIRAQ_KEY_ALIAS }}
+          SIRAQ_KEY_PASSWORD: ${{ secrets.SIRAQ_KEY_PASSWORD }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+        run: ./gradlew --no-daemon :app:assembleRelease -PappVersion="$VERSION"
+
+      - name: Write update.json
+        env:
+          NOTES: ${{ github.event.release.body }}
+          TAG: ${{ github.event.release.tag_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          APK="siraq-$VERSION.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$APK"
+          # Refuse to publish an APK that isn't signed.
+          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner verify "$APK"
+          python3 - "$APK" <<'PY'
+          import hashlib, json, os, sys
+          apk = sys.argv[1]
+          version = os.environ["VERSION"]
+          major, minor, patch = (int(p) for p in version.split("."))
+          info = {
+              "versionCode": major * 10000 + minor * 100 + patch,
+              "versionName": version,
+              "url": f"https://github.com/{os.environ['REPO']}/releases/download/{os.environ['TAG']}/{apk}",
+              "sha256": hashlib.sha256(open(apk, "rb").read()).hexdigest(),
+              "size": os.path.getsize(apk),
+              "notes": os.environ.get("NOTES", "").strip(),
+          }
+          json.dump(info, open("update.json", "w"), ensure_ascii=False, indent=1)
+          print(json.dumps({k: v for k, v in info.items() if k != "notes"}, indent=1))
+          PY
+          echo "APK=$APK" >> "$GITHUB_ENV"
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "$APK" update.json --clobber

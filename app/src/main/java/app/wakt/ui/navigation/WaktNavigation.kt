@@ -300,6 +300,8 @@ fun WaktNavigation(
         )
 
         app.wakt.ui.tour.TourOverlay(tour, onFinish = onTourSeen)
+        // A new version waits until the tour is over.
+        app.wakt.ui.update.UpdateHost(suppressed = tour.active)
 
         if (!showDeedSheet) XpCelebrationHost(xpEvents.flow, Modifier.align(Alignment.TopCenter).statusBarsPadding())
 

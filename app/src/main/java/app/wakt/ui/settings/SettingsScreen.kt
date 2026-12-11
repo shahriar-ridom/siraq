@@ -204,6 +204,7 @@ fun SettingsScreen(onBack: () -> Unit, onReplayTour: () -> Unit = {}, vm: Settin
             Group(
                 stringResource(R.string.help_section),
                 { NavRow(stringResource(R.string.tour_replay), stringResource(R.string.tour_replay_body), onClick = onReplayTour) },
+                { UpdateRow() },
             )
 
             var showBadges by rememberSaveable { mutableStateOf(false) }
@@ -365,6 +366,23 @@ private fun Group(title: String, vararg rows: (@Composable () -> Unit)?) {
             Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceContainer) { row() }
         }
     }
+}
+
+/** The installed version, and a check for a newer one (found versions open in the update dialog). */
+@Composable
+private fun UpdateRow(vm: app.wakt.ui.update.UpdateViewModel = androidx.hilt.navigation.compose.hiltViewModel()) {
+    val manual by vm.manual.collectAsStateWithLifecycle()
+    val version = stringResource(R.string.update_current, BuildConfig.VERSION_NAME)
+    if (!vm.enabled) { NavRow(stringResource(R.string.update_check), version, onClick = {}); return }
+    NavRow(
+        stringResource(R.string.update_check),
+        when (manual) {
+            app.wakt.ui.update.ManualCheck.CHECKING -> stringResource(R.string.update_checking)
+            app.wakt.ui.update.ManualCheck.LATEST -> stringResource(R.string.update_latest, BuildConfig.VERSION_NAME)
+            else -> version
+        },
+        onClick = vm::checkNow,
+    )
 }
 
 @Composable

@@ -79,6 +79,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.colorResource
+import androidx.compose.foundation.Image
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -427,14 +430,13 @@ private fun StepTitle(title: Int, body: Int) {
 /** A crescent in a lattice medallion: the app's emblem for the welcome step. */
 @Composable
 private fun Emblem(modifier: Modifier) {
-    val scheme = MaterialTheme.colorScheme
+    // The mark on its own paper colour, as on the launcher icon: its deep green needs a light
+    // ground to read in dark mode too.
     Box(
-        modifier.size(128.dp).clip(CircleShape)
-            .background(scheme.surfaceContainerHigh)
-            .girihLattice(scheme.primary.copy(alpha = 0.12f), cell = 22.dp),
+        modifier.size(128.dp).clip(CircleShape).background(colorResource(R.color.wakt_launcher_bg)),
         contentAlignment = Alignment.Center,
     ) {
-        MoonPhase(day = 4, color = WaktTheme.colors.gold, size = 64.dp)
+        Image(painterResource(R.drawable.siraq_mark), contentDescription = null, modifier = Modifier.size(84.dp))
     }
 }
 

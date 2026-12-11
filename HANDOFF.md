@@ -308,3 +308,11 @@ In priority order. The first two groups close gaps in what's already built; the 
 - Gate: `prefs.onboarded`. `settleOnboarding()` runs once at startup: installs from before onboarding (they already have a location) count as onboarded; they get the tour once (`tourSeen`).
 - `ui/tour/Tour.kt`: spotlight tour, 12 steps across Today/Quran/Dhikr/Journey/Settings. Mark elements with `Modifier.tourTarget(TourSpot.X)`; steps whose element isn't on screen (no location yet, daytime) are skipped via `TourState.skipCurrent()`. Replay: Settings → Help → Take the tour.
 - Test a fresh first run safely: `./gradlew :app:assembleDebug -Psandbox`, install, `adb shell pm clear app.wakt.sandbox`.
+
+## New logo + in-app updates from GitHub releases (2026-12-12)
+- Icon: the Siraq mark (green/gold) on paper `#F6F4EC`. Raster foreground/monochrome in `mipmap-*dpi`, notification icon `drawable-*dpi/ic_stat_wakt.png`, full mark `drawable-nodpi/siraq_mark.png` (onboarding emblem, update dialog). Old vector icons removed.
+- Versioning: `-PappVersion=1.2.3` → versionName 1.2.3, versionCode 10203 (default 0.1.0 → 100).
+- Release signing: `SIRAQ_KEYSTORE_FILE/_PASSWORD`, `SIRAQ_KEY_ALIAS/_PASSWORD` (env/.env). Keystore lives outside the repo; release SHA-1 46:8E:3F:0F:0C:91:DD:08:86:56:91:77:43:AB:84:2A:E6:53:F3:3D (add it as an Android OAuth client for app.wakt, or Google sign-in fails in release builds).
+- Updates: `data/update/UpdateRepository.kt` reads `releases/latest/download/update.json` (not the GitHub API: 60 req/h per IP), downloads the APK with progress, checks SHA-256, installs via PackageInstaller; `UpdateInstallReceiver` gets the result, `UpdatedReceiver` (MY_PACKAGE_REPLACED) posts "updated". UI: `ui/update/UpdateHost.kt` (dialog, auto-check every 6 h, "Later" = 24 h) and Settings → Help → Check for updates. Only release builds check (`UPDATES_ENABLED`); a debug build checks only with `UPDATE_URL` set (local test feed).
+- CI: `.github/workflows/release.yml` — publish a release tagged vX.Y.Z → builds, verifies signature, attaches `siraq-X.Y.Z.apk` + `update.json`. Needs the repo secrets listed at the top of the workflow.
+- Local test of the whole flow: serve update.json + APK on 127.0.0.1:8765, `adb reverse tcp:8765 tcp:8765`, build sandbox with `UPDATE_URL=http://127.0.0.1:8765/update.json` and different `-PappVersion`s.

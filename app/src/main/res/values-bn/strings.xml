@@ -1034,4 +1034,30 @@
     <string name="setup_location_off">এই ফোনে লোকেশন বন্ধ আছে। নামাজের সময় হিসাব করতে চালু করুন।</string>
     <string name="setup_turn_on">চালু করুন</string>
     <string name="setup_retry">আবার চেষ্টা</string>
+    <!-- Updates -->
+    <string name="update_title">আপডেট এসেছে</string>
+    <string name="update_version">%1$s → %2$s</string>
+    <string name="update_whats_new">নতুন কী আছে</string>
+    <string name="update_now">আপডেট করুন</string>
+    <string name="update_later">পরে</string>
+    <string name="update_cancel">বাতিল</string>
+    <string name="update_retry">আবার চেষ্টা</string>
+    <string name="update_downloading">ডাউনলোড হচ্ছে… %1$d%%</string>
+    <string name="update_downloading_plain">ডাউনলোড হচ্ছে…</string>
+    <string name="update_ready_body">ডাউনলোড হয়েছে। এখন ইনস্টল করুন; অ্যাপটি কিছুক্ষণের জন্য বন্ধ হবে।</string>
+    <string name="update_permission_body">এখান থেকেই আপডেট ইনস্টল করতে Android একবার Siraq-কে অনুমতি দিতে বলে। \"এই উৎস থেকে অনুমতি দিন\" চালু করে ফিরে আসুন।</string>
+    <string name="update_allow">অনুমতি দিন</string>
+    <string name="update_install">ইনস্টল করুন</string>
+    <string name="update_installing">ইনস্টল হচ্ছে…</string>
+    <string name="update_failed_download">ডাউনলোড শেষ হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="update_failed_corrupt">ডাউনলোডটি ক্ষতিগ্রস্ত ছিল, তাই ইনস্টল করা হয়নি। আবার চেষ্টা করুন।</string>
+    <string name="update_failed_install">Android আপডেটটি ইনস্টল করতে পারেনি। আবার চেষ্টা করুন।</string>
+    <string name="update_check">আপডেট আছে কি না দেখুন</string>
+    <string name="update_current">সংস্করণ %1$s</string>
+    <string name="update_checking">দেখা হচ্ছে…</string>
+    <string name="update_latest">সংস্করণ %1$s · সর্বশেষ</string>
+    <string name="update_done">Siraq %1$s-এ আপডেট হয়েছে</string>
+    <string name="update_done_body">খুলতে চাপুন।</string>
+    <string name="ch_updates">অ্যাপ আপডেট</string>
+    <string name="ch_updates_desc">নতুন সংস্করণ ইনস্টল হলে।</string>
 </resources>

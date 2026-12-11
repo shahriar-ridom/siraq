@@ -830,4 +830,30 @@
     <string name="setup_location_off">Location is turned off on this phone. Turn it on to work out prayer times.</string>
     <string name="setup_turn_on">Turn on</string>
     <string name="setup_retry">Try again</string>
+    <!-- Updates -->
+    <string name="update_title">Update available</string>
+    <string name="update_version">%1$s → %2$s</string>
+    <string name="update_whats_new">What\'s new</string>
+    <string name="update_now">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_cancel">Cancel</string>
+    <string name="update_retry">Try again</string>
+    <string name="update_downloading">Downloading… %1$d%%</string>
+    <string name="update_downloading_plain">Downloading…</string>
+    <string name="update_ready_body">Downloaded. Install it now; the app will close for a moment.</string>
+    <string name="update_permission_body">To install updates right here, Android asks you to allow Siraq once. Turn on \"Allow from this source\", then come back.</string>
+    <string name="update_allow">Allow</string>
+    <string name="update_install">Install</string>
+    <string name="update_installing">Installing…</string>
+    <string name="update_failed_download">The download didn\'t finish. Check your connection and try again.</string>
+    <string name="update_failed_corrupt">The download was damaged, so it wasn\'t installed. Try again.</string>
+    <string name="update_failed_install">Android couldn\'t install the update. Try again.</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_current">Version %1$s</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_latest">Version %1$s · up to date</string>
+    <string name="update_done">Siraq updated to %1$s</string>
+    <string name="update_done_body">Tap to open.</string>
+    <string name="ch_updates">App updates</string>
+    <string name="ch_updates_desc">When a new version has been installed.</string>
 </resources>
