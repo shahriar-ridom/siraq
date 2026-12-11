@@ -1,0 +1,1037 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">চলতি ওয়াক্ত, এক ট্যাপে চেক-ইন, আর গত কয়েক সপ্তাহের নামাজ</string>
+
+    <string name="nav_today">আজ</string>
+    <string name="nav_squads">স্কোয়াড</string>
+    <string name="nav_deeds">আমল</string>
+    <string name="cd_log_deed">আমল লিখুন</string>
+    <string name="settings">সেটিংস</string>
+    <string name="back">ফিরে যান</string>
+
+    <string name="prayer_fajr">ফজর</string>
+    <string name="prayer_dhuhr">যোহর</string>
+    <string name="prayer_asr">আসর</string>
+    <string name="prayer_maghrib">মাগরিব</string>
+    <string name="prayer_isha">ইশা</string>
+
+    <string name="tier_salik">সালিক</string>
+    <string name="tier_murabit">মুরাবিত</string>
+    <string name="tier_musalli">মুসাল্লি</string>
+    <string name="tier_muhsin">মুহসিন</string>
+    <string name="tier_sabiqun">সাবিকুন</string>
+    <string name="tier_muttaqi">মুত্তাকি</string>
+    <string name="tier_meaning_salik">অন্বেষী</string>
+    <string name="tier_meaning_murabit">অবিচল</string>
+    <string name="tier_meaning_musalli">সালাত প্রতিষ্ঠাকারী</string>
+    <string name="tier_meaning_muhsin">ইহসানের সাধক</string>
+    <string name="tier_meaning_sabiqun">অগ্রগামী</string>
+    <string name="tier_meaning_muttaqi">আল্লাহভীরু</string>
+    <string name="tier_desc_salik">পথে প্রথম পা; প্রতিদিনের পাঁচ ওয়াক্তের ভিত গড়া।</string>
+    <string name="tier_desc_murabit">নামাজের সময় আগলে রাখা, ধারাবাহিকতা ভাঙতে না দেওয়া।</string>
+    <string name="tier_desc_musalli">নিয়মিত পাঁচ ওয়াক্ত সালাত, সঙ্গে সুন্নাত ও প্রতিদিনের জিকির।</string>
+    <string name="tier_desc_muhsin">নিষ্ঠাপূর্ণ ইবাদত (ইহসান), কুরআন ও সদকা।</string>
+    <string name="tier_desc_sabiqun">নেক আমলে এগিয়ে থাকা, স্কোয়াডের ধারাবাহিকতায় নেতৃত্ব।</string>
+    <string name="tier_desc_muttaqi">মৌসুমের সর্বোচ্চ সাফল্য। মর্যাদার ব্যাজ অর্জিত।</string>
+    <string name="rank_up">র‍্যাংক বেড়েছে</string>
+
+    <string-array name="hijri_months">
+        <item>মুহাররম</item>
+        <item>সফর</item>
+        <item>রবিউল আউয়াল</item>
+        <item>রবিউস সানি</item>
+        <item>জমাদিউল আউয়াল</item>
+        <item>জমাদিউস সানি</item>
+        <item>রজব</item>
+        <item>শাবান</item>
+        <item>রমজান</item>
+        <item>শাওয়াল</item>
+        <item>জিলকদ</item>
+        <item>জিলহজ</item>
+    </string-array>
+    <string name="hijri_date">%1$d %2$s %3$d হিজরি</string>
+    <string name="season_label">%1$s %2$d হিজরি</string>
+
+    <string name="home_year_title">আপনার নামাজের বছর</string>
+    <string name="home_setup_location_title">আপনার লোকেশন দিন</string>
+    <string name="home_setup_notif_title">ওয়াক্তের রিমাইন্ডার চালু করুন</string>
+    <string name="home_setup_location_body">"নামাজের সময় আপনার আনুমানিক লোকেশন থেকে ফোনেই হিসাব করা হয়। "</string>
+    <string name="home_setup_notif_body">নোটিফিকেশনের অনুমতি দিন, যাতে প্রতিটি ওয়াক্ত শুরু হলে এবং শেষ হওয়ার আগে মনে করিয়ে দিতে পারি।</string>
+    <string name="allow">অনুমতি দিন</string>
+    <string name="hero_logged">%1$s, আদায় হয়েছে</string>
+    <string name="hero_wakt">%1$s-এর ওয়াক্ত</string>
+    <string name="hero_left_ends">বাকি, শেষ হবে %1$s-এ</string>
+    <string name="action_prayed_xp">আদায় +১০০</string>
+    <string name="action_on_time_xp">সময়মতো +১৫০</string>
+    <string name="hero_prayed_on_time">সময়মতো আদায় হয়েছে। আল্লাহ কবুল করুন।</string>
+    <string name="hero_prayed">আদায় হয়েছে। আল্লাহ কবুল করুন।</string>
+    <string name="hero_begins_in">%1$s শুরু হতে বাকি</string>
+    <string name="no_wakt_now">এখন কোনো ওয়াক্ত নেই</string>
+    <string name="at_time">%1$s-এ</string>
+    <string name="xp_amount">%1$,d হাসানাহ</string>
+    <string name="xp_delta">%1$+d হাসানাহ</string>
+    <string name="xp_plus">+%1$d হাসানাহ</string>
+    <string name="n_xp_line">%1$+d হাসানাহ%2$s</string>
+    <string name="menu_prayed">আদায় করেছি  +১০০ হাসানাহ</string>
+    <string name="menu_on_time">সময়মতো / জামাতে  +১৫০ হাসানাহ</string>
+    <string name="menu_not_prayed">এখনো আদায় করিনি</string>
+    <string name="streak_fard">ফরজ স্ট্রিক</string>
+    <string name="streak_fard_caption">প্রতিদিন ৫/৫</string>
+    <string name="streak_ibadah">ইবাদত স্ট্রিক</string>
+    <string name="streak_ibadah_caption">যেকোনো নামাজ বা আমল</string>
+    <string name="frozen">স্থগিত</string>
+    <string name="frozen_caption">অব্যাহতির সময় স্থগিত</string>
+    <string name="verse_4_103">নিশ্চয়ই নির্ধারিত সময়ে নামাজ আদায় করা মুমিনদের জন্য ফরজ। (সূরা আন-নিসা ৪:১০৩)</string>
+
+    <string name="day_excused">অব্যাহতির দিন: স্ট্রিক স্থগিত ছিল</string>
+    <string name="status_not_logged">লেখা হয়নি</string>
+    <string name="status_prayed">আদায় হয়েছে</string>
+    <string name="status_on_time">সময়মতো / জামাতে</string>
+    <string name="no_deeds_logged">কোনো আমল লেখা হয়নি</string>
+
+    <string name="dow_mon">সোম</string>
+    <string name="dow_wed">বুধ</string>
+    <string name="dow_fri">শুক্র</string>
+    <string name="cd_heatmap">গত ৫২ সপ্তাহের নামাজের হিটম্যাপ</string>
+    <string name="less">কম</string>
+    <string name="more">বেশি</string>
+    <string name="cd_last_7">গত ৭ দিন: %1$s</string>
+    <string name="cd_moon">চাঁদ, হিজরি মাসের %1$d তারিখ</string>
+    <string name="cd_prayed">আদায় হয়েছে</string>
+    <string name="cd_prayed_on_time">সময়মতো আদায় হয়েছে</string>
+
+    <string name="mult_active">১.৫x গুণক চালু</string>
+    <string name="mult_locked">১.৫x গুণক বন্ধ</string>
+    <string name="mult_active_body">পাঁচ ওয়াক্ত ফরজ সম্পন্ন: আজ প্রতিটি আমলে ১.৫ গুণ হাসানাহ।</string>
+    <string name="mult_locked_body">%1$d/৫ ফরজ লেখা হয়েছে। পাঁচটিই সম্পন্ন করলে আজকের প্রতিটি আমলের হাসানাহ বাড়বে।</string>
+    <string name="mult_badge">১.৫x</string>
+    <string name="daily_cap_reached">আজকের সীমা পূর্ণ</string>
+    <string name="log_good_deed">আমল লিখুন</string>
+    <string name="open_deeds">আমল ও কোয়েস্ট খুলুন</string>
+    <string name="deeds_title">আমল ও কোয়েস্ট</string>
+    <string name="deed_xp_today">আজকের আমলের হাসানাহ: %1$,d</string>
+    <string name="daily_quests">দৈনিক কোয়েস্ট</string>
+    <string name="logged_today">আজ লেখা হয়েছে</string>
+    <string name="n_pages_suffix">" · %1$d পৃষ্ঠা"</string>
+    <string name="remove">মুছুন</string>
+    <string name="custom_placeholder">অসুস্থ বন্ধুকে দেখতে গিয়েছি…</string>
+    <string name="add">যোগ করুন</string>
+    <string name="earn_xp_today">আজ %1$d/%2$d বার হাসানাহ মিলবে</string>
+    <string name="deed_sunnah">সুন্নতে মুয়াক্কাদা</string>
+    <string name="deed_tahajjud">তাহাজ্জুদ / বিতর</string>
+    <string name="deed_quran">কুরআন তিলাওয়াত</string>
+    <string name="deed_adhkar">সকাল-সন্ধ্যার জিকির</string>
+    <string name="deed_sadaqah">সদকা</string>
+    <string name="deed_fast">নফল রোজা</string>
+    <string name="deed_custom">নিজের আমল</string>
+    <string name="deed_short_sunnah">সুন্নত</string>
+    <string name="deed_short_tahajjud">তাহাজ্জুদ</string>
+    <string name="deed_short_quran">কুরআন</string>
+    <string name="deed_short_adhkar">জিকির</string>
+    <string name="deed_short_sadaqah">সদকা</string>
+    <string name="deed_short_fast">রোজা</string>
+    <string name="deed_short_custom">অন্যান্য</string>
+    <string name="progress_pages">%1$d/%2$d পৃষ্ঠা</string>
+    <string name="progress_prayers">%1$d/%2$d নামাজ</string>
+    <string name="progress_sessions">%1$d/%2$d বার</string>
+
+    <string name="squads_title">স্কোয়াড ও র‍্যাংক</string>
+    <string name="cd_refresh_squads">স্কোয়াড রিফ্রেশ করুন</string>
+    <string name="cd_create_or_join">স্কোয়াড তৈরি করুন বা যোগ দিন</string>
+    <string name="invite_text">Wakt-এ আমার স্কোয়াড \"%1$s\"-এ যোগ দিন, যাতে আমরা একে অপরকে নামাজের কথা মনে করিয়ে দিতে পারি।\nইনভাইট কোড: %2$s\nwakt://join/%2$s</string>
+    <string name="share_invite">ইনভাইট শেয়ার করুন</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+    <string name="season">সিজন</string>
+    <string name="lifetime">সারাজীবন</string>
+    <string name="lifetime_prestige">সারাজীবনের মর্যাদা</string>
+    <string name="highest_rank">সর্বোচ্চ র‍্যাংকে পৌঁছেছেন</string>
+    <string name="xp_to_next">%2$s হতে আর %1$,d হাসানাহ</string>
+    <string name="coop_goal">এই সপ্তাহের যৌথ লক্ষ্য</string>
+    <string name="goal_progress">%2$d-এর মধ্যে %1$d</string>
+    <string name="code_label">কোড %1$s</string>
+    <string name="leave">ছেড়ে দিন</string>
+    <string name="invite">আমন্ত্রণ</string>
+    <string name="leave_title">%1$s ছেড়ে দেবেন?</string>
+    <string name="leave_body">আপনি এই স্কোয়াড আর দেখবেন না, এবং এর সদস্যরাও আপনার অগ্রগতি দেখবে না। কোড %1$s দিয়ে আবার যোগ দিতে পারবেন।</string>
+    <string name="leave_squad">স্কোয়াড ছাড়ুন</string>
+    <string name="stay">থাকুন</string>
+    <string name="member_you">%1$s (আপনি)</string>
+    <string name="cd_nudged_for">%1$s-এর জন্য মনে করানো হয়েছে</string>
+    <string name="cd_remind_member">%1$s-কে %2$s-এর কথা মনে করিয়ে দিন</string>
+    <string name="squads_empty_title">দূরে থেকেও একসাথে নামাজ</string>
+    <string name="squads_empty_body">স্কোয়াড হলো সর্বোচ্চ ১৫ জন বন্ধু বা পরিবারের সদস্যের একটি ব্যক্তিগত দল। আপনারা একে অপরের সপ্তাহ দেখতে পাবেন, আর ওয়াক্ত শেষ হওয়ার আগে আলতো করে মনে করিয়ে দিতে পারবেন।</string>
+    <string name="squads_unconfigured">স্কোয়াডের জন্য Wakt সার্ভার দরকার, কিন্তু এই বিল্ডে তা সেট করা নেই। .env (বা local.properties)-এ SUPABASE_URL ও SUPABASE_PUBLISHABLE_KEY দিয়ে আবার বিল্ড করুন।</string>
+    <string name="join_with_code">কোড দিয়ে যোগ দিন</string>
+    <string name="create_squad">স্কোয়াড তৈরি করুন</string>
+    <string name="create">তৈরি করুন</string>
+    <string name="join">যোগ দিন</string>
+    <string name="your_name">আপনার নাম</string>
+    <string name="your_name_help">স্কোয়াডের সদস্যরা আপনার অগ্রগতির পাশে এই নাম দেখবে।</string>
+    <string name="invite_code">ইনভাইট কোড</string>
+    <string name="invite_code_help">৮ অক্ষরের কোড, অথবা পুরো ইনভাইট মেসেজটি পেস্ট করুন।</string>
+    <string name="squad_name">স্কোয়াডের নাম</string>
+    <string name="squad_name_placeholder">মসজিদের বন্ধুরা</string>
+    <string name="weekly_goal">সাপ্তাহিক লক্ষ্য</string>
+    <string name="goal_fajr_option">সবাই ফজর পড়বে</string>
+    <string name="goal_quran_option">কুরআনের ৩০০ পৃষ্ঠা</string>
+    <string name="join_squad">স্কোয়াডে যোগ দিন</string>
+    <string name="err_name">স্কোয়াডের সদস্যরা যে নাম দেখবে, সেটি লিখুন।</string>
+    <string name="err_squad_name">স্কোয়াডের একটি নাম দিন।</string>
+    <string name="err_code">ইনভাইট কোড ৮টি অক্ষর ও সংখ্যা, যেমন 37CD006D।</string>
+    <string name="err_no_squad">এই কোডের কোনো স্কোয়াড নেই। যিনি আমন্ত্রণ জানিয়েছেন, তাঁর কাছ থেকে কোডটি মিলিয়ে নিন।</string>
+    <string name="err_full">এই স্কোয়াডে ইতিমধ্যে ১৫ জন সদস্য আছেন।</string>
+    <string name="err_network">স্কোয়াড সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট সংযোগ দেখুন।</string>
+    <string name="err_rejected">সার্ভার অনুরোধটি গ্রহণ করেনি।</string>
+    <string name="goal_quran_title">সম্মিলিতভাবে কুরআনের %1$d পৃষ্ঠা</string>
+    <string name="goal_fajr_title" formatted="false">স্কোয়াডের ১০০% ফজর সপ্তাহ</string>
+    <string name="friend">বন্ধু</string>
+    <string name="a_squadmate">একজন সদস্য</string>
+
+    <string name="location">লোকেশন</string>
+    <string name="not_set">সেট করা নেই</string>
+    <string name="use_current_location">বর্তমান লোকেশন ব্যবহার করুন</string>
+    <string name="prayer_times">নামাজের সময়</string>
+    <string name="calc_method">হিসাবের পদ্ধতি</string>
+    <string name="method_ifb">ইফাবা</string>
+    <string name="method_karachi">করাচি</string>
+    <string name="method_mwl">MWL</string>
+    <string name="method_ifb_full">ইসলামিক ফাউন্ডেশন বাংলাদেশ</string>
+    <string name="method_karachi_full">করাচি (UIS)</string>
+    <string name="method_mwl_full">মুসলিম ওয়ার্ল্ড লীগ</string>
+    <string name="madhab_hanafi">হানাফি</string>
+    <string name="madhab_shafi">শাফেয়ি</string>
+    <string name="reminders">রিমাইন্ডার</string>
+    <string name="nudge_minutes">ওয়াক্ত শেষের %1$d মিনিট আগে সতর্কবার্তা</string>
+    <string name="perm_notifications">নোটিফিকেশন</string>
+    <string name="perm_exact">নির্ভুল অ্যালার্ম</string>
+    <string name="perm_live">লাইভ আপডেট</string>
+    <string name="allow_notifications">নোটিফিকেশনের অনুমতি দিন</string>
+    <string name="allow_exact">নির্ভুল অ্যালার্মের অনুমতি দিন</string>
+    <string name="allowed">চালু</string>
+    <string name="off">বন্ধ</string>
+    <string name="excused_section">অব্যাহতি / সফর মোড</string>
+    <string name="freeze_streaks">স্ট্রিক স্থগিত রাখুন</string>
+    <string name="freeze_streaks_body">এটি চালু থাকলে স্ট্রিক না ভেঙে থেমে থাকবে।</string>
+    <string name="silence_excused">অব্যাহতির সময় রিমাইন্ডার বন্ধ রাখুন</string>
+    <string name="appearance">থিম</string>
+    <string name="theme_system">সিস্টেম</string>
+    <string name="theme_light">লাইট</string>
+    <string name="theme_dark">ডার্ক</string>
+    <string name="wallpaper_colors">ওয়ালপেপারের রং</string>
+    <string name="wallpaper_colors_body">ওয়ালপেপার থেকে Material You রং ব্যবহার করুন (Android 12+)।</string>
+    <string name="language">ভাষা</string>
+    <string name="language_system">সিস্টেম</string>
+    <string name="location_failed">লোকেশন পাওয়া যায়নি। ফোনের লোকেশন চালু আছে কিনা দেখুন।</string>
+    <string name="location_updated">লোকেশন আপডেট হয়েছে</string>
+
+    <string name="ch_start">ওয়াক্ত শুরু</string>
+    <string name="ch_start_desc">প্রতিটি নামাজের সময় শুরু হলে একটি সুর</string>
+    <string name="ch_nudge">ওয়াক্ত শেষ হয়ে আসছে</string>
+    <string name="ch_nudge_desc">নামাজ লেখা না হলে ওয়াক্ত শেষের আগে একটি রিমাইন্ডার</string>
+    <string name="ch_ongoing">চলতি ওয়াক্ত</string>
+    <string name="ch_ongoing_desc">চলতি ওয়াক্তের লাইভ কাউন্টডাউন</string>
+    <string name="ch_confirm">চেক-ইন নিশ্চিতকরণ</string>
+    <string name="ch_squad">স্কোয়াড থেকে রিমাইন্ডার</string>
+    <string name="ch_squad_desc">যখন কোনো সদস্য এমন ওয়াক্তের কথা মনে করিয়ে দেন, যা আপনি এখনো লেখেননি</string>
+    <string name="n_begun_title">%1$s-এর ওয়াক্ত শুরু হয়েছে</string>
+    <string name="n_begun_text">ওয়াক্ত থাকবে %1$s পর্যন্ত</string>
+    <string name="n_action_on_time">সময়মতো/জামাতে +১৫০</string>
+    <string name="n_snooze">১৫ মিনিট পরে</string>
+    <string name="n_ends_title">%1$s শেষ হতে %2$d মিনিট বাকি</string>
+    <string name="n_ends_text">%2$s-এর আগে %1$s আদায়ের এখনো সময় আছে।</string>
+    <string name="n_two_names">%1$s ও %2$s</string>
+    <string name="n_many_names">%1$s ও আরও %2$d জন</string>
+    <string name="n_nudge_title">%1$s আপনাকে %2$s-এর কথা মনে করিয়ে দিয়েছেন</string>
+    <string name="n_nudge_text">%1$s থাকবে %2$s পর্যন্ত।</string>
+    <string name="n_ongoing_text">ওয়াক্ত শেষ হবে %1$s-এ</string>
+    <string name="n_rank_up">" · র‍্যাংক বেড়েছে: %1$s"</string>
+    <string name="n_logged_title">%1$s লেখা হয়েছে (%2$s)</string>
+    <string name="n_how_on_time">সময়মতো</string>
+    <string name="n_how_prayed">আদায়</string>
+
+    <string name="w_set_location">লোকেশন দিতে Wakt খুলুন</string>
+    <string name="w_logged_ends">লেখা হয়েছে। ওয়াক্ত শেষ %1$s-এ</string>
+    <string name="w_ends_at">শেষ হবে %1$s-এ</string>
+    <string name="w_prayed">আদায়</string>
+    <string name="w_on_time">সময়মতো</string>
+    <string name="w_next">পরবর্তী: %1$s, %2$s-এ</string>
+    <string name="w_begins_at">শুরু %1$s-এ</string>
+    <string name="cd_widget_heatmap">গত %1$d সপ্তাহের নামাজ</string>
+
+    <string name="enc_accept">আল্লাহ আপনার কাছ থেকে তা কবুল করুন।</string>
+    <string name="enc_29_45">নিশ্চয়ই নামাজ অশ্লীল ও মন্দ কাজ থেকে বিরত রাখে।</string>
+    <string name="enc_20_14">আমার স্মরণে নামাজ কায়েম করো।</string>
+    <string name="enc_2_45">তোমরা ধৈর্য ও নামাজের মাধ্যমে সাহায্য চাও।</string>
+    <string name="enc_2_152">সুতরাং তোমরা আমাকে স্মরণ করো, আমিও তোমাদের স্মরণ করব।</string>
+    <string name="enc_consistent">আল্লাহর কাছে সবচেয়ে প্রিয় আমল তা-ই, যা নিয়মিত করা হয়, যদিও তা অল্প হয়।</string>
+    <string name="enc_fajr">যে ফজরের নামাজ আদায় করে, সে আল্লাহর জিম্মায় থাকে।</string>
+    <string name="enc_two_cool">যে দুই শীতল সময়ের নামাজ, ফজর ও আসর, আদায় করে, সে জান্নাতে প্রবেশ করবে।</string>
+    <string name="enc_2_238">তোমরা নামাজসমূহের প্রতি যত্নবান হও, বিশেষ করে মধ্যবর্তী নামাজের, এবং আল্লাহর সামনে বিনীতভাবে দাঁড়াও।</string>
+    <string name="enc_river">পাঁচ ওয়াক্ত নামাজ যেন তোমার দরজার সামনের একটি নদী, যাতে দিনে পাঁচবার গোসল করে পরিচ্ছন্ন হওয়া যায়।</string>
+    <string name="enc_4_103">নিশ্চয়ই নির্ধারিত সময়ে নামাজ আদায় করা মুমিনদের জন্য ফরজ।</string>
+    <string name="enc_twelve">যে দিনে বারো রাকাত নফল নামাজ আদায় করে, তার জন্য জান্নাতে একটি ঘর তৈরি করা হয়।</string>
+    <string name="enc_night">ফরজ নামাজের পর সর্বোত্তম নামাজ হলো রাতের নামাজ।</string>
+    <string name="enc_learn_quran">তোমাদের মধ্যে সর্বোত্তম সে, যে কুরআন শেখে ও শেখায়।</string>
+    <string name="enc_tenfold">আল্লাহর কিতাবের প্রতিটি হরফ পাঠে একটি নেকি, আর প্রতিটি নেকি দশ গুণ।</string>
+    <string name="enc_13_28">জেনে রাখো, আল্লাহর স্মরণেই অন্তর প্রশান্ত হয়।</string>
+    <string name="enc_charity">সদকা সম্পদ কমায় না।</string>
+    <string name="enc_fasting">রোজা ঢালস্বরূপ।</string>
+    <string name="enc_99_7">কেউ অণু পরিমাণ সৎকাজ করলেও তা দেখতে পাবে।</string>
+    <string name="src_dua">দোয়া</string>
+    <string name="src_quran">কুরআন %1$d:%2$d</string>
+    <string name="src_bukhari_muslim">বুখারি ও মুসলিম</string>
+    <string name="src_bukhari">বুখারি</string>
+    <string name="src_muslim">মুসলিম</string>
+    <string name="src_tirmidhi">তিরমিজি</string>
+    <!-- Night watch -->
+    <string name="ch_night">ঘুমের রিমাইন্ডার</string>
+    <string name="ch_night_desc">রাত গভীর হলে ঘুমাতে যাওয়ার মৃদু রিমাইন্ডার</string>
+    <string name="n_night_wind_title">এবার ধীরে ধীরে থামুন</string>
+    <string name="n_night_wind_text">ঘুমের সময় %1$s। ইশা ও বিতর না পড়ে থাকলে পড়ে নিন, তারপর ফোন রেখে দিন।</string>
+    <string name="n_night_bed_title">ঘুমের সময় হয়েছে</string>
+    <string name="n_night_bed_text">এখন ঘুমালে ফজরের (%2$s) আগে %1$s ঘুম পাবেন।</string>
+    <string name="n_night_late_title">রাত গভীর হচ্ছে</string>
+    <string name="n_night_late_text">ফজরের (%2$s) আগে আর মাত্র %1$s বাকি। দয়া করে ঘুমিয়ে পড়ুন।</string>
+    <string name="n_night_third_title">রাতের শেষ তৃতীয়াংশ</string>
+    <string name="n_night_third_text">এখন তাহাজ্জুদ পড়ুন, অথবা ঘুমান যাতে %1$s-এ ফজরে উঠতে পারেন।</string>
+    <string name="n_action_sleep">ঘুমাতে যাচ্ছি</string>
+    <string name="duration_hm">%1$d ঘণ্টা %2$d মিনিট</string>
+    <string name="duration_m">%1$d মিনিট</string>
+
+    <string name="night_fajr_at">ফজর %1$s</string>
+    <string name="night_phase_wind">প্রস্তুতি</string>
+    <string name="night_phase_bed">ঘুমের সময়</string>
+    <string name="night_phase_late">গভীর রাত</string>
+    <string name="night_phase_third">শেষ তৃতীয়াংশ</string>
+    <string name="night_wind_title">ঘুমের সময় আসছে</string>
+    <string name="night_wind_body">আপনি %1$s-এ ঘুমাতে চেয়েছিলেন। এখন থেকে ধীরে ধীরে থামুন।</string>
+    <string name="night_bed_title">এবার ঘুমান</string>
+    <string name="night_bed_body">এখন শুয়ে পড়লে %1$s ঘুম পাবেন।</string>
+    <string name="night_isha_first">আগে ইশা পড়ে নিন।</string>
+    <string name="night_late_title">এখন আপনার ঘুমিয়ে থাকার কথা</string>
+    <string name="night_late_body">ফজরের (%2$s) আগে আর মাত্র %1$s বাকি। এখন জেগে থাকা প্রতিটি মিনিট ঘুম থেকে কমছে।</string>
+    <string name="night_third_title">তাহাজ্জুদ, নয়তো ঘুম</string>
+    <string name="night_third_body">রাতের শেষ তৃতীয়াংশে আমাদের রব নেমে আসেন এবং জিজ্ঞেস করেন, কে আমাকে ডাকছে? এখন নামাজ পড়ুন, অথবা ঘুমান যাতে %1$s-এর ফজর না ছুটে যায়।</string>
+    <string name="night_after_tahajjud_title">আল্লাহ কবুল করুন</string>
+    <string name="night_after_tahajjud_body">এবার বিশ্রাম নিন। ফজর %1$s-এ।</string>
+    <string name="night_praying_title">তাহাজ্জুদের জন্য উঠুন</string>
+    <string name="night_praying_body">অজু করে দুই রাকাত করে পড়ুন, শেষে বিতর। পড়া হলে চিহ্নিত করুন।</string>
+    <string name="night_pray_tahajjud">তাহাজ্জুদ পড়ি</string>
+    <string name="night_tahajjud_done">পড়েছি · +৮০ হাসানাহ</string>
+    <string name="night_hold_sleep">ঘুমাতে যেতে চেপে ধরুন</string>
+    <string name="night_hold_sleep_short">চেপে ধরে ঘুম</string>
+    <string name="night_rested_title">শুভ রাত্রি</string>
+    <string name="night_sleep_dua">হে আল্লাহ, তোমার নামেই আমি মরি ও বাঁচি।</string>
+    <string name="night_rested_body">আজ রাতে আর রিমাইন্ডার আসবে না। ফজর %1$s-এ।</string>
+    <string name="night_still_up">আমি এখনও জেগে আছি</string>
+    <string name="night_track_third">শেষ তৃতীয়াংশ</string>
+    <string name="night_track_cd">মাগরিব %1$s থেকে ফজর %2$s পর্যন্ত রাত। %3$s-এ ঘুমালে %4$s ঘুম হবে।</string>
+    <string name="night_if_sleep_now">এখন ঘুমালে</string>
+    <string name="night_if_sleep_at">%1$s-এ ঘুমালে</string>
+    <string name="night_cycles">প্রায় %1$d চক্র</string>
+    <string name="night_track_hint">রাতের রেখা বরাবর টেনে দেখুন কতটা ঘুম পাবেন।</string>
+
+    <string name="night_watch">নাইট ওয়াচ</string>
+    <string name="night_watch_switch">ঘুমের কথা মনে করিয়ে দিন</string>
+    <string name="night_watch_body">রাত গভীর হলে অ্যাপ লাল হয়ে যায় এবং ঘুমাতে মনে করিয়ে দেয়।</string>
+    <string name="night_bedtime">ঘুমের সময়: %1$s</string>
+    <string name="night_watch_phases">ঘুমের ৩০ মিনিট আগে, ঘুমের সময়ে, তার এক ঘণ্টা পরে, এবং রাতের শেষ তৃতীয়াংশ শুরু হলে রিমাইন্ডার আসবে।</string>
+    <!-- Quran -->
+    <string name="nav_quran">কুরআন</string>
+    <string name="quran_title">আল-কুরআন</string>
+    <string name="quran_search">সূরা খুঁজুন</string>
+    <string name="quran_continue">পড়া চালিয়ে যান</string>
+    <string name="quran_continue_at">%1$s · আয়াত %2$d</string>
+    <string name="quran_ayahs">%1$d আয়াত</string>
+    <string name="quran_meccan">মাক্কী</string>
+    <string name="quran_medinan">মাদানী</string>
+    <string name="quran_load_failed">লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="quran_audio_failed">তিলাওয়াত চালানো যায়নি। ইন্টারনেট সংযোগ দেখুন।</string>
+    <string name="quran_reciter">তিলাওয়াত: মিশারি আলাফাসি</string>
+    <string name="quran_now_playing">আয়াত %1$d / %2$d</string>
+    <string name="quran_listen">শুনুন</string>
+    <string name="cd_play">চালান</string>
+    <string name="cd_pause">থামান</string>
+    <string name="cd_next_ayah">পরের আয়াত</string>
+    <string name="cd_previous_ayah">আগের আয়াত</string>
+    <string name="cd_stop">বন্ধ করুন</string>
+    <string name="cd_play_ayah">আয়াত %1$d শুনুন</string>
+    <!-- Surah names and meanings, in order 1..114. -->
+    <string-array name="surah_names">
+        <item>আল-ফাতিহা</item>
+        <item>আল-বাকারা</item>
+        <item>আলে ইমরান</item>
+        <item>আন-নিসা</item>
+        <item>আল-মায়িদা</item>
+        <item>আল-আনআম</item>
+        <item>আল-আরাফ</item>
+        <item>আল-আনফাল</item>
+        <item>আত-তাওবা</item>
+        <item>ইউনুস</item>
+        <item>হুদ</item>
+        <item>ইউসুফ</item>
+        <item>আর-রাদ</item>
+        <item>ইবরাহিম</item>
+        <item>আল-হিজর</item>
+        <item>আন-নাহল</item>
+        <item>আল-ইসরা</item>
+        <item>আল-কাহফ</item>
+        <item>মারইয়াম</item>
+        <item>ত্বা-হা</item>
+        <item>আল-আম্বিয়া</item>
+        <item>আল-হাজ্জ</item>
+        <item>আল-মুমিনুন</item>
+        <item>আন-নূর</item>
+        <item>আল-ফুরকান</item>
+        <item>আশ-শুআরা</item>
+        <item>আন-নামল</item>
+        <item>আল-কাসাস</item>
+        <item>আল-আনকাবুত</item>
+        <item>আর-রূম</item>
+        <item>লুকমান</item>
+        <item>আস-সাজদা</item>
+        <item>আল-আহযাব</item>
+        <item>সাবা</item>
+        <item>ফাতির</item>
+        <item>ইয়াসিন</item>
+        <item>আস-সাফফাত</item>
+        <item>সোয়াদ</item>
+        <item>আয-যুমার</item>
+        <item>গাফির</item>
+        <item>ফুসসিলাত</item>
+        <item>আশ-শূরা</item>
+        <item>আয-যুখরুফ</item>
+        <item>আদ-দুখান</item>
+        <item>আল-জাসিয়া</item>
+        <item>আল-আহকাফ</item>
+        <item>মুহাম্মাদ</item>
+        <item>আল-ফাতহ</item>
+        <item>আল-হুজুরাত</item>
+        <item>ক্বাফ</item>
+        <item>আয-যারিয়াত</item>
+        <item>আত-তূর</item>
+        <item>আন-নাজম</item>
+        <item>আল-কামার</item>
+        <item>আর-রাহমান</item>
+        <item>আল-ওয়াকিয়া</item>
+        <item>আল-হাদিদ</item>
+        <item>আল-মুজাদালা</item>
+        <item>আল-হাশর</item>
+        <item>আল-মুমতাহিনা</item>
+        <item>আস-সাফ</item>
+        <item>আল-জুমুআ</item>
+        <item>আল-মুনাফিকুন</item>
+        <item>আত-তাগাবুন</item>
+        <item>আত-তালাক</item>
+        <item>আত-তাহরিম</item>
+        <item>আল-মুলক</item>
+        <item>আল-কলম</item>
+        <item>আল-হাক্কাহ</item>
+        <item>আল-মাআরিজ</item>
+        <item>নূহ</item>
+        <item>আল-জিন</item>
+        <item>আল-মুযযাম্মিল</item>
+        <item>আল-মুদ্দাসসির</item>
+        <item>আল-কিয়ামাহ</item>
+        <item>আল-ইনসান</item>
+        <item>আল-মুরসালাত</item>
+        <item>আন-নাবা</item>
+        <item>আন-নাযিয়াত</item>
+        <item>আবাসা</item>
+        <item>আত-তাকভির</item>
+        <item>আল-ইনফিতার</item>
+        <item>আল-মুতাফফিফিন</item>
+        <item>আল-ইনশিকাক</item>
+        <item>আল-বুরুজ</item>
+        <item>আত-তারিক</item>
+        <item>আল-আলা</item>
+        <item>আল-গাশিয়া</item>
+        <item>আল-ফজর</item>
+        <item>আল-বালাদ</item>
+        <item>আশ-শামস</item>
+        <item>আল-লাইল</item>
+        <item>আদ-দুহা</item>
+        <item>আশ-শারহ</item>
+        <item>আত-তীন</item>
+        <item>আল-আলাক</item>
+        <item>আল-কদর</item>
+        <item>আল-বাইয়্যিনাহ</item>
+        <item>আয-যিলযাল</item>
+        <item>আল-আদিয়াত</item>
+        <item>আল-কারিয়া</item>
+        <item>আত-তাকাসুর</item>
+        <item>আল-আসর</item>
+        <item>আল-হুমাযা</item>
+        <item>আল-ফিল</item>
+        <item>কুরাইশ</item>
+        <item>আল-মাউন</item>
+        <item>আল-কাওসার</item>
+        <item>আল-কাফিরুন</item>
+        <item>আন-নাসর</item>
+        <item>আল-লাহাব</item>
+        <item>আল-ইখলাস</item>
+        <item>আল-ফালাক</item>
+        <item>আন-নাস</item>
+    </string-array>
+    <string-array name="surah_meanings">
+        <item>সূচনা</item>
+        <item>গাভী</item>
+        <item>ইমরানের পরিবার</item>
+        <item>নারী</item>
+        <item>খাদ্যপূর্ণ দস্তরখান</item>
+        <item>গবাদি পশু</item>
+        <item>উঁচু স্থানসমূহ</item>
+        <item>যুদ্ধলব্ধ সম্পদ</item>
+        <item>তওবা</item>
+        <item>নবী ইউনুস</item>
+        <item>নবী হুদ</item>
+        <item>নবী ইউসুফ</item>
+        <item>বজ্রধ্বনি</item>
+        <item>নবী ইবরাহিম</item>
+        <item>পাথুরে উপত্যকা</item>
+        <item>মৌমাছি</item>
+        <item>রাত্রিভ্রমণ</item>
+        <item>গুহা</item>
+        <item>মারইয়াম</item>
+        <item>ত্বা-হা</item>
+        <item>নবীগণ</item>
+        <item>হজ</item>
+        <item>মুমিনগণ</item>
+        <item>আলো</item>
+        <item>সত্য-মিথ্যার পার্থক্যকারী</item>
+        <item>কবিগণ</item>
+        <item>পিঁপড়া</item>
+        <item>কাহিনী</item>
+        <item>মাকড়সা</item>
+        <item>রোমানগণ</item>
+        <item>লুকমান</item>
+        <item>সিজদা</item>
+        <item>সম্মিলিত বাহিনী</item>
+        <item>সাবা</item>
+        <item>আদি স্রষ্টা</item>
+        <item>ইয়াসিন</item>
+        <item>সারিবদ্ধভাবে দণ্ডায়মান</item>
+        <item>সোয়াদ</item>
+        <item>দলসমূহ</item>
+        <item>ক্ষমাশীল</item>
+        <item>বিশদভাবে বিবৃত</item>
+        <item>পরামর্শ</item>
+        <item>স্বর্ণালংকার</item>
+        <item>ধোঁয়া</item>
+        <item>নতজানু</item>
+        <item>বালুর পাহাড়</item>
+        <item>মুহাম্মাদ</item>
+        <item>বিজয়</item>
+        <item>কক্ষসমূহ</item>
+        <item>ক্বাফ</item>
+        <item>বিক্ষেপকারী বাতাস</item>
+        <item>তূর পাহাড়</item>
+        <item>নক্ষত্র</item>
+        <item>চাঁদ</item>
+        <item>পরম করুণাময়</item>
+        <item>নিশ্চিত ঘটনা</item>
+        <item>লোহা</item>
+        <item>বিতর্ককারিণী</item>
+        <item>সমাবেশ</item>
+        <item>পরীক্ষিত নারী</item>
+        <item>সারি</item>
+        <item>জুমুআ</item>
+        <item>মুনাফিকগণ</item>
+        <item>হার-জিত</item>
+        <item>তালাক</item>
+        <item>নিষিদ্ধকরণ</item>
+        <item>সার্বভৌমত্ব</item>
+        <item>কলম</item>
+        <item>অবশ্যম্ভাবী ঘটনা</item>
+        <item>ঊর্ধ্বারোহণের সোপান</item>
+        <item>নবী নূহ</item>
+        <item>জিন</item>
+        <item>বস্ত্রাবৃত</item>
+        <item>চাদরাবৃত</item>
+        <item>কিয়ামত</item>
+        <item>মানুষ</item>
+        <item>প্রেরিত বাতাস</item>
+        <item>মহাসংবাদ</item>
+        <item>প্রাণ হরণকারী</item>
+        <item>ভ্রূকুটি করলেন</item>
+        <item>অন্ধকারাচ্ছন্ন</item>
+        <item>বিদীর্ণ হওয়া</item>
+        <item>মাপে কম দাতা</item>
+        <item>খণ্ডিত হওয়া</item>
+        <item>নক্ষত্রপুঞ্জ</item>
+        <item>রাতের আগন্তুক</item>
+        <item>সর্বোচ্চ</item>
+        <item>আচ্ছন্নকারী</item>
+        <item>ভোর</item>
+        <item>নগর</item>
+        <item>সূর্য</item>
+        <item>রাত</item>
+        <item>পূর্বাহ্ণ</item>
+        <item>বক্ষ প্রশস্তকরণ</item>
+        <item>ডুমুর</item>
+        <item>জমাট রক্ত</item>
+        <item>মহিমান্বিত রাত</item>
+        <item>সুস্পষ্ট প্রমাণ</item>
+        <item>ভূমিকম্প</item>
+        <item>অভিযানকারী অশ্বদল</item>
+        <item>মহাপ্রলয়</item>
+        <item>প্রাচুর্যের প্রতিযোগিতা</item>
+        <item>সময়</item>
+        <item>পরনিন্দাকারী</item>
+        <item>হাতি</item>
+        <item>কুরাইশ</item>
+        <item>সাহায্য-সামগ্রী</item>
+        <item>প্রাচুর্য</item>
+        <item>অবিশ্বাসীগণ</item>
+        <item>সাহায্য</item>
+        <item>জ্বলন্ত অগ্নিশিখা</item>
+        <item>একনিষ্ঠতা</item>
+        <item>ঊষা</item>
+        <item>মানবজাতি</item>
+    </string-array>
+    <string name="quran_download">সূরাটি ডাউনলোড করুন</string>
+    <string name="quran_downloaded">ডাউনলোড করা আছে। মুছতে চাপুন</string>
+    <string name="quran_downloading">ডাউনলোড হচ্ছে, %1$d%%. বাতিল করতে চাপুন</string>
+    <string name="quran_delete_title">%1$s মুছবেন?</string>
+    <string name="quran_delete_body">এই সূরার অফলাইন তিলাওয়াত ফোন থেকে মুছে যাবে। পরে আবার ডাউনলোড করতে পারবেন।</string>
+    <string name="quran_delete">মুছুন</string>
+    <plurals name="quran_offline_storage">
+        <item quantity="one">অফলাইন: %1$d সূরা · %2$s</item>
+        <item quantity="other">অফলাইন: %1$d সূরা · %2$s</item>
+    </plurals>
+    <string name="quran_offline_badge">অফলাইন</string>
+    <string name="cancel_label">বাতিল</string>
+    <string name="quran_reciter_name">মিশারি আলাফাসি</string>
+    <string name="quran_now_playing_in">%1$s · আয়াত %2$d / %3$d</string>
+    <string name="ch_download">কুরআন ডাউনলোড</string>
+    <string name="ch_download_desc">অফলাইনে শোনার জন্য সূরা সংরক্ষণের অগ্রগতি।</string>
+    <string name="quran_download_all">সব ডাউনলোড করুন</string>
+    <string name="quran_cancel_all">ডাউনলোড বাতিল করুন</string>
+    <string name="quran_download_all_title">পুরো কুরআন ডাউনলোড করবেন?</string>
+    <string name="quran_download_all_body">%1$dটি সূরা, ১ জিবির বেশি তিলাওয়াত। ওয়াই-ফাই ব্যবহার করা ভালো। ডাউনলোড ব্যাকগ্রাউন্ডে চলতে থাকবে, যেকোনো সময় বাতিল করতে পারবেন।</string>
+    <string name="quran_download_all_confirm">ডাউনলোড</string>
+    <string name="quran_queued">ডাউনলোডের অপেক্ষায়। বাতিল করতে চাপুন</string>
+    <string name="quran_dl_queue">ডাউনলোড হচ্ছে: আরও %1$dটি বাকি</string>
+    <string name="quran_dl_notif_title">%1$s ডাউনলোড হচ্ছে</string>
+    <string name="quran_dl_notif_text">%1$d%% · এরপর আরও %2$dটি</string>
+    <string name="quran_dl_percent">%1$d%%</string>
+    <string name="quran_dl_done_title">কুরআন ডাউনলোড শেষ</string>
+    <plurals name="quran_dl_done_text">
+        <item quantity="one">অফলাইনে শোনার জন্য %1$dটি সূরা সংরক্ষিত</item>
+        <item quantity="other">অফলাইনে শোনার জন্য %1$dটি সূরা সংরক্ষিত</item>
+    </plurals>
+
+    <!-- Dhikr tab: tasbih and duas -->
+    <string name="nav_dhikr">জিকির</string>
+    <string name="dhikr_title">জিকির</string>
+    <string name="dhikr_tab_tasbih">তাসবিহ</string>
+    <string name="dhikr_tab_duas">দোয়া</string>
+    <string name="cancel">বাতিল</string>
+
+    <string name="dhikr_tr_subhanallah">সুবহানাল্লাহ</string>
+    <string name="dhikr_tr_alhamdulillah">আলহামদুলিল্লাহ</string>
+    <string name="dhikr_tr_allahu_akbar">আল্লাহু আকবার</string>
+    <string name="dhikr_tr_tahlil">লা ইলাহা ইল্লাল্লাহ</string>
+    <string name="dhikr_tr_astaghfirullah">আস্তাগফিরুল্লাহ</string>
+    <string name="dhikr_tr_subhanallahi_wa_bihamdihi">সুবহানাল্লাহি ওয়া বিহামদিহি</string>
+    <string name="dhikr_tr_hawqala">লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ</string>
+    <string name="dhikr_tr_salawat">আল্লাহুম্মা সাল্লি আলা মুহাম্মাদিও ওয়া আলা আলি মুহাম্মাদ</string>
+    <string name="dhikr_tr_tahlil_full">লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারিকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু ওয়া হুয়া আলা কুল্লি শাইয়িন কাদির</string>
+    <string name="dhikr_chip_salawat">দরুদ</string>
+    <string name="dhikr_chip_tahlil_full">লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু</string>
+
+    <string name="dhikr_meaning_subhanallah">আল্লাহ পবিত্র।</string>
+    <string name="dhikr_meaning_alhamdulillah">সকল প্রশংসা আল্লাহর।</string>
+    <string name="dhikr_meaning_allahu_akbar">আল্লাহ সর্বশ্রেষ্ঠ।</string>
+    <string name="dhikr_meaning_tahlil">আল্লাহ ছাড়া কোনো ইলাহ নেই।</string>
+    <string name="dhikr_meaning_astaghfirullah">আমি আল্লাহর কাছে ক্ষমা চাই।</string>
+    <string name="dhikr_meaning_subhanallahi_wa_bihamdihi">আল্লাহ পবিত্র এবং সকল প্রশংসা তাঁরই।</string>
+    <string name="dhikr_meaning_hawqala">আল্লাহ ছাড়া কোনো শক্তি ও সামর্থ্য নেই।</string>
+    <string name="dhikr_meaning_salawat">হে আল্লাহ, মুহাম্মাদ ও মুহাম্মাদের পরিবারের ওপর রহমত বর্ষণ করুন।</string>
+    <string name="dhikr_meaning_tahlil_full">আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি এক, তাঁর কোনো শরিক নেই। রাজত্ব তাঁরই, প্রশংসাও তাঁরই, এবং তিনি সবকিছুর ওপর ক্ষমতাবান।</string>
+
+    <string name="tasbih_routine_after_salah">নামাজের পর</string>
+    <string name="tasbih_routine_before_sleep">ঘুমের আগে</string>
+    <string name="tasbih_free">মুক্ত গণনা</string>
+    <string name="tasbih_free_hint">শুধু গণনা। প্রতিবার বৃত্তে চাপুন।</string>
+    <string name="tasbih_of">%1$s-এর মধ্যে</string>
+    <string name="tasbih_step">ধাপ %1$s / %2$s</string>
+    <string name="tasbih_round">%1$s রাউন্ড সম্পন্ন</string>
+    <string name="tasbih_done">সম্পন্ন। আবার শুরু করতে চাপুন।</string>
+    <string name="tasbih_today">আজ %1$s</string>
+    <string name="tasbih_total">সর্বমোট %1$s</string>
+    <string name="tasbih_undo">একটি কমান</string>
+    <string name="tasbih_reset">রিসেট</string>
+    <string name="tasbih_reset_title">কাউন্টার রিসেট করবেন?</string>
+    <string name="tasbih_reset_body">গণনা শূন্যে ফিরবে। আজকের ও সর্বমোট হিসাব থেকে যাবে।</string>
+    <string name="tasbih_target">লক্ষ্য</string>
+    <string name="tasbih_target_default">ডিফল্ট</string>
+    <string name="tasbih_target_open">সীমাহীন</string>
+    <string name="tasbih_haptics">ভাইব্রেশন</string>
+    <string name="tasbih_haptics_every">প্রতিটি দানায়</string>
+    <string name="tasbih_haptics_milestones">শুধু মাইলফলকে</string>
+    <string name="tasbih_haptics_off">বন্ধ</string>
+    <string name="tasbih_tap_label">একটি গুনুন</string>
+    <string name="cd_tasbih_counter">গণনা: %2$s-এর মধ্যে %1$s</string>
+    <string name="cd_tasbih_counter_open">গণনা: %1$s</string>
+
+    <string name="duas_search">দোয়া খুঁজুন</string>
+    <string name="duas_clear_search">খোঁজা মুছুন</string>
+    <string name="duas_saved">সংরক্ষিত</string>
+    <string name="duas_saved_empty">কোনো দোয়ার হার্টে চাপ দিলে সেটি এখানে থাকবে।</string>
+    <string name="duas_count">%1$sটি দোয়া</string>
+    <string name="duas_results">%1$sটি পাওয়া গেছে</string>
+    <string name="duas_no_results">“%1$s” মেলে এমন কোনো দোয়া নেই।</string>
+    <string name="dua_repeat">×%1$s</string>
+    <string name="dua_count_on_tasbih">%1$s বার গুনুন</string>
+    <string name="dua_copy">কপি</string>
+    <string name="dua_copied">কপি হয়েছে</string>
+    <string name="dua_share">শেয়ার</string>
+    <string name="dua_save">সংরক্ষণ</string>
+    <string name="dua_unsave">সংরক্ষিত থেকে সরান</string>
+    <string name="dua_adhkar_log_title">জিকির শেষ করেছেন?</string>
+    <string name="dua_adhkar_done">সকাল ও সন্ধ্যার জিকির লেখা হয়েছে</string>
+    <string name="dua_adhkar_log_body">সকাল-সন্ধ্যার জিকির আমল হিসেবে লিখুন। আজ %2$s-এর মধ্যে %1$s।</string>
+
+    <string name="dua_src_quran">কুরআন</string>
+    <string name="dua_src_bukhari">বুখারি</string>
+    <string name="dua_src_muslim">মুসলিম</string>
+    <string name="dua_src_abudawud">আবু দাউদ</string>
+    <string name="dua_src_tirmidhi">তিরমিজি</string>
+    <string name="dua_src_nasai_kubra">নাসায়ি (আল-কুবরা)</string>
+    <string name="dua_src_ibnmajah">ইবনে মাজাহ</string>
+    <string name="dua_src_ahmad">আহমাদ</string>
+    <string name="dua_src_malik">মুয়াত্তা মালিক</string>
+    <string name="dua_src_hakim">হাকেম</string>
+    <!-- Jumu'ah -->
+    <string name="prayer_jumuah">জুমা</string>
+    <string name="ch_friday">জুমা</string>
+    <string name="ch_friday_desc">শুক্রবারের রিমাইন্ডার: গোসল, আগে যাওয়া, খুতবা, সূরা কাহফ ও শেষ প্রহর</string>
+    <string name="n_fri_eve_title">জুমা শুরু হয়েছে</string>
+    <string name="n_fri_eve_text">মাগরিব থেকে শুক্রবার শুরু। আজ রাত ও আগামীকাল নবী ﷺ-এর ওপর বেশি বেশি দরুদ পড়ুন, চাইলে সূরা কাহফ শুরু করতে পারেন।</string>
+    <string name="n_fri_morning_title">জুমা মোবারক</string>
+    <string name="n_fri_morning_text">গোসলের সময় হয়েছে। পরিষ্কার পোশাক ও আতর পরুন, মিসওয়াক করুন, আর আজ সূরা কাহফ পড়ুন।</string>
+    <string name="n_fri_morning_text_home">আজ সূরা কাহফ পড়ুন, বেশি বেশি দরুদ পড়ুন, আর মাগরিবের আগের শেষ প্রহরের জন্য কিছু দোয়া রেখে দিন।</string>
+    <string name="n_fri_prepare_title">জুমার প্রস্তুতি নিন</string>
+    <string name="n_fri_prepare_text">খুতবা %1$s-এ। গোসল না করে থাকলে করে নিন, আর আগে আগে বের হোন: যত আগে যাবেন, সওয়াব তত বেশি।</string>
+    <string name="n_fri_prepare_text_ghusl">খুতবা %1$s-এ। আগে আগে বের হোন: যত আগে যাবেন, সওয়াব তত বেশি।</string>
+    <string name="n_fri_khutbah_title">খুতবা শুরু হচ্ছে</string>
+    <string name="n_fri_khutbah_text">ফোন সাইলেন্ট করে মনোযোগ দিয়ে শুনুন। খুতবার সময় কথা বলা, এমনকি \"চুপ করো\" বলাও অনর্থক কাজ।</string>
+    <string name="n_fri_after_title">জুমা পড়েছেন?</string>
+    <string name="n_fri_after_text">লিখে রাখুন, তারপর চার রাকাত সুন্নাত পড়ুন। দরুদ পড়া চালিয়ে যান।</string>
+    <string name="n_fri_last_title">শুক্রবারের শেষ প্রহর</string>
+    <string name="n_fri_last_text">মাগরিব (%1$s) পর্যন্ত: দোয়া কবুলের আশার সময়। আল্লাহর কাছে আপনার সব প্রয়োজন চেয়ে নিন।</string>
+    <string name="n_action_kahf">সূরা কাহফ পড়ুন</string>
+    <string name="n_action_salawat">দরুদ</string>
+    <string name="n_action_ghusl">গোসল করেছি</string>
+    <string name="n_action_jumuah_prayed">জুমা পড়েছি</string>
+    <string name="n_action_duas">দোয়া</string>
+
+    <string name="fri_card_title">জুমা</string>
+    <string name="fri_phase_eve">জুমার রাত</string>
+    <string name="fri_phase_morning">সকাল</string>
+    <string name="fri_phase_prepare">প্রস্তুতি</string>
+    <string name="fri_phase_khutbah">খুতবা</string>
+    <string name="fri_phase_after">নামাজের পর</string>
+    <string name="fri_phase_last">শেষ প্রহর</string>
+    <string name="fri_eve_title">জুমা শুরু হয়েছে</string>
+    <string name="fri_eve_body">মাগরিব থেকে শুক্রবার শুরু। নবী ﷺ-এর ওপর বেশি বেশি দরুদ পড়ুন, চাইলে আজ রাতেই সূরা কাহফ শুরু করতে পারেন।</string>
+    <string name="fri_eve_src">আবু দাউদ ১০৪৭</string>
+    <string name="fri_morning_title">জুমা মোবারক</string>
+    <string name="fri_morning_body">গোসল, পরিষ্কার পোশাক, আতর ও মিসওয়াক, তারপর সূরা কাহফ। খুতবা %1$s-এ।</string>
+    <string name="fri_morning_src">বুখারি ৮৮০, ৮৮৩</string>
+    <string name="fri_morning_home_body">সূরা কাহফ পড়ুন, বেশি বেশি দরুদ পড়ুন, আর মাগরিবের আগের শেষ প্রহরের জন্য কিছু দোয়া রেখে দিন।</string>
+    <string name="fri_morning_home_src">হাকিম ৩৩৯২</string>
+    <string name="fri_prepare_title">মসজিদের পথে</string>
+    <string name="fri_prepare_body">খুতবা %1$s-এ। যত আগে যাবেন সওয়াব তত বেশি, আর ফেরেশতারা প্রথমে আসাদের নাম লেখেন।</string>
+    <string name="fri_prepare_src">বুখারি ৮৮১, ৯২৯</string>
+    <string name="fri_khutbah_title">খুতবার সময়</string>
+    <string name="fri_khutbah_body">ফোন সাইলেন্ট রাখুন। চুপচাপ শুনুন: খুতবার সময় \"চুপ করো\" বলাও অনর্থক কাজ।</string>
+    <string name="fri_khutbah_src">বুখারি ৯৩৪</string>
+    <string name="fri_after_title">জুমা কেমন হলো?</string>
+    <string name="fri_after_body">জুমা লিখে রাখুন, তারপর চার রাকাত সুন্নাত পড়ুন।</string>
+    <string name="fri_after_done_title">জুমা আদায় হয়েছে</string>
+    <string name="fri_after_done_body">চার রাকাত সুন্নাত পড়ুন, তারপর দরুদ চালিয়ে যান আর সূরা কাহফ শেষ করুন।</string>
+    <string name="fri_after_src">মুসলিম ৮৮১</string>
+    <string name="fri_last_title">শুক্রবারের শেষ প্রহর</string>
+    <string name="fri_last_body">মাগরিব (%1$s) পর্যন্ত: দোয়া কবুলের আশার সময়। আল্লাহর কাছে আপনার সব প্রয়োজন চেয়ে নিন।</string>
+    <string name="fri_last_src">আবু দাউদ ১০৪৮</string>
+    <string name="fri_home_title">আজ ঘরে যোহর</string>
+    <string name="fri_home_body">আজ মসজিদে যাচ্ছেন না? সময়মতো যোহর পড়ুন, আর শুক্রবারের অন্য সুন্নাতগুলো পালন করুন।</string>
+    <string name="fri_excused_title">জিকিরের শুক্রবার</string>
+    <string name="fri_excused_body">বেশি বেশি দরুদ পড়ুন ও দোয়া করুন। মাগরিবের আগের শেষ প্রহর দোয়া কবুলের সময়।</string>
+    <string name="fri_sunnah_ghusl">গোসল</string>
+    <string name="fri_sunnah_kahf">সূরা কাহফ</string>
+    <string name="fri_sunnah_early">আগে গিয়েছি</string>
+    <string name="fri_sunnah_salawat">দরুদ</string>
+    <string name="fri_sunnah_dua">শেষ প্রহরের দোয়া</string>
+    <string name="fri_sunnah_count">%2$dটির মধ্যে %1$dটি সুন্নাত</string>
+    <string name="fri_action_kahf">সূরা কাহফ পড়ুন</string>
+    <string name="fri_action_salawat">দরুদ</string>
+    <string name="fri_action_duas">জুমার দোয়া</string>
+    <string name="fri_action_prayed">জুমা পড়েছি</string>
+    <string name="fri_track_fajr">ফজর</string>
+    <string name="fri_track_khutbah">খুতবা</string>
+    <string name="fri_track_asr">আসর</string>
+    <string name="fri_track_maghrib">মাগরিব</string>
+    <string name="cd_fri_track">শুক্রবার, ফজর থেকে মাগরিব। খুতবা %1$s-এ, শেষ প্রহর %2$s থেকে।</string>
+
+    <string name="jumuah_settings">জুমা</string>
+    <string name="jumuah_switch">শুক্রবারের রিমাইন্ডার</string>
+    <string name="jumuah_body">শুক্রবারে যোহরের নাম হবে জুমা, আজকের পাতায় জুমার কার্ড দেখাবে, আর দিনের সুন্নাতগুলো মনে করিয়ে দেবে।</string>
+    <string name="jumuah_attend">আমি মসজিদে জুমা পড়ি</string>
+    <string name="jumuah_attend_body">গোসল, আগে যাওয়া ও খুতবার রিমাইন্ডার যোগ হবে। ঘরে যোহর পড়লে বন্ধ রাখুন।</string>
+    <string name="jumuah_khutbah">মসজিদে খুতবা: %1$s</string>
+    <string name="jumuah_phases">রিমাইন্ডার আসবে বৃহস্পতিবার মাগরিবে, সূর্যোদয়ে, খুতবার এক ঘণ্টা ও ১০ মিনিট আগে, নামাজের পর, আর মাগরিবের এক ঘণ্টা আগে।</string>
+
+    <!-- Today card: occasions, deeds of the day, tonight, coming up -->
+    <string name="day_tip_label">আজকের সুন্নাত</string>
+    <string name="day_today_label">আজ · %1$s</string>
+    <string name="day_also">আজ আরও</string>
+    <string name="day_deeds_count">%2$dটির মধ্যে %1$dটি হয়েছে</string>
+    <string name="day_tonight">আজ রাতে</string>
+    <string name="day_coming">সামনে: %1$s, %2$s</string>
+    <string name="day_tomorrow">আগামীকাল</string>
+    <string name="day_in_days">%1$d দিন পর</string>
+    <string name="day_card_excused">ওজরের দিনেও জিকির, দোয়া আর দান গোনা হয়।</string>
+    <string name="day_open">খুলুন</string>
+    <string name="cd_day_deed_done">%1$s, হয়েছে</string>
+    <string name="cd_day_deed_open">%1$s, এখনও হয়নি</string>
+    <string name="deed_day">দিনের আমল</string>
+    <string name="deed_short_day">দিনের আমল</string>
+    <string name="hijri_adjust">হিজরি তারিখ</string>
+    <string name="hijri_adjust_body">আজ: %1$s। আপনার এলাকায় চাঁদ দেখা আলাদা হলে এক দিন সরিয়ে নিন।</string>
+    <string name="occ_eid_fitr">ঈদুল ফিতর</string>
+    <string name="occ_eid_fitr_body">ঈদ মোবারক! ঈদের নামাজের আগে কয়েকটি খেজুর খান, নামাজের আগেই সদকাতুল ফিতর আদায় করুন, আর পথে তাকবির বলুন। আজ রোজা রাখা নিষেধ।</string>
+    <string name="occ_eid_fitr_src">বুখারি ৯৫৩, ১৫০৩</string>
+    <string name="occ_eid_adha">ঈদুল আজহা</string>
+    <string name="occ_eid_adha_body">ঈদ মোবারক! আগে ঈদের নামাজ, তারপর সামর্থ্য থাকলে কুরবানি। গোশত পরিবার, বন্ধু আর অভাবীদের সঙ্গে ভাগ করুন। আজ রোজা রাখা নিষেধ।</string>
+    <string name="occ_eid_adha_src">বুখারি ৯৬৫ · কুরআন ২২:৩৬</string>
+    <string name="occ_arafah">আরাফার দিন</string>
+    <string name="occ_arafah_body">দোয়ার শ্রেষ্ঠ দিন। যারা হজে নেই, তাদের জন্য আজকের রোজা আগের ও পরের এক বছরের গুনাহ মুছে দেয়। বেশি বেশি বলুন: লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারিকা লাহ।</string>
+    <string name="occ_arafah_src">মুসলিম ১১৬২ · তিরমিজি ৩৫৮৫</string>
+    <string name="occ_tashriq">আইয়ামে তাশরিক</string>
+    <string name="occ_tashriq_body">খাওয়া, পান করা আর আল্লাহর জিকিরের দিন। রোজা নেই। তাকবির চালিয়ে যান, বিশেষ করে প্রতি নামাজের পর।</string>
+    <string name="occ_tashriq_src">মুসলিম ১১৪১</string>
+    <string name="occ_ramadan_last_ten">শেষ দশ রাত</string>
+    <string name="occ_ramadan_last_ten_body">নবী ﷺ এই রাতগুলোতে অন্য যেকোনো সময়ের চেয়ে বেশি ইবাদত করতেন। বেজোড় রাতে লাইলাতুল কদর খুঁজুন, আর আল্লাহর কাছে ক্ষমা চান।</string>
+    <string name="occ_ramadan_last_ten_src">মুসলিম ১১৭৫ · বুখারি ২০১৭</string>
+    <string name="occ_ramadan">রমজান</string>
+    <string name="occ_ramadan_body">যে ঈমান ও সওয়াবের আশায় রমজানের রোজা রাখে, তার আগের গুনাহ ক্ষমা করা হয়। রমজানে নবী ﷺ সবচেয়ে বেশি দানশীল হতেন।</string>
+    <string name="occ_ramadan_src">বুখারি ৩৮, ৬</string>
+    <string name="occ_dhul_hijjah_ten">জিলহজের প্রথম দশ দিন</string>
+    <string name="occ_dhul_hijjah_ten_body">এই দিনগুলোর নেক আমল আল্লাহর কাছে সবচেয়ে প্রিয়। তাকবির বলুন, রোজা রাখুন, দান করুন। কুরবানি দিলে তা শেষ না হওয়া পর্যন্ত চুল ও নখ কাটবেন না।</string>
+    <string name="occ_dhul_hijjah_ten_src">বুখারি ৯৬৯ · মুসলিম ১৯৭৭</string>
+    <string name="occ_ashura">আশুরার দিন</string>
+    <string name="occ_ashura_body">আশুরার রোজা আগের এক বছরের গুনাহ মুছে দেয়। নবী ﷺ এর সঙ্গে ৯ তারিখেও রোজা রাখার ইচ্ছা করেছিলেন।</string>
+    <string name="occ_ashura_src">মুসলিম ১১৬২, ১১৩৪</string>
+    <string name="occ_tasua">তাসুআ, ৯ মুহাররম</string>
+    <string name="occ_tasua_body">নবী ﷺ আশুরার সঙ্গে ৯ তারিখেও রোজা রাখার ইচ্ছা করেছিলেন। আজ আর কাল রোজা রাখুন।</string>
+    <string name="occ_tasua_src">মুসলিম ১১৩৪</string>
+    <string name="occ_white_days">আইয়ামে বিজ</string>
+    <string name="occ_white_days_body">হিজরি মাসের ১৩, ১৪ ও ১৫ তারিখ, পূর্ণিমার দিন। প্রতি মাসে তিন দিন রোজা সারা বছর রোজার মতো।</string>
+    <string name="occ_white_days_src">তিরমিজি ৭৬১ · বুখারি ১৯৭৯</string>
+    <string name="occ_shawwal">শাওয়ালের ছয় রোজা</string>
+    <string name="occ_shawwal_body">রমজানের রোজার পর শাওয়ালের ছয়টি রোজা সারা বছর রোজার মতো।</string>
+    <string name="occ_shawwal_src">মুসলিম ১১৬৪</string>
+    <string name="occ_muharram">মুহাররম, আল্লাহর মাস</string>
+    <string name="occ_muharram_body">রমজানের পর সবচেয়ে উত্তম রোজা আল্লাহর মাস মুহাররমের রোজা। এটি চার সম্মানিত মাসের একটি।</string>
+    <string name="occ_muharram_src">মুসলিম ১১৬৩ · কুরআন ৯:৩৬</string>
+    <string name="occ_shaban">শাবান</string>
+    <string name="occ_shaban_body">রমজান ছাড়া নবী ﷺ শাবানেই সবচেয়ে বেশি রোজা রাখতেন। রমজানের প্রস্তুতি নিন: রোজা, তিলাওয়াত, আর কাজা রোজা আদায়।</string>
+    <string name="occ_shaban_src">বুখারি ১৯৬৯</string>
+    <string name="occ_sacred_month">সম্মানিত মাস</string>
+    <string name="occ_sacred_month_body">চার সম্মানিত মাসের একটি। এ মাসে অন্যায় আরও ভারী, তাই নিজেকে সংযত রাখুন আর বেশি ভালো কাজ করুন।</string>
+    <string name="occ_sacred_month_src">কুরআন ৯:৩৬</string>
+    <string name="occ_monday">সোমবার</string>
+    <string name="occ_monday_body">সোম ও বৃহস্পতিবার আমল আল্লাহর কাছে পেশ করা হয়। নবী ﷺ সোমবার রোজা রাখতেন: এ দিনে তাঁর জন্ম, এ দিনেই প্রথম ওহি।</string>
+    <string name="occ_monday_src">মুসলিম ১১৬২ · তিরমিজি ৭৪৭</string>
+    <string name="occ_thursday">বৃহস্পতিবার</string>
+    <string name="occ_thursday_body">সোম ও বৃহস্পতিবার আমল আল্লাহর কাছে পেশ করা হয়, আর নবী ﷺ চাইতেন রোজা অবস্থায় তাঁর আমল পেশ হোক।</string>
+    <string name="occ_thursday_src">তিরমিজি ৭৪৭</string>
+    <string name="occ_friday">শুক্রবার</string>
+    <string name="occ_friday_body">সূর্য ওঠা দিনগুলোর মধ্যে শ্রেষ্ঠ দিন। সূরা কাহফ পড়ুন আর নবী ﷺ-এর ওপর বেশি বেশি দরুদ পাঠান।</string>
+    <string name="occ_friday_src">মুসলিম ৮৫৪ · আবু দাউদ ১০৪৭</string>
+    <string name="dd_fast">আজ রোজা</string>
+    <string name="dd_ramadan_fast">আজ রোজা রেখেছি</string>
+    <string name="dd_taraweeh">তারাবি</string>
+    <string name="dd_qiyam">রাতের নামাজ</string>
+    <string name="dd_quran">কুরআন তিলাওয়াত</string>
+    <string name="dd_sadaqah">সদকা</string>
+    <string name="dd_adhkar">সকাল-সন্ধ্যার জিকির</string>
+    <string name="dd_takbir">তাকবির</string>
+    <string name="dd_qurbani">কুরবানি</string>
+    <string name="dd_eid_prayer">ঈদের নামাজ</string>
+    <string name="dd_zakat_fitr">সদকাতুল ফিতর</string>
+    <string name="dd_dates_before_eid">নামাজের আগে খেজুর</string>
+    <string name="dd_dua_arafah">আরাফার দোয়া</string>
+    <string name="dd_qadr_dua">ক্ষমার দোয়া</string>
+    <string name="dd_kahf">সূরা কাহফ</string>
+    <string name="dd_salawat">দরুদ</string>
+    <string name="dd_istighfar">ইস্তিগফার</string>
+    <string name="dd_subhanallah">সুবহানাল্লাহি ওয়া বিহামদিহি</string>
+    <string name="dd_mulk">ঘুমের আগে সূরা মুলক</string>
+    <string name="dd_duha">চাশতের নামাজ</string>
+    <string name="dd_rawatib">১২ রাকাত সুন্নাত</string>
+    <string name="dd_ayatul_kursi">নামাজের পর আয়াতুল কুরসি</string>
+    <string name="dd_smile">কারও দিকে হাসিমুখে তাকান</string>
+    <string name="dd_visit_sick">অসুস্থকে দেখতে যান বা ফোন করুন</string>
+    <string name="tip_duha">চাশতের নামাজ পড়ুন</string>
+    <string name="tip_duha_body">প্রতি সকালে শরীরের প্রতিটি জোড়ার পক্ষ থেকে সদকা পাওনা হয়, আর চাশতের দুই রাকাত তার সবটার জন্য যথেষ্ট। সূর্য ওঠার পর, জোহরের আগে পড়ুন।</string>
+    <string name="tip_duha_src">মুসলিম ৭২০</string>
+    <string name="tip_ayatul_kursi">নামাজের পর আয়াতুল কুরসি</string>
+    <string name="tip_ayatul_kursi_body">যে প্রতি ফরজ নামাজের পর আয়াতুল কুরসি পড়ে, মৃত্যু ছাড়া তার আর জান্নাতের মাঝে কোনো বাধা থাকে না।</string>
+    <string name="tip_ayatul_kursi_src">নাসায়ি, আল-কুবরা ৯৯২৮</string>
+    <string name="tip_subhanallah">সুবহানাল্লাহি ওয়া বিহামদিহি, ১০০ বার</string>
+    <string name="tip_subhanallah_body">যে দিনে একশো বার এটি বলে, তার গুনাহ সমুদ্রের ফেনার মতো হলেও মুছে দেওয়া হয়।</string>
+    <string name="tip_subhanallah_src">বুখারি ৬৪০৫</string>
+    <string name="tip_rawatib">১২ রাকাত সুন্নাত</string>
+    <string name="tip_rawatib_body">যে দিনে বারো রাকাত সুন্নাত পড়ে, তার জন্য জান্নাতে একটি ঘর তৈরি হয়: জোহরের আগে ৪ ও পরে ২, মাগরিবের পর ২, এশার পর ২, ফজরের আগে ২।</string>
+    <string name="tip_rawatib_src">মুসলিম ৭২৮ · তিরমিজি ৪১৫</string>
+    <string name="tip_smile">হাসিমুখে থাকুন</string>
+    <string name="tip_smile_body">ভাইয়ের দিকে হাসিমুখে তাকানোও সদকা। আজ ছোট ছোট সৌজন্যও গোনা হয়।</string>
+    <string name="tip_smile_src">তিরমিজি ১৯৫৬</string>
+    <string name="tip_istighfar">ইস্তিগফার</string>
+    <string name="tip_istighfar_body">নবী ﷺ দিনে একশো বার আল্লাহর কাছে ক্ষমা চাইতেন। আস্তাগফিরুল্লাহ।</string>
+    <string name="tip_istighfar_src">মুসলিম ২৭০২</string>
+    <string name="tip_mulk">আজ রাতে সূরা মুলক</string>
+    <string name="tip_mulk_body">ত্রিশ আয়াতের একটি সূরা এক ব্যক্তির জন্য সুপারিশ করেছিল, শেষে তাকে ক্ষমা করা হয়: তাবারাকাল্লাজি বিয়াদিহিল মুলক।</string>
+    <string name="tip_mulk_src">তিরমিজি ২৮৯১</string>
+    <string name="tip_salawat">দরুদ পাঠান</string>
+    <string name="tip_salawat_body">যে নবী ﷺ-এর ওপর একবার দরুদ পাঠায়, আল্লাহ তার ওপর দশবার রহমত পাঠান।</string>
+    <string name="tip_salawat_src">মুসলিম ৪০৮</string>
+    <string name="tip_sadaqah">কিছু দান করুন</string>
+    <string name="tip_sadaqah_body">অর্ধেক খেজুর দিয়ে হলেও জাহান্নাম থেকে নিজেকে বাঁচান। যেকোনো পরিমাণই গোনা হয়।</string>
+    <string name="tip_sadaqah_src">বুখারি ১৪১৭</string>
+    <string name="tip_visit_sick">অসুস্থকে দেখতে যান</string>
+    <string name="tip_visit_sick_body">যে অসুস্থকে দেখতে যায়, ফিরে আসা পর্যন্ত সে জান্নাতের ফল আহরণে থাকে। কাউকে দেখতে যান, না পারলে ফোন করুন।</string>
+    <string name="tip_visit_sick_src">মুসলিম ২৫৬৮</string>
+    <string name="tip_adhkar">সকাল-সন্ধ্যার জিকির</string>
+    <string name="tip_adhkar_body">সকালে দৃঢ় বিশ্বাসে সাইয়িদুল ইস্তিগফার পড়ুন: সেদিন মারা গেলে সে জান্নাতি। সন্ধ্যায়ও তাই।</string>
+    <string name="tip_adhkar_src">বুখারি ৬৩০৬</string>
+    <string name="tonight_eid_fitr_eve">আগামীকাল ঈদুল ফিতর। আজ রাত থেকে তাকবির বলুন, আর সদকাতুল ফিতর না দিয়ে থাকলে ঈদের নামাজের আগে দিন।</string>
+    <string name="tonight_eid_fitr_eve_src">বুখারি ১৫০৩</string>
+    <string name="tonight_eid_adha_eve">আগামীকাল ঈদুল আজহা। তাকবির চালিয়ে যান; কুরবানি ঈদের নামাজের পরে।</string>
+    <string name="tonight_eid_adha_eve_src">বুখারি ৯৬৫</string>
+    <string name="tonight_qadr_night">এই বেজোড় রাত হতে পারে লাইলাতুল কদর, হাজার মাসের চেয়ে উত্তম। নামাজ পড়ুন আর বলুন: আল্লাহুম্মা ইন্নাকা আফুউন তুহিব্বুল আফওয়া ফা’ফু আন্নি।</string>
+    <string name="tonight_qadr_night_src">কুরআন ৯৭:৩ · তিরমিজি ৩৫১৩</string>
+    <string name="tonight_ramadan_night">আজ রাতে তারাবি, আর ফজরের আগে সেহরি: তাতে বরকত আছে।</string>
+    <string name="tonight_ramadan_night_src">বুখারি ৩৭, ১৯২৩</string>
+    <string name="tonight_fast_ahead">সামনে: %1$s। রোজার নিয়ত করুন, আর ফজরের আগে সেহরি খান: তাতে বরকত আছে।</string>
+    <string name="tonight_fast_ahead_src">বুখারি ১৯২৩</string>
+    <!-- Redesign 2026-12 -->
+    <string name="day_expand">আমলগুলো দেখুন</string>
+    <string name="day_collapse">লুকান</string>
+    <string name="streak_empty_title">এখনো স্ট্রিক নেই</string>
+    <string name="streak_empty_body">পরের সালাত সময়মতো লগ করে শুরু করুন।</string>
+    <string name="hero_left_until">বাকি · শেষ %1$s</string>
+    <string name="quest_add_five">+৫ পৃষ্ঠা</string>
+    <string name="quest_log_one">একটি লগ করুন: %1$s</string>
+    <string name="ok">ঠিক আছে</string>
+    <string name="settings_update">হালনাগাদ</string>
+    <string name="nudge_label">শেষ হওয়ার আগে মনে করানো</string>
+    <string name="nudge_value">ওয়াক্ত শেষ হওয়ার %1$d মিনিট আগে</string>
+    <string name="bedtime_label">ঘুমের সময়</string>
+    <string name="khutbah_label">মসজিদে খুতবা</string>
+    <string name="khutbah_range">সকাল ১১টা থেকে বিকাল ৩টার মধ্যে</string>
+    <string name="hijri_no_shift">কোনো পরিবর্তন নেই</string>
+    <string name="hijri_shift">%1$+d দিন</string>
+    <string name="permissions_title">অনুমতি</string>
+    <string name="permissions_fix">অনুমতি দিন</string>
+    <string name="method_label">পদ্ধতি</string>
+    <string name="theme_label">থিম</string>
+    <string name="tasbih_options">কাউন্টার অপশন</string>
+    <string name="tasbih_choose">যিকির বাছুন</string>
+    <string name="nav_journey">যাত্রা</string>
+    <string name="log_a_deed">আমল লিখুন</string>
+    <string name="undo">ফিরিয়ে আনুন</string>
+    <string name="loading">লোড হচ্ছে</string>
+    <string name="duas_saved_empty_title">এখনো কিছু রাখা হয়নি</string>
+    <string name="duas_no_results_title">মেলে এমন দোয়া নেই</string>
+    <string name="cd_open_ranks">র‍্যাংক দেখুন</string>
+    <!-- Account (Google sign-in) -->
+    <string name="account_title">অ্যাকাউন্ট</string>
+    <string name="account_guest">সাইন ইন করা নেই</string>
+    <string name="account_guest_body">আপনার স্কোয়াড ও ইতিহাস শুধু এই ফোনেই আছে। আবার ইনস্টল করলে বা ফোন বদলালে তা রাখতে সাইন ইন করুন।</string>
+    <string name="account_google">Google দিয়ে চালিয়ে যান</string>
+    <string name="account_signed_in">Google দিয়ে সাইন ইন করা</string>
+    <string name="account_sign_out">সাইন আউট</string>
+    <string name="account_sign_out_body">আপনার ইতিহাস এই ফোনেই থাকবে। এই অ্যাকাউন্টের স্কোয়াডগুলো আবার সাইন ইন না করা পর্যন্ত দেখা যাবে না।</string>
+    <string name="account_linked">সাইন ইন হয়েছে। আপনার স্কোয়াড ও ইতিহাস এখন Google অ্যাকাউন্টে সংরক্ষিত।</string>
+    <string name="account_restored">আবার স্বাগতম। আপনার ইতিহাস ফিরিয়ে আনা হচ্ছে।</string>
+    <string name="account_signed_out">সাইন আউট হয়েছে</string>
+    <string name="account_failed">Google সাইন ইন কাজ করেনি। আবার চেষ্টা করুন।</string>
+    <string name="account_no_google">এই ফোনে কোনো Google অ্যাকাউন্ট নেই। সিস্টেম সেটিংসে যোগ করে আবার চেষ্টা করুন।</string>
+    <string name="account_unconfigured">এই বিল্ডে Google সাইন ইন সেট করা নেই।</string>
+    <string name="account_provider_off">সার্ভারে Google সাইন ইন বন্ধ আছে।</string>
+    <string name="account_linking_off">সার্ভার এখনো অ্যাকাউন্ট লিংক করার অনুমতি দেয় না (Supabase-এ manual linking চালু করুন)।</string>
+    <string name="account_banner">Google দিয়ে সাইন ইন করুন, যাতে আবার ইনস্টল করলেও স্কোয়াড ফিরে আসে।</string>
+    <!-- Onboarding -->
+    <string name="setup_tagline">প্রতিটি ওয়াক্তের কোমল সঙ্গী।</string>
+    <string name="setup_point_reminders">প্রতিটি ওয়াক্ত শুরু হলে রিমাইন্ডার, আর শেষ হওয়ার আগে একটু মনে করিয়ে দেওয়া</string>
+    <string name="setup_point_year">এক নজরে আপনার নামাজের বছর, দিনে একটি ঘর</string>
+    <string name="setup_point_squads">প্রাইভেট স্কোয়াডে বন্ধু ও পরিবারের সাথে একসাথে নামাজ</string>
+    <string name="setup_guest">অ্যাকাউন্ট ছাড়াই চালিয়ে যান</string>
+    <string name="setup_get_started">শুরু করুন</string>
+    <string name="setup_guest_note">সাইন ইন করলে ফোন বদলালেও আপনার ইতিহাস ও স্কোয়াড নিরাপদ থাকে। পরে সেটিংস থেকেও করতে পারবেন।</string>
+    <string name="setup_signed_in_as">%1$s হিসেবে সাইন ইন করা</string>
+    <string name="setup_continue">চালিয়ে যান</string>
+    <string name="setup_step">%2$d-এর %1$d</string>
+    <string name="setup_perm_title">কয়েকটি অনুমতি</string>
+    <string name="setup_perm_body">প্রতিটি অনুমতি রিমাইন্ডার কাজ করাতে দরকার। চাইলে বাদ দিতে পারেন; পরে সেটিংস থেকে চালু করা যাবে।</string>
+    <string name="setup_perm_location">লোকেশন</string>
+    <string name="setup_perm_location_body">আপনার আনুমানিক লোকেশন থেকে ফোনেই নামাজের সময় হিসাব হয়। লোকেশন কখনো ফোনের বাইরে যায় না।</string>
+    <string name="setup_locating">আপনার লোকেশন খোঁজা হচ্ছে…</string>
+    <string name="setup_location_set">লোকেশন সেট হয়েছে</string>
+    <string name="setup_perm_notif">নোটিফিকেশন</string>
+    <string name="setup_perm_notif_body">ওয়াক্ত শুরু হলে, শেষ হওয়ার আগে, আর স্কোয়াডের কোমল রিমাইন্ডার।</string>
+    <string name="setup_perm_exact">সময়মতো অ্যালার্ম</string>
+    <string name="setup_perm_exact_body">যাতে রিমাইন্ডার কয়েক মিনিট দেরিতে না এসে ঠিক সময়ে আসে।</string>
+    <string name="setup_perm_later">লোকেশন ছাড়া এখনো নামাজের সময় হিসাব করা যাবে না। যেকোনো সময় সেটিংস থেকে সেট করতে পারবেন।</string>
+    <string name="setup_allow">অনুমতি দিন</string>
+    <string name="setup_allowed">অনুমতি দেওয়া আছে</string>
+    <string name="setup_prefs_title">নিজের মতো করে নিন</string>
+    <string name="setup_prefs_body">এখানের সবকিছু পরে সেটিংস থেকে বদলানো যাবে।</string>
+    <string name="setup_name">আপনার নাম</string>
+    <string name="setup_name_hint">স্কোয়াডের সদস্যরা যা দেখবে (ঐচ্ছিক)</string>
+    <string name="setup_ready_title">সব প্রস্তুত</string>
+    <string name="setup_ready_body">একবার ঘুরে দেখবেন? ট্যুরে প্রায় এক মিনিট লাগে, আর অ্যাপের প্রতিটি অংশ কী করে তা দেখায়।</string>
+    <string name="setup_tour">ঘুরিয়ে দেখান</string>
+    <string name="setup_skip_tour">থাক, নিজেই দেখে নেব</string>
+
+    <!-- Tour -->
+    <string name="tour_counter">%2$d-এর %1$d</string>
+    <string name="tour_next">পরবর্তী</string>
+    <string name="tour_done">শেষ</string>
+    <string name="tour_skip">ট্যুর বাদ দিন</string>
+    <string name="help_section">সাহায্য</string>
+    <string name="tour_replay">ট্যুর দেখুন</string>
+    <string name="tour_replay_body">এক মিনিটে পুরো অ্যাপ ঘুরে দেখা</string>
+    <string name="tour_hero_title">এখনকার ওয়াক্ত</string>
+    <string name="tour_hero_body">এখন কোন নামাজের সময়, আর কতক্ষণ বাকি। নামাজ পড়লে "সময়মতো" বা "আদায়" চেপে লগ করুন এবং হাসানাহ অর্জন করুন।</string>
+    <string name="tour_pills_title">আজকের পাঁচ ওয়াক্ত</string>
+    <string name="tour_pills_body">দিনের প্রতিটি ওয়াক্ত এক নজরে। দেরিতে হলেও লগ করতে একটিতে চাপুন; দেরিতে পড়া নামাজও গণ্য হয়।</string>
+    <string name="tour_hasanah_title">হাসানাহ ও র‍্যাংক</string>
+    <string name="tour_hasanah_body">প্রতিটি নামাজ ও নেক আমলে হাসানাহ জমে, আর তার সাথে আপনার র‍্যাংক বাড়ে। পুরো র‍্যাংক দেখতে এখানে চাপুন।</string>
+    <string name="tour_night_title">ঘুমের রিমাইন্ডার</string>
+    <string name="tour_night_body">মাগরিবের পর এখানে একটি কার্ড আসে, যা ফজরের জন্য সময়মতো ঘুমাতে সাহায্য করে; রাত যত গভীর হয়, অ্যাপ ধীরে ধীরে লাল হয়। রাতের শেষ তৃতীয়াংশে তাহাজ্জুদের দাওয়াত দেয়।</string>
+    <string name="tour_day_title">দিনের সুন্নাহ</string>
+    <string name="tour_day_body">বিশেষ দিন, সুন্নাহ রোজা আর আজকের একটি ছোট সুন্নাহ। আমল করা হলে টিক দিন, হাসানাহ পাবেন।</string>
+    <string name="tour_heatmap_title">আপনার নামাজের বছর</string>
+    <string name="tour_heatmap_body">দিনে একটি ঘর: রং যত গাঢ়, দিন তত পূর্ণ। কী লগ করেছেন দেখতে যেকোনো দিনে চাপুন।</string>
+    <string name="tour_quran_title">কুরআন</string>
+    <string name="tour_quran_body">অনুবাদসহ যেকোনো সূরা পড়ুন আর তিলাওয়াত শুনুন, স্ক্রিন বন্ধ থাকলেও। অফলাইনে পড়তে সূরা ডাউনলোড করুন।</string>
+    <string name="tour_dhikr_title">জিকির</string>
+    <string name="tour_dhikr_body">হাতে অনুভব করা যায় এমন তাসবিহ কাউন্টার, নামাজের পর ও ঘুমের আগের জিকিরসহ, আর দোয়ার সংগ্রহ।</string>
+    <string name="tour_deeds_title">আমল</string>
+    <string name="tour_deeds_body">ফরজের বাইরে প্রতিদিনের কোয়েস্ট: সুন্নাত নামাজ, কুরআনের পৃষ্ঠা, জিকির, সদকা, রোজা। পাঁচ ওয়াক্ত ফরজ পূর্ণ করলে প্রতিটি আমলে ১.৫ গুণ।</string>
+    <string name="tour_fab_title">আমল লগ করুন</string>
+    <string name="tour_fab_body">যেকোনো সময় + চেপে দুই-এক ট্যাপে নেক আমল লগ করুন।</string>
+    <string name="tour_squads_title">স্কোয়াড</string>
+    <string name="tour_squads_body">প্রাইভেট স্কোয়াড তৈরি করুন বা কোড দিয়ে যোগ দিন। একে অপরের সপ্তাহ দেখুন, একসাথে লক্ষ্যে কাজ করুন, আর ওয়াক্ত শেষের আগে কোমলভাবে মনে করিয়ে দিন।</string>
+    <string name="tour_settings_title">সেটিংস</string>
+    <string name="tour_settings_body">নামাজের সময়, রিমাইন্ডার, ঘুমের রিমাইন্ডার, জুমআ, অ্যাকাউন্ট আর ভাষা। এখান থেকে আবার এই ট্যুর দেখতে পারবেন।</string>
+    <string name="setup_location_off">এই ফোনে লোকেশন বন্ধ আছে। নামাজের সময় হিসাব করতে চালু করুন।</string>
+    <string name="setup_turn_on">চালু করুন</string>
+    <string name="setup_retry">আবার চেষ্টা</string>
+</resources>

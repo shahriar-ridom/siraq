@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.Wakt" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/wakt_window</item>
+    </style>
+</resources>

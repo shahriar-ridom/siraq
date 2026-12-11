@@ -1,0 +1,5 @@
+# Startup and first-use paths, compiled ahead of time so the first scroll and the first tab
+# switch don't run in the interpreter. Library profiles (Compose, Material 3, navigation) ship
+# inside the libraries; this covers the app's own code.
+HSPLapp/wakt/**->**(**)**
+Lapp/wakt/**;

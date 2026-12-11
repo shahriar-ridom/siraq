@@ -1,0 +1,8 @@
+<resources>
+    <color name="wakt_window">#FFFFFF</color>
+    <color name="wakt_launcher_bg">#182B2D</color>
+    <color name="wakt_progress">#2F7F81</color>
+    <color name="wakt_night">#D93A3F</color>
+    <color name="wakt_friday">#2F7F81</color>
+    <color name="wakt_progress_nudge">#FDD661</color>
+</resources>

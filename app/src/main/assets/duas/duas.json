@@ -1,0 +1,1755 @@
+{
+  "categories": [
+    {
+      "id": "jumuah",
+      "icon": "friday",
+      "name": {
+        "en": "Jumu'ah",
+        "bn": "জুমা"
+      },
+      "duas": [
+        "salawat_ibrahimiyyah",
+        "enter_masjid",
+        "after_adhan",
+        "rabbana_atina",
+        "sayyid_istighfar",
+        "yunus"
+      ]
+    },
+    {
+      "id": "morning_evening",
+      "icon": "sun",
+      "name": {
+        "en": "Morning & evening",
+        "bn": "সকাল-সন্ধ্যা"
+      },
+      "duas": [
+        "ayat_kursi",
+        "three_quls",
+        "sayyid_istighfar",
+        "asbahna",
+        "bika_asbahna",
+        "bismillah_la_yadurr",
+        "hasbiyallah",
+        "raditu",
+        "ya_hayyu",
+        "subhanallah_bihamdihi"
+      ]
+    },
+    {
+      "id": "sleep",
+      "icon": "moon",
+      "name": {
+        "en": "Sleep & waking",
+        "bn": "ঘুম ও জাগরণ"
+      },
+      "duas": [
+        "before_sleep",
+        "qini_adhabak",
+        "on_waking",
+        "bad_dream"
+      ]
+    },
+    {
+      "id": "salah",
+      "icon": "salah",
+      "name": {
+        "en": "After salah",
+        "bn": "নামাজের পর"
+      },
+      "duas": [
+        "after_salah_istighfar",
+        "after_salah_tasbih",
+        "ainni",
+        "ayat_kursi"
+      ]
+    },
+    {
+      "id": "masjid",
+      "icon": "masjid",
+      "name": {
+        "en": "Wudu, adhan & masjid",
+        "bn": "অজু, আজান ও মসজিদ"
+      },
+      "duas": [
+        "before_wudu",
+        "after_wudu",
+        "after_adhan",
+        "enter_masjid",
+        "leave_masjid"
+      ]
+    },
+    {
+      "id": "food",
+      "icon": "food",
+      "name": {
+        "en": "Food & drink",
+        "bn": "খাবার ও পানীয়"
+      },
+      "duas": [
+        "before_eating",
+        "forgot_bismillah",
+        "after_eating",
+        "for_host",
+        "breaking_fast"
+      ]
+    },
+    {
+      "id": "home",
+      "icon": "home",
+      "name": {
+        "en": "Home, clothes & toilet",
+        "bn": "ঘর, পোশাক ও শৌচাগার"
+      },
+      "duas": [
+        "leave_home",
+        "enter_home",
+        "enter_toilet",
+        "leave_toilet",
+        "new_clothes",
+        "mirror"
+      ]
+    },
+    {
+      "id": "travel",
+      "icon": "travel",
+      "name": {
+        "en": "Travel",
+        "bn": "সফর"
+      },
+      "duas": [
+        "riding",
+        "stopping_place",
+        "leave_home"
+      ]
+    },
+    {
+      "id": "distress",
+      "icon": "heart",
+      "name": {
+        "en": "Worry & hardship",
+        "bn": "দুশ্চিন্তা ও বিপদ"
+      },
+      "duas": [
+        "hamm_hazan",
+        "yunus",
+        "karb",
+        "hasbunallah",
+        "musibah",
+        "anger"
+      ]
+    },
+    {
+      "id": "forgiveness",
+      "icon": "forgive",
+      "name": {
+        "en": "Forgiveness",
+        "bn": "ক্ষমা প্রার্থনা"
+      },
+      "duas": [
+        "sayyid_istighfar",
+        "astaghfirullah_atubu",
+        "rabbighfir_li",
+        "afuwwun",
+        "zalamna"
+      ]
+    },
+    {
+      "id": "health",
+      "icon": "health",
+      "name": {
+        "en": "Illness & healing",
+        "bn": "অসুস্থতা ও আরোগ্য"
+      },
+      "duas": [
+        "visit_sick",
+        "ruqyah_rabb_nas",
+        "pain"
+      ]
+    },
+    {
+      "id": "people",
+      "icon": "people",
+      "name": {
+        "en": "Family & people",
+        "bn": "পরিবার ও মানুষ"
+      },
+      "duas": [
+        "parents",
+        "spouse_children",
+        "muqim_salah",
+        "sneezing",
+        "jazakallah",
+        "newlywed"
+      ]
+    },
+    {
+      "id": "weather",
+      "icon": "weather",
+      "name": {
+        "en": "Rain & weather",
+        "bn": "বৃষ্টি ও আবহাওয়া"
+      },
+      "duas": [
+        "rain",
+        "after_rain",
+        "wind",
+        "thunder"
+      ]
+    },
+    {
+      "id": "guidance",
+      "icon": "book",
+      "name": {
+        "en": "Guidance & knowledge",
+        "bn": "হিদায়াত ও জ্ঞান"
+      },
+      "duas": [
+        "rabbana_atina",
+        "zidni_ilma",
+        "infani",
+        "sharh_sadri",
+        "la_tuzigh",
+        "faqir"
+      ]
+    }
+  ],
+  "duas": [
+    {
+      "id": "salawat_ibrahimiyyah",
+      "title": {
+        "en": "Salawat Ibrahimiyyah",
+        "bn": "দরুদে ইবরাহীম"
+      },
+      "note": {
+        "en": "Send salawat on the Prophet ﷺ often on Friday (Abu Dawud 1047).",
+        "bn": "শুক্রবারে নবী ﷺ-এর ওপর বেশি বেশি দরুদ পড়ুন (আবু দাউদ ১০৪৭)।"
+      },
+      "ar": "اللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللّٰهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+      "tr": "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallayta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidum Majid. Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad, kama barakta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidum Majid.",
+      "tr_bn": "আল্লাহুম্মা সাল্লি আলা মুহাম্মাদিঁও ওয়া আলা আলি মুহাম্মাদ, কামা সাল্লাইতা আলা ইবরাহীমা ওয়া আলা আলি ইবরাহীম, ইন্নাকা হামীদুম মাজীদ। আল্লাহুম্মা বারিক আলা মুহাম্মাদিঁও ওয়া আলা আলি মুহাম্মাদ, কামা বারাকতা আলা ইবরাহীমা ওয়া আলা আলি ইবরাহীম, ইন্নাকা হামীদুম মাজীদ।",
+      "meaning": {
+        "en": "O Allah, send prayers on Muhammad and the family of Muhammad, as You sent prayers on Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious.",
+        "bn": "হে আল্লাহ, মুহাম্মাদ ও মুহাম্মাদের পরিবারের ওপর রহমত বর্ষণ করুন, যেমন আপনি ইবরাহীম ও ইবরাহীমের পরিবারের ওপর রহমত বর্ষণ করেছেন; নিশ্চয়ই আপনি প্রশংসিত, মহিমান্বিত। হে আল্লাহ, মুহাম্মাদ ও মুহাম্মাদের পরিবারের ওপর বরকত দিন, যেমন আপনি ইবরাহীম ও ইবরাহীমের পরিবারের ওপর বরকত দিয়েছেন; নিশ্চয়ই আপনি প্রশংসিত, মহিমান্বিত।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "3370"
+        },
+        {
+          "book": "muslim",
+          "ref": "406"
+        }
+      ]
+    },
+    {
+      "id": "ayat_kursi",
+      "title": {
+        "en": "Ayat al-Kursi",
+        "bn": "আয়াতুল কুরসি"
+      },
+      "note": {
+        "en": "Morning, evening, after each salah and before sleep.",
+        "bn": "সকাল-সন্ধ্যা, প্রতি নামাজের পর ও ঘুমের আগে।"
+      },
+      "ar": "اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+      "tr": "Allahu la ilaha illa huwal-hayyul-qayyum. La ta'khudhuhu sinatun wa la nawm. Lahu ma fis-samawati wa ma fil-ard. Man dhal-ladhi yashfa'u 'indahu illa bi-idhnih. Ya'lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bi-shay'im-min 'ilmihi illa bima sha'. Wasi'a kursiyyuhus-samawati wal-ard, wa la ya'uduhu hifdhuhuma, wa huwal-'aliyyul-'adhim.",
+      "tr_bn": "আল্লাহু লা ইলাহা ইল্লা হুয়াল হাইয়ুল কাইয়ুম। লা তা'খুযুহু সিনাতুঁও ওয়ালা নাউম। লাহু মা ফিস সামাওয়াতি ওয়ামা ফিল আরদ। মান যাল্লাযী ইয়াশফাউ ইনদাহু ইল্লা বিইযনিহ। ইয়া'লামু মা বাইনা আইদীহিম ওয়ামা খালফাহুম, ওয়ালা ইউহীতূনা বিশাইয়িম মিন ইলমিহী ইল্লা বিমা শা-আ। ওয়াসিআ কুরসিইয়ুহুস সামাওয়াতি ওয়াল আরদ, ওয়ালা ইয়াঊদুহু হিফযুহুমা, ওয়া হুয়াল আলিইয়ুল আযীম।",
+      "meaning": {
+        "en": "Allah: there is no god but Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and the earth. Who could intercede with Him except by His permission? He knows what is before them and what is behind them, and they grasp nothing of His knowledge except what He wills. His Kursi extends over the heavens and the earth, and guarding them does not tire Him. He is the Most High, the Most Great.",
+        "bn": "আল্লাহ, তিনি ছাড়া কোনো ইলাহ নেই; তিনি চিরঞ্জীব, সবকিছুর ধারক। তন্দ্রা ও নিদ্রা তাঁকে স্পর্শ করে না। আসমান ও জমিনে যা কিছু আছে সবই তাঁর। কে আছে যে তাঁর অনুমতি ছাড়া তাঁর কাছে সুপারিশ করবে? তাদের সামনে ও পেছনে যা আছে তিনি তা জানেন; তিনি যা চান তা ছাড়া তাঁর জ্ঞানের কিছুই তারা আয়ত্ত করতে পারে না। তাঁর কুরসি আসমান ও জমিন পরিব্যাপ্ত, আর এ দুটির রক্ষণাবেক্ষণ তাঁকে ক্লান্ত করে না। তিনি সর্বোচ্চ, মহান।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "2:255"
+        },
+        {
+          "book": "nasai_kubra",
+          "ref": "9848"
+        }
+      ]
+    },
+    {
+      "id": "three_quls",
+      "title": {
+        "en": "The three Quls",
+        "bn": "তিন কুল"
+      },
+      "note": {
+        "en": "Recite al-Ikhlas, al-Falaq and an-Nas, each three times, morning and evening.",
+        "bn": "সূরা ইখলাস, ফালাক ও নাস, প্রতিটি তিনবার করে সকাল-সন্ধ্যায় পড়ুন।"
+      },
+      "ar": "قُلْ هُوَ اللّٰهُ أَحَدٌ ۝ اللّٰهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ\n\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ\n\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+      "tr": "Qul huwallahu ahad. Allahus-samad. Lam yalid wa lam yulad. Wa lam yakul-lahu kufuwan ahad.\n\nQul a'udhu bi-rabbil-falaq. Min sharri ma khalaq. Wa min sharri ghasiqin idha waqab. Wa min sharrin-naffathati fil-'uqad. Wa min sharri hasidin idha hasad.\n\nQul a'udhu bi-rabbin-nas. Malikin-nas. Ilahin-nas. Min sharril-waswasil-khannas. Alladhi yuwaswisu fi sudurin-nas. Minal-jinnati wan-nas.",
+      "tr_bn": "কুল হুয়াল্লাহু আহাদ। আল্লাহুস সামাদ। লাম ইয়ালিদ ওয়ালাম ইউলাদ। ওয়ালাম ইয়াকুল্লাহু কুফুওয়ান আহাদ।\n\nকুল আঊযু বিরাব্বিল ফালাক। মিন শাররি মা খালাক। ওয়া মিন শাররি গাসিকিন ইযা ওয়াকাব। ওয়া মিন শাররিন নাফফাসাতি ফিল উকাদ। ওয়া মিন শাররি হাসিদিন ইযা হাসাদ।\n\nকুল আঊযু বিরাব্বিন নাস। মালিকিন নাস। ইলাহিন নাস। মিন শাররিল ওয়াসওয়াসিল খান্নাস। আল্লাযী ইউওয়াসউইসু ফী সুদূরিন নাস। মিনাল জিন্নাতি ওয়ান নাস।",
+      "meaning": {
+        "en": "Say: He is Allah, the One; Allah, the Self-Sufficient. He neither begets nor was begotten, and there is none comparable to Him.\n\nSay: I seek refuge in the Lord of daybreak, from the evil of what He created, from the evil of the night when it settles, from the evil of those who blow on knots, and from the evil of an envier when he envies.\n\nSay: I seek refuge in the Lord of mankind, the King of mankind, the God of mankind, from the evil of the retreating whisperer, who whispers in the hearts of mankind, from among jinn and mankind.",
+        "bn": "বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়; আল্লাহ অমুখাপেক্ষী। তিনি কাউকে জন্ম দেননি, কেউ তাঁকে জন্ম দেয়নি, আর তাঁর সমতুল্য কেউ নেই।\n\nবলুন, আমি আশ্রয় চাই ঊষার রবের কাছে, তিনি যা সৃষ্টি করেছেন তার অনিষ্ট থেকে, রাতের অন্ধকারের অনিষ্ট থেকে যখন তা ছেয়ে যায়, গিঁটে ফুঁ দেওয়া নারীদের অনিষ্ট থেকে, আর হিংসুকের অনিষ্ট থেকে যখন সে হিংসা করে।\n\nবলুন, আমি আশ্রয় চাই মানুষের রবের কাছে, মানুষের অধিপতির কাছে, মানুষের ইলাহের কাছে, আত্মগোপনকারী কুমন্ত্রণাদাতার অনিষ্ট থেকে, যে মানুষের অন্তরে কুমন্ত্রণা দেয়, জিন ও মানুষের মধ্য থেকে।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "5082"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "3575"
+        }
+      ],
+      "repeat": 3
+    },
+    {
+      "id": "sayyid_istighfar",
+      "title": {
+        "en": "Sayyid al-Istighfar",
+        "bn": "সাইয়্যিদুল ইস্তিগফার"
+      },
+      "note": {
+        "en": "The best way to ask forgiveness. Said with conviction in the morning or evening, whoever dies that day or night enters Paradise.",
+        "bn": "ক্ষমা চাওয়ার শ্রেষ্ঠ দোয়া। দৃঢ় বিশ্বাসের সাথে সকালে বা সন্ধ্যায় পড়ে কেউ সেদিন বা সেরাতে মারা গেলে জান্নাতে যাবে।"
+      },
+      "ar": "اللّٰهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+      "tr": "Allahumma anta rabbi la ilaha illa ant, khalaqtani wa ana 'abduk, wa ana 'ala 'ahdika wa wa'dika mastata't, a'udhu bika min sharri ma sana't, abu'u laka bi-ni'matika 'alayya, wa abu'u laka bi-dhanbi faghfir li, fa-innahu la yaghfirudh-dhunuba illa ant.",
+      "tr_bn": "আল্লাহুম্মা আনতা রাব্বী লা ইলাহা ইল্লা আনতা, খালাকতানী ওয়া আনা আবদুকা, ওয়া আনা আলা আহদিকা ওয়া ওয়া'দিকা মাসতাতা'তু, আঊযু বিকা মিন শাররি মা সানা'তু, আবূউ লাকা বিনি'মাতিকা আলাইয়া, ওয়া আবূউ লাকা বিযাম্বী ফাগফির লী, ফাইন্নাহু লা ইয়াগফিরুয যুনূবা ইল্লা আনতা।",
+      "meaning": {
+        "en": "O Allah, You are my Lord; there is no god but You. You created me and I am Your servant, and I keep to Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for none forgives sins but You.",
+        "bn": "হে আল্লাহ, আপনি আমার রব; আপনি ছাড়া কোনো ইলাহ নেই। আপনি আমাকে সৃষ্টি করেছেন এবং আমি আপনার বান্দা। আমি সাধ্যমতো আপনার সাথে কৃত অঙ্গীকার ও প্রতিশ্রুতির ওপর আছি। আমি যা করেছি তার অনিষ্ট থেকে আপনার আশ্রয় চাই। আমার ওপর আপনার নিয়ামত স্বীকার করছি এবং আমার গুনাহও স্বীকার করছি। অতএব আমাকে ক্ষমা করুন, কারণ আপনি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "6306"
+        }
+      ]
+    },
+    {
+      "id": "asbahna",
+      "title": {
+        "en": "We have reached the morning",
+        "bn": "আমরা সকালে উপনীত হয়েছি"
+      },
+      "note": {
+        "en": "In the evening say amsayna wa amsal-mulku lillah, and \"this night\" in place of \"this day\".",
+        "bn": "সন্ধ্যায় বলুন “আমসাইনা ওয়া আমসাল মুলকু লিল্লাহ” এবং “এই দিনের” জায়গায় “এই রাতের”।"
+      },
+      "ar": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلّٰهِ، وَالْحَمْدُ لِلّٰهِ، لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+      "tr": "Asbahna wa asbahal-mulku lillah, wal-hamdu lillah, la ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir. Rabbi as'aluka khayra ma fi hadhal-yawmi wa khayra ma ba'dah, wa a'udhu bika min sharri ma fi hadhal-yawmi wa sharri ma ba'dah. Rabbi a'udhu bika minal-kasali wa su'il-kibar. Rabbi a'udhu bika min 'adhabin fin-nari wa 'adhabin fil-qabr.",
+      "tr_bn": "আসবাহনা ওয়া আসবাহাল মুলকু লিল্লাহ, ওয়াল হামদু লিল্লাহ, লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু ওয়া হুয়া আলা কুল্লি শাইয়িন কাদীর। রাব্বি আসআলুকা খাইরা মা ফী হাযাল ইয়াওমি ওয়া খাইরা মা বা'দাহু, ওয়া আঊযু বিকা মিন শাররি মা ফী হাযাল ইয়াওমি ওয়া শাররি মা বা'দাহু। রাব্বি আঊযু বিকা মিনাল কাসালি ওয়া সূইল কিবার। রাব্বি আঊযু বিকা মিন আযাবিন ফিন নারি ওয়া আযাবিন ফিল কাবর।",
+      "meaning": {
+        "en": "We have reached the morning and the whole kingdom belongs to Allah. Praise is for Allah. There is no god but Allah alone, without partner; His is the kingdom and His is the praise, and He has power over all things. My Lord, I ask You for the good of this day and the good after it, and I seek refuge in You from the evil of this day and the evil after it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.",
+        "bn": "আমরা সকালে উপনীত হয়েছি এবং সমস্ত রাজত্বও আল্লাহর জন্য সকালে উপনীত হয়েছে। সকল প্রশংসা আল্লাহর। আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি এক, তাঁর কোনো শরিক নেই; রাজত্ব তাঁরই, প্রশংসাও তাঁরই, এবং তিনি সবকিছুর ওপর ক্ষমতাবান। হে আমার রব, এই দিনের কল্যাণ ও এর পরের কল্যাণ আপনার কাছে চাই, আর এই দিনের অনিষ্ট ও এর পরের অনিষ্ট থেকে আপনার আশ্রয় চাই। হে আমার রব, অলসতা ও বার্ধক্যের কষ্ট থেকে আপনার আশ্রয় চাই। হে আমার রব, জাহান্নামের আজাব ও কবরের আজাব থেকে আপনার আশ্রয় চাই।"
+      },
+      "sources": [
+        {
+          "book": "muslim",
+          "ref": "2723"
+        }
+      ]
+    },
+    {
+      "id": "bika_asbahna",
+      "title": {
+        "en": "By You we enter the morning",
+        "bn": "আপনার নামেই আমাদের সকাল"
+      },
+      "note": {
+        "en": "In the evening: allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namutu, wa ilaykal-masir.",
+        "bn": "সন্ধ্যায়: আল্লাহুম্মা বিকা আমসাইনা, ওয়া বিকা আসবাহনা, ওয়া বিকা নাহইয়া, ওয়া বিকা নামুতু, ওয়া ইলাইকাল মাসির।"
+      },
+      "ar": "اللّٰهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
+      "tr": "Allahumma bika asbahna, wa bika amsayna, wa bika nahya, wa bika namutu, wa ilaykan-nushur.",
+      "tr_bn": "আল্লাহুম্মা বিকা আসবাহনা, ওয়া বিকা আমসাইনা, ওয়া বিকা নাহইয়া, ওয়া বিকা নামূতু, ওয়া ইলাইকান নুশূর।",
+      "meaning": {
+        "en": "O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection.",
+        "bn": "হে আল্লাহ, আপনার নামেই আমরা সকালে উপনীত হই, আপনার নামেই সন্ধ্যায় উপনীত হই, আপনার নামেই বাঁচি ও মরি, আর আপনার কাছেই পুনরুত্থান।"
+      },
+      "sources": [
+        {
+          "book": "tirmidhi",
+          "ref": "3391"
+        },
+        {
+          "book": "abudawud",
+          "ref": "5068"
+        }
+      ]
+    },
+    {
+      "id": "bismillah_la_yadurr",
+      "title": {
+        "en": "In the name of Allah, with whose name nothing harms",
+        "bn": "আল্লাহর নামে, যাঁর নামের সাথে কিছুই ক্ষতি করে না"
+      },
+      "ar": "بِسْمِ اللّٰهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+      "tr": "Bismillahil-ladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-sami'ul-'alim.",
+      "tr_bn": "বিসমিল্লাহিল্লাযী লা ইয়াদুররু মাআসমিহী শাইউন ফিল আরদি ওয়ালা ফিস সামা-ই ওয়া হুয়াস সামীউল আলীম।",
+      "meaning": {
+        "en": "In the name of Allah, with whose name nothing on earth or in the heavens can cause harm, and He is the All-Hearing, the All-Knowing.",
+        "bn": "আল্লাহর নামে, যাঁর নামের সাথে আসমান ও জমিনের কোনো কিছুই ক্ষতি করতে পারে না; তিনি সর্বশ্রোতা, সর্বজ্ঞ।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "5088"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "3388"
+        }
+      ],
+      "repeat": 3
+    },
+    {
+      "id": "hasbiyallah",
+      "title": {
+        "en": "Allah is sufficient for me",
+        "bn": "আল্লাহই আমার জন্য যথেষ্ট"
+      },
+      "ar": "حَسْبِيَ اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+      "tr": "Hasbiyallahu la ilaha illa huwa, 'alayhi tawakkaltu wa huwa rabbul-'arshil-'adhim.",
+      "tr_bn": "হাসবিয়াল্লাহু লা ইলাহা ইল্লা হুয়া, আলাইহি তাওয়াক্কালতু ওয়া হুয়া রাব্বুল আরশিল আযীম।",
+      "meaning": {
+        "en": "Allah is sufficient for me; there is no god but Him. In Him I put my trust, and He is the Lord of the Mighty Throne.",
+        "bn": "আল্লাহই আমার জন্য যথেষ্ট; তিনি ছাড়া কোনো ইলাহ নেই। তাঁর ওপরই আমি ভরসা করি, আর তিনি মহান আরশের রব।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "9:129"
+        },
+        {
+          "book": "abudawud",
+          "ref": "5081"
+        }
+      ],
+      "repeat": 7
+    },
+    {
+      "id": "raditu",
+      "title": {
+        "en": "I am pleased with Allah as my Lord",
+        "bn": "আল্লাহকে রব হিসেবে পেয়ে আমি সন্তুষ্ট"
+      },
+      "ar": "رَضِيتُ بِاللّٰهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+      "tr": "Raditu billahi rabba, wa bil-islami dina, wa bi-Muhammadin sallallahu 'alayhi wa sallama nabiyya.",
+      "tr_bn": "রাদীতু বিল্লাহি রাব্বা, ওয়া বিল ইসলামি দীনা, ওয়া বিমুহাম্মাদিন সাল্লাল্লাহু আলাইহি ওয়াসাল্লামা নাবিইয়া।",
+      "meaning": {
+        "en": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad ﷺ as my Prophet.",
+        "bn": "আমি সন্তুষ্ট আল্লাহকে রব হিসেবে, ইসলামকে দ্বীন হিসেবে এবং মুহাম্মাদ ﷺ-কে নবী হিসেবে পেয়ে।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "5072"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "3389"
+        }
+      ],
+      "repeat": 3
+    },
+    {
+      "id": "ya_hayyu",
+      "title": {
+        "en": "O Ever-Living, O Sustainer",
+        "bn": "হে চিরঞ্জীব, হে চিরস্থায়ী"
+      },
+      "ar": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ",
+      "tr": "Ya hayyu ya qayyumu bi-rahmatika astaghith, aslih li sha'ni kullah, wa la takilni ila nafsi tarfata 'ayn.",
+      "tr_bn": "ইয়া হাইয়ু ইয়া কাইয়ূমু বিরাহমাতিকা আসতাগীস, আসলিহ লী শা'নী কুল্লাহু, ওয়ালা তাকিলনী ইলা নাফসী তারফাতা আইন।",
+      "meaning": {
+        "en": "O Ever-Living, O Sustainer of all, by Your mercy I call for help: set right all my affairs, and do not leave me to myself even for the blink of an eye.",
+        "bn": "হে চিরঞ্জীব, হে সবকিছুর ধারক, আপনার রহমতের উসিলায় সাহায্য চাই। আমার সব বিষয় ঠিক করে দিন, আর এক পলকের জন্যও আমাকে আমার নিজের ওপর ছেড়ে দেবেন না।"
+      },
+      "sources": [
+        {
+          "book": "nasai_kubra",
+          "ref": "10405"
+        },
+        {
+          "book": "hakim",
+          "ref": "2000"
+        }
+      ]
+    },
+    {
+      "id": "subhanallah_bihamdihi",
+      "title": {
+        "en": "Glory and praise be to Allah",
+        "bn": "আল্লাহর পবিত্রতা ও প্রশংসা"
+      },
+      "note": {
+        "en": "A hundred times in the morning and evening.",
+        "bn": "সকাল-সন্ধ্যায় একশো বার।"
+      },
+      "ar": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ",
+      "tr": "Subhanallahi wa bi-hamdih.",
+      "tr_bn": "সুবহানাল্লাহি ওয়া বিহামদিহী।",
+      "meaning": {
+        "en": "Glory be to Allah, and praise be to Him.",
+        "bn": "আল্লাহ পবিত্র এবং সকল প্রশংসা তাঁরই।"
+      },
+      "sources": [
+        {
+          "book": "muslim",
+          "ref": "2692"
+        }
+      ],
+      "repeat": 100
+    },
+    {
+      "id": "before_sleep",
+      "title": {
+        "en": "Before sleeping",
+        "bn": "ঘুমানোর আগে"
+      },
+      "ar": "بِاسْمِكَ اللّٰهُمَّ أَمُوتُ وَأَحْيَا",
+      "tr": "Bismika allahumma amutu wa ahya.",
+      "tr_bn": "বিসমিকা আল্লাহুম্মা আমূতু ওয়া আহইয়া।",
+      "meaning": {
+        "en": "In Your name, O Allah, I die and I live.",
+        "bn": "হে আল্লাহ, আপনার নামেই আমি মরি ও বাঁচি।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "6324"
+        }
+      ],
+      "routine": "before_sleep"
+    },
+    {
+      "id": "qini_adhabak",
+      "title": {
+        "en": "Protect me from Your punishment",
+        "bn": "আপনার আজাব থেকে রক্ষা করুন"
+      },
+      "note": {
+        "en": "Lying on the right side, with the right hand under the cheek.",
+        "bn": "ডান কাতে শুয়ে, ডান হাত গালের নিচে রেখে।"
+      },
+      "ar": "اللّٰهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+      "tr": "Allahumma qini 'adhabaka yawma tab'athu 'ibadak.",
+      "tr_bn": "আল্লাহুম্মা কিনী আযাবাকা ইয়াওমা তাবআসু ইবাদাক।",
+      "meaning": {
+        "en": "O Allah, protect me from Your punishment on the Day You raise up Your servants.",
+        "bn": "হে আল্লাহ, যেদিন আপনি আপনার বান্দাদের পুনরুত্থিত করবেন, সেদিন আমাকে আপনার আজাব থেকে রক্ষা করুন।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "5045"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "3398"
+        }
+      ],
+      "repeat": 3
+    },
+    {
+      "id": "on_waking",
+      "title": {
+        "en": "On waking up",
+        "bn": "ঘুম থেকে জেগে"
+      },
+      "ar": "الْحَمْدُ لِلّٰهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+      "tr": "Alhamdu lillahil-ladhi ahyana ba'da ma amatana wa ilayhin-nushur.",
+      "tr_bn": "আলহামদু লিল্লাহিল্লাযী আহইয়ানা বা'দা মা আমাতানা ওয়া ইলাইহিন নুশূর।",
+      "meaning": {
+        "en": "Praise be to Allah who gave us life after He had caused us to die, and to Him is the resurrection.",
+        "bn": "সকল প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যুর (ঘুমের) পর জীবন দিয়েছেন, আর তাঁর কাছেই পুনরুত্থান।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "6324"
+        }
+      ]
+    },
+    {
+      "id": "bad_dream",
+      "title": {
+        "en": "After a bad dream",
+        "bn": "খারাপ স্বপ্ন দেখলে"
+      },
+      "note": {
+        "en": "Blow lightly to the left three times, seek refuge three times, turn to the other side, and tell no one.",
+        "bn": "বাম দিকে তিনবার হালকা থুথু ফেলুন, তিনবার আশ্রয় চান, পাশ ফিরে শোন, আর কাউকে বলবেন না।"
+      },
+      "ar": "أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+      "tr": "A'udhu billahi minash-shaytanir-rajim.",
+      "tr_bn": "আঊযু বিল্লাহি মিনাশ শাইতানির রাজীম।",
+      "meaning": {
+        "en": "I seek refuge in Allah from Satan, the accursed.",
+        "bn": "আমি বিতাড়িত শয়তান থেকে আল্লাহর আশ্রয় চাই।"
+      },
+      "sources": [
+        {
+          "book": "muslim",
+          "ref": "2262"
+        }
+      ],
+      "repeat": 3
+    },
+    {
+      "id": "after_salah_istighfar",
+      "title": {
+        "en": "Right after the salam",
+        "bn": "সালাম ফেরানোর পরপর"
+      },
+      "note": {
+        "en": "Say astaghfirullah three times, then the rest.",
+        "bn": "তিনবার আস্তাগফিরুল্লাহ বলুন, তারপর বাকিটা।"
+      },
+      "ar": "أَسْتَغْفِرُ اللّٰهَ، أَسْتَغْفِرُ اللّٰهَ، أَسْتَغْفِرُ اللّٰهَ، اللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+      "tr": "Astaghfirullah, astaghfirullah, astaghfirullah. Allahumma antas-salamu wa minkas-salam, tabarakta ya dhal-jalali wal-ikram.",
+      "tr_bn": "আসতাগফিরুল্লাহ, আসতাগফিরুল্লাহ, আসতাগফিরুল্লাহ। আল্লাহুম্মা আনতাস সালামু ওয়া মিনকাস সালাম, তাবারাকতা ইয়া যাল জালালি ওয়াল ইকরাম।",
+      "meaning": {
+        "en": "I ask Allah's forgiveness (three times). O Allah, You are Peace and from You comes peace. Blessed are You, O Possessor of majesty and honour.",
+        "bn": "আমি আল্লাহর কাছে ক্ষমা চাই (তিনবার)। হে আল্লাহ, আপনিই শান্তি, আপনার কাছ থেকেই শান্তি। আপনি বরকতময়, হে মহিমা ও সম্মানের অধিকারী।"
+      },
+      "sources": [
+        {
+          "book": "muslim",
+          "ref": "591"
+        }
+      ]
+    },
+    {
+      "id": "after_salah_tasbih",
+      "title": {
+        "en": "Tasbih after salah",
+        "bn": "নামাজের পর তাসবিহ"
+      },
+      "note": {
+        "en": "SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 33, then once the words below to complete a hundred. Sins are forgiven even if like the foam of the sea.",
+        "bn": "সুবহানাল্লাহ ৩৩, আলহামদুলিল্লাহ ৩৩, আল্লাহু আকবার ৩৩, তারপর নিচের বাক্যটি একবার বলে একশো পূর্ণ করুন। গুনাহ সমুদ্রের ফেনার মতো হলেও ক্ষমা করা হয়।"
+      },
+      "ar": "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+      "tr": "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir.",
+      "tr_bn": "লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু ওয়া হুয়া আলা কুল্লি শাইয়িন কাদীর।",
+      "meaning": {
+        "en": "There is no god but Allah alone, without partner. His is the kingdom and His is the praise, and He has power over all things.",
+        "bn": "আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি এক, তাঁর কোনো শরিক নেই। রাজত্ব তাঁরই, প্রশংসাও তাঁরই, এবং তিনি সবকিছুর ওপর ক্ষমতাবান।"
+      },
+      "sources": [
+        {
+          "book": "muslim",
+          "ref": "597"
+        }
+      ],
+      "routine": "after_salah"
+    },
+    {
+      "id": "ainni",
+      "title": {
+        "en": "Help me to remember You",
+        "bn": "আপনার স্মরণে আমাকে সাহায্য করুন"
+      },
+      "ar": "اللّٰهُمَّ أَعِنِّي عَلَىٰ ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+      "tr": "Allahumma a'inni 'ala dhikrika wa shukrika wa husni 'ibadatik.",
+      "tr_bn": "আল্লাহুম্মা আইন্নী আলা যিকরিকা ওয়া শুকরিকা ওয়া হুসনি ইবাদাতিক।",
+      "meaning": {
+        "en": "O Allah, help me to remember You, to thank You, and to worship You well.",
+        "bn": "হে আল্লাহ, আপনার জিকির, আপনার শুকরিয়া ও সুন্দরভাবে আপনার ইবাদত করতে আমাকে সাহায্য করুন।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "1522"
+        }
+      ]
+    },
+    {
+      "id": "before_wudu",
+      "title": {
+        "en": "Before wudu",
+        "bn": "অজুর শুরুতে"
+      },
+      "ar": "بِسْمِ اللّٰهِ",
+      "tr": "Bismillah.",
+      "tr_bn": "বিসমিল্লাহ।",
+      "meaning": {
+        "en": "In the name of Allah.",
+        "bn": "আল্লাহর নামে।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "101"
+        }
+      ]
+    },
+    {
+      "id": "after_wudu",
+      "title": {
+        "en": "After wudu",
+        "bn": "অজুর পর"
+      },
+      "note": {
+        "en": "The eight gates of Paradise are opened for whoever says it.",
+        "bn": "যে এটি বলে, তার জন্য জান্নাতের আটটি দরজা খুলে দেওয়া হয়।"
+      },
+      "ar": "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+      "tr": "Ash-hadu an la ilaha illallahu wahdahu la sharika lah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.",
+      "tr_bn": "আশহাদু আল লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহু।",
+      "meaning": {
+        "en": "I bear witness that there is no god but Allah alone, without partner, and I bear witness that Muhammad is His servant and messenger.",
+        "bn": "আমি সাক্ষ্য দিচ্ছি যে আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি এক, তাঁর কোনো শরিক নেই; এবং আমি সাক্ষ্য দিচ্ছি যে মুহাম্মাদ তাঁর বান্দা ও রাসুল।"
+      },
+      "sources": [
+        {
+          "book": "muslim",
+          "ref": "234"
+        }
+      ]
+    },
+    {
+      "id": "after_adhan",
+      "title": {
+        "en": "After the adhan",
+        "bn": "আজানের পর"
+      },
+      "note": {
+        "en": "First send salawat on the Prophet ﷺ.",
+        "bn": "প্রথমে নবী ﷺ-এর ওপর দরুদ পড়ুন।"
+      },
+      "ar": "اللّٰهُمَّ رَبَّ هَٰذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",
+      "tr": "Allahumma rabba hadhihid-da'watit-tammah, was-salatil-qa'imah, ati Muhammadanil-wasilata wal-fadilah, wab'athhu maqamam-mahmudanil-ladhi wa'adtah.",
+      "tr_bn": "আল্লাহুম্মা রাব্বা হাযিহিদ দা'ওয়াতিত তাম্মাহ, ওয়াস সালাতিল কা-ইমাহ, আতি মুহাম্মাদানিল ওয়াসীলাতা ওয়াল ফাদীলাহ, ওয়াবআসহু মাকামাম মাহমূদানিল্লাযী ওয়াআদতাহ।",
+      "meaning": {
+        "en": "O Allah, Lord of this perfect call and of the prayer about to be established, grant Muhammad al-Wasilah and excellence, and raise him to the praised station You promised him.",
+        "bn": "হে আল্লাহ, এই পরিপূর্ণ আহ্বান ও প্রতিষ্ঠিতব্য নামাজের রব, মুহাম্মাদ ﷺ-কে ওয়াসিলা ও মর্যাদা দান করুন, এবং তাঁকে সেই প্রশংসিত স্থানে পৌঁছে দিন যার প্রতিশ্রুতি আপনি তাঁকে দিয়েছেন।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "614"
+        }
+      ]
+    },
+    {
+      "id": "enter_masjid",
+      "title": {
+        "en": "Entering the masjid",
+        "bn": "মসজিদে প্রবেশের সময়"
+      },
+      "note": {
+        "en": "Enter with the right foot.",
+        "bn": "ডান পা দিয়ে প্রবেশ করুন।"
+      },
+      "ar": "اللّٰهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+      "tr": "Allahummaf-tah li abwaba rahmatik.",
+      "tr_bn": "আল্লাহুম্মাফ তাহ লী আবওয়াবা রাহমাতিক।",
+      "meaning": {
+        "en": "O Allah, open for me the gates of Your mercy.",
+        "bn": "হে আল্লাহ, আমার জন্য আপনার রহমতের দরজাগুলো খুলে দিন।"
+      },
+      "sources": [
+        {
+          "book": "muslim",
+          "ref": "713"
+        }
+      ]
+    },
+    {
+      "id": "leave_masjid",
+      "title": {
+        "en": "Leaving the masjid",
+        "bn": "মসজিদ থেকে বের হওয়ার সময়"
+      },
+      "note": {
+        "en": "Leave with the left foot.",
+        "bn": "বাম পা দিয়ে বের হন।"
+      },
+      "ar": "اللّٰهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+      "tr": "Allahumma inni as'aluka min fadlik.",
+      "tr_bn": "আল্লাহুম্মা ইন্নী আসআলুকা মিন ফাদলিক।",
+      "meaning": {
+        "en": "O Allah, I ask You of Your bounty.",
+        "bn": "হে আল্লাহ, আমি আপনার কাছে আপনার অনুগ্রহ চাই।"
+      },
+      "sources": [
+        {
+          "book": "muslim",
+          "ref": "713"
+        }
+      ]
+    },
+    {
+      "id": "before_eating",
+      "title": {
+        "en": "Before eating",
+        "bn": "খাওয়ার আগে"
+      },
+      "ar": "بِسْمِ اللّٰهِ",
+      "tr": "Bismillah.",
+      "tr_bn": "বিসমিল্লাহ।",
+      "meaning": {
+        "en": "In the name of Allah.",
+        "bn": "আল্লাহর নামে।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "3767"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "1858"
+        }
+      ]
+    },
+    {
+      "id": "forgot_bismillah",
+      "title": {
+        "en": "Forgot to say Bismillah",
+        "bn": "শুরুতে বিসমিল্লাহ ভুলে গেলে"
+      },
+      "ar": "بِسْمِ اللّٰهِ أَوَّلَهُ وَآخِرَهُ",
+      "tr": "Bismillahi awwalahu wa akhirah.",
+      "tr_bn": "বিসমিল্লাহি আওয়ালাহু ওয়া আখিরাহু।",
+      "meaning": {
+        "en": "In the name of Allah, at its beginning and at its end.",
+        "bn": "আল্লাহর নামে, এর শুরু ও শেষে।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "3767"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "1858"
+        }
+      ]
+    },
+    {
+      "id": "after_eating",
+      "title": {
+        "en": "After eating",
+        "bn": "খাওয়ার পর"
+      },
+      "ar": "الْحَمْدُ لِلّٰهِ الَّذِي أَطْعَمَنِي هَٰذَا، وَرَزَقَنِيهِ، مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+      "tr": "Alhamdu lillahil-ladhi at'amani hadha, wa razaqanihi, min ghayri hawlin minni wa la quwwah.",
+      "tr_bn": "আলহামদু লিল্লাহিল্লাযী আতআমানী হাযা, ওয়া রাযাকানীহি, মিন গাইরি হাওলিম মিন্নী ওয়ালা কুওয়াহ।",
+      "meaning": {
+        "en": "Praise be to Allah who fed me this and provided it for me, without any might or power on my part.",
+        "bn": "সকল প্রশংসা আল্লাহর, যিনি আমাকে এটি খাওয়ালেন এবং আমার কোনো শক্তি ও সামর্থ্য ছাড়াই আমাকে এর রিজিক দিলেন।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "4023"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "3458"
+        }
+      ]
+    },
+    {
+      "id": "for_host",
+      "title": {
+        "en": "For the host",
+        "bn": "মেজবানের জন্য"
+      },
+      "ar": "اللّٰهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ، وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
+      "tr": "Allahumma barik lahum fima razaqtahum, waghfir lahum warhamhum.",
+      "tr_bn": "আল্লাহুম্মা বারিক লাহুম ফীমা রাযাকতাহুম, ওয়াগফির লাহুম ওয়ারহামহুম।",
+      "meaning": {
+        "en": "O Allah, bless them in what You have provided them, forgive them and have mercy on them.",
+        "bn": "হে আল্লাহ, আপনি তাদের যে রিজিক দিয়েছেন তাতে বরকত দিন, তাদের ক্ষমা করুন এবং তাদের প্রতি রহম করুন।"
+      },
+      "sources": [
+        {
+          "book": "muslim",
+          "ref": "2042"
+        }
+      ]
+    },
+    {
+      "id": "breaking_fast",
+      "title": {
+        "en": "Breaking the fast",
+        "bn": "ইফতারের সময়"
+      },
+      "ar": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ",
+      "tr": "Dhahabadh-dhama'u wabtallatil-'uruq, wa thabatal-ajru in sha' Allah.",
+      "tr_bn": "যাহাবায যামাউ ওয়াবতাল্লাতিল উরূকু, ওয়া সাবাতাল আজরু ইনশাআল্লাহ।",
+      "meaning": {
+        "en": "Thirst is gone, the veins are moistened, and the reward is certain, if Allah wills.",
+        "bn": "পিপাসা দূর হলো, শিরাগুলো সিক্ত হলো, আর আল্লাহ চাইলে প্রতিদান নিশ্চিত হলো।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "2357"
+        }
+      ]
+    },
+    {
+      "id": "leave_home",
+      "title": {
+        "en": "Leaving home",
+        "bn": "ঘর থেকে বের হওয়ার সময়"
+      },
+      "ar": "بِسْمِ اللّٰهِ، تَوَكَّلْتُ عَلَى اللّٰهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ",
+      "tr": "Bismillah, tawakkaltu 'alallah, wa la hawla wa la quwwata illa billah.",
+      "tr_bn": "বিসমিল্লাহি তাওয়াক্কালতু আলাল্লাহ, ওয়ালা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ।",
+      "meaning": {
+        "en": "In the name of Allah. I put my trust in Allah, and there is no might nor power except with Allah.",
+        "bn": "আল্লাহর নামে। আমি আল্লাহর ওপর ভরসা করলাম। আল্লাহ ছাড়া কোনো শক্তি ও সামর্থ্য নেই।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "5095"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "3426"
+        }
+      ]
+    },
+    {
+      "id": "enter_home",
+      "title": {
+        "en": "Entering home",
+        "bn": "ঘরে প্রবেশের সময়"
+      },
+      "note": {
+        "en": "Then greet the people of the house with salam.",
+        "bn": "তারপর ঘরের লোকদের সালাম দিন।"
+      },
+      "ar": "بِسْمِ اللّٰهِ وَلَجْنَا، وَبِسْمِ اللّٰهِ خَرَجْنَا، وَعَلَى اللّٰهِ رَبِّنَا تَوَكَّلْنَا",
+      "tr": "Bismillahi walajna, wa bismillahi kharajna, wa 'alallahi rabbina tawakkalna.",
+      "tr_bn": "বিসমিল্লাহি ওয়ালাজনা, ওয়া বিসমিল্লাহি খারাজনা, ওয়া আলাল্লাহি রাব্বিনা তাওয়াক্কালনা।",
+      "meaning": {
+        "en": "In the name of Allah we enter, in the name of Allah we leave, and upon Allah our Lord we rely.",
+        "bn": "আল্লাহর নামে আমরা প্রবেশ করলাম, আল্লাহর নামে বের হলাম, এবং আমাদের রব আল্লাহর ওপরই ভরসা করলাম।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "5096"
+        }
+      ]
+    },
+    {
+      "id": "enter_toilet",
+      "title": {
+        "en": "Entering the toilet",
+        "bn": "শৌচাগারে প্রবেশের সময়"
+      },
+      "note": {
+        "en": "Say it before entering, and step in with the left foot.",
+        "bn": "প্রবেশের আগে বলুন এবং বাম পা দিয়ে প্রবেশ করুন।"
+      },
+      "ar": "بِسْمِ اللّٰهِ، اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+      "tr": "Bismillah. Allahumma inni a'udhu bika minal-khubuthi wal-khaba'ith.",
+      "tr_bn": "বিসমিল্লাহ। আল্লাহুম্মা ইন্নী আঊযু বিকা মিনাল খুবুসি ওয়াল খাবা-ইস।",
+      "meaning": {
+        "en": "In the name of Allah. O Allah, I seek refuge in You from the male and female devils.",
+        "bn": "আল্লাহর নামে। হে আল্লাহ, আমি নর ও নারী শয়তান থেকে আপনার আশ্রয় চাই।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "142"
+        },
+        {
+          "book": "muslim",
+          "ref": "375"
+        }
+      ]
+    },
+    {
+      "id": "leave_toilet",
+      "title": {
+        "en": "Leaving the toilet",
+        "bn": "শৌচাগার থেকে বের হয়ে"
+      },
+      "ar": "غُفْرَانَكَ",
+      "tr": "Ghufranak.",
+      "tr_bn": "গুফরানাক।",
+      "meaning": {
+        "en": "I ask Your forgiveness.",
+        "bn": "আমি আপনার ক্ষমা চাই।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "30"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "7"
+        }
+      ]
+    },
+    {
+      "id": "new_clothes",
+      "title": {
+        "en": "Putting on clothes",
+        "bn": "পোশাক পরার সময়"
+      },
+      "ar": "الْحَمْدُ لِلّٰهِ الَّذِي كَسَانِي هَٰذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+      "tr": "Alhamdu lillahil-ladhi kasani hadhath-thawba wa razaqanihi min ghayri hawlin minni wa la quwwah.",
+      "tr_bn": "আলহামদু লিল্লাহিল্লাযী কাসানী হাযাস সাওবা ওয়া রাযাকানীহি মিন গাইরি হাওলিম মিন্নী ওয়ালা কুওয়াহ।",
+      "meaning": {
+        "en": "Praise be to Allah who clothed me with this garment and provided it for me, without any might or power on my part.",
+        "bn": "সকল প্রশংসা আল্লাহর, যিনি আমাকে এই পোশাক পরিয়েছেন এবং আমার কোনো শক্তি ও সামর্থ্য ছাড়াই আমাকে তা দান করেছেন।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "4023"
+        }
+      ]
+    },
+    {
+      "id": "mirror",
+      "title": {
+        "en": "Looking in the mirror",
+        "bn": "আয়নায় তাকালে"
+      },
+      "ar": "اللّٰهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي",
+      "tr": "Allahumma kama hassanta khalqi fa-hassin khuluqi.",
+      "tr_bn": "আল্লাহুম্মা কামা হাসসানতা খালকী ফাহাসসিন খুলুকী।",
+      "meaning": {
+        "en": "O Allah, as You have made my form beautiful, make my character beautiful too.",
+        "bn": "হে আল্লাহ, আপনি যেমন আমার গঠন সুন্দর করেছেন, তেমনি আমার চরিত্রও সুন্দর করে দিন।"
+      },
+      "sources": [
+        {
+          "book": "ahmad",
+          "ref": "3823"
+        }
+      ]
+    },
+    {
+      "id": "riding",
+      "title": {
+        "en": "Boarding a vehicle",
+        "bn": "যানবাহনে ওঠার সময়"
+      },
+      "ar": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ",
+      "tr": "Subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila rabbina lamunqalibun.",
+      "tr_bn": "সুবহানাল্লাযী সাখখারা লানা হাযা ওয়ামা কুন্না লাহু মুকরিনীন, ওয়া ইন্না ইলা রাব্বিনা লামুনকালিবূন।",
+      "meaning": {
+        "en": "Glory be to Him who has placed this at our service, for we could not have done so ourselves, and to our Lord we will surely return.",
+        "bn": "পবিত্র তিনি, যিনি একে আমাদের অধীন করে দিয়েছেন, অথচ আমরা একে বশ করতে সক্ষম ছিলাম না। আর নিশ্চয়ই আমরা আমাদের রবের কাছে ফিরে যাব।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "43:13-14"
+        },
+        {
+          "book": "abudawud",
+          "ref": "2602"
+        }
+      ]
+    },
+    {
+      "id": "stopping_place",
+      "title": {
+        "en": "Stopping at a place",
+        "bn": "কোথাও যাত্রাবিরতি করলে"
+      },
+      "note": {
+        "en": "Nothing will harm you until you leave that place.",
+        "bn": "সে স্থান ত্যাগ করা পর্যন্ত কোনো কিছু ক্ষতি করবে না।"
+      },
+      "ar": "أَعُوذُ بِكَلِمَاتِ اللّٰهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+      "tr": "A'udhu bi-kalimatillahit-tammati min sharri ma khalaq.",
+      "tr_bn": "আঊযু বিকালিমাতিল্লাহিত তাম্মাতি মিন শাররি মা খালাক।",
+      "meaning": {
+        "en": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+        "bn": "আমি আল্লাহর পরিপূর্ণ বাণীসমূহের উসিলায় তাঁর সৃষ্টির অনিষ্ট থেকে আশ্রয় চাই।"
+      },
+      "sources": [
+        {
+          "book": "muslim",
+          "ref": "2708"
+        }
+      ]
+    },
+    {
+      "id": "hamm_hazan",
+      "title": {
+        "en": "Against worry and grief",
+        "bn": "দুশ্চিন্তা ও দুঃখ থেকে মুক্তি"
+      },
+      "ar": "اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+      "tr": "Allahumma inni a'udhu bika minal-hammi wal-hazan, wal-'ajzi wal-kasal, wal-bukhli wal-jubn, wa dala'id-dayni wa ghalabatir-rijal.",
+      "tr_bn": "আল্লাহুম্মা ইন্নী আঊযু বিকা মিনাল হাম্মি ওয়াল হাযান, ওয়াল আজযি ওয়াল কাসাল, ওয়াল বুখলি ওয়াল জুবন, ওয়া দালাইদ দাইনি ওয়া গালাবাতির রিজাল।",
+      "meaning": {
+        "en": "O Allah, I seek refuge in You from worry and grief, from helplessness and laziness, from miserliness and cowardice, and from the burden of debt and being overpowered by people.",
+        "bn": "হে আল্লাহ, আমি আপনার আশ্রয় চাই দুশ্চিন্তা ও দুঃখ থেকে, অক্ষমতা ও অলসতা থেকে, কৃপণতা ও কাপুরুষতা থেকে, এবং ঋণের বোঝা ও মানুষের দমন থেকে।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "6369"
+        }
+      ]
+    },
+    {
+      "id": "yunus",
+      "title": {
+        "en": "The dua of Yunus",
+        "bn": "ইউনুস (আ.)-এর দোয়া"
+      },
+      "note": {
+        "en": "No Muslim calls with it for anything without Allah answering him.",
+        "bn": "কোনো মুসলিম এ দোয়া দিয়ে কিছু চাইলে আল্লাহ তা কবুল করেন।"
+      },
+      "ar": "لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+      "tr": "La ilaha illa anta subhanaka inni kuntu minadh-dhalimin.",
+      "tr_bn": "লা ইলাহা ইল্লা আনতা সুবহানাকা ইন্নী কুনতু মিনায যালিমীন।",
+      "meaning": {
+        "en": "There is no god but You. Glory be to You; I have indeed been among the wrongdoers.",
+        "bn": "আপনি ছাড়া কোনো ইলাহ নেই। আপনি পবিত্র; নিশ্চয়ই আমি জালিমদের অন্তর্ভুক্ত ছিলাম।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "21:87"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "3505"
+        }
+      ]
+    },
+    {
+      "id": "karb",
+      "title": {
+        "en": "In times of distress",
+        "bn": "বিপদ ও কষ্টের সময়"
+      },
+      "ar": "لَا إِلٰهَ إِلَّا اللّٰهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلٰهَ إِلَّا اللّٰهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلٰهَ إِلَّا اللّٰهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+      "tr": "La ilaha illallahul-'adhimul-halim. La ilaha illallahu rabbul-'arshil-'adhim. La ilaha illallahu rabbus-samawati wa rabbul-ardi wa rabbul-'arshil-karim.",
+      "tr_bn": "লা ইলাহা ইল্লাল্লাহুল আযীমুল হালীম। লা ইলাহা ইল্লাল্লাহু রাব্বুল আরশিল আযীম। লা ইলাহা ইল্লাল্লাহু রাব্বুস সামাওয়াতি ওয়া রাব্বুল আরদি ওয়া রাব্বুল আরশিল কারীম।",
+      "meaning": {
+        "en": "There is no god but Allah, the Mighty, the Forbearing. There is no god but Allah, Lord of the Mighty Throne. There is no god but Allah, Lord of the heavens, Lord of the earth, and Lord of the Noble Throne.",
+        "bn": "আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি মহান, সহনশীল। আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি মহান আরশের রব। আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি আসমানসমূহের রব, জমিনের রব এবং সম্মানিত আরশের রব।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "6346"
+        },
+        {
+          "book": "muslim",
+          "ref": "2730"
+        }
+      ]
+    },
+    {
+      "id": "hasbunallah",
+      "title": {
+        "en": "Allah is sufficient for us",
+        "bn": "আল্লাহই আমাদের জন্য যথেষ্ট"
+      },
+      "ar": "حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ",
+      "tr": "Hasbunallahu wa ni'mal-wakil.",
+      "tr_bn": "হাসবুনাল্লাহু ওয়া নি'মাল ওয়াকীল।",
+      "meaning": {
+        "en": "Allah is sufficient for us, and He is the best disposer of affairs.",
+        "bn": "আল্লাহই আমাদের জন্য যথেষ্ট, আর তিনি কতই না উত্তম কর্মবিধায়ক।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "3:173"
+        },
+        {
+          "book": "bukhari",
+          "ref": "4563"
+        }
+      ]
+    },
+    {
+      "id": "musibah",
+      "title": {
+        "en": "When struck by a loss",
+        "bn": "কোনো বিপদ বা ক্ষতি হলে"
+      },
+      "ar": "إِنَّا لِلّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللّٰهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
+      "tr": "Inna lillahi wa inna ilayhi raji'un. Allahumma'jurni fi musibati wa akhlif li khayran minha.",
+      "tr_bn": "ইন্না লিল্লাহি ওয়া ইন্না ইলাইহি রাজিঊন। আল্লাহুম্মা'জুরনী ফী মুসীবাতী ওয়া আখলিফ লী খাইরাম মিনহা।",
+      "meaning": {
+        "en": "To Allah we belong and to Him we return. O Allah, reward me for my loss and replace it for me with something better.",
+        "bn": "নিশ্চয়ই আমরা আল্লাহর এবং তাঁর কাছেই ফিরে যাব। হে আল্লাহ, আমার এই বিপদে আমাকে প্রতিদান দিন এবং এর চেয়ে উত্তম কিছু দান করুন।"
+      },
+      "sources": [
+        {
+          "book": "muslim",
+          "ref": "918"
+        }
+      ]
+    },
+    {
+      "id": "anger",
+      "title": {
+        "en": "When angry",
+        "bn": "রাগ হলে"
+      },
+      "note": {
+        "en": "Sit down if standing, lie down if sitting, or make wudu.",
+        "bn": "দাঁড়িয়ে থাকলে বসে পড়ুন, বসে থাকলে শুয়ে পড়ুন, অথবা অজু করুন।"
+      },
+      "ar": "أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+      "tr": "A'udhu billahi minash-shaytanir-rajim.",
+      "tr_bn": "আঊযু বিল্লাহি মিনাশ শাইতানির রাজীম।",
+      "meaning": {
+        "en": "I seek refuge in Allah from Satan, the accursed.",
+        "bn": "আমি বিতাড়িত শয়তান থেকে আল্লাহর আশ্রয় চাই।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "3282"
+        }
+      ]
+    },
+    {
+      "id": "astaghfirullah_atubu",
+      "title": {
+        "en": "I seek forgiveness and repent",
+        "bn": "ক্ষমা চাই ও তাওবা করি"
+      },
+      "note": {
+        "en": "The Prophet ﷺ repented a hundred times a day.",
+        "bn": "নবী ﷺ দিনে একশো বার তাওবা করতেন।"
+      },
+      "ar": "أَسْتَغْفِرُ اللّٰهَ وَأَتُوبُ إِلَيْهِ",
+      "tr": "Astaghfirullaha wa atubu ilayh.",
+      "tr_bn": "আসতাগফিরুল্লাহা ওয়া আতূবু ইলাইহি।",
+      "meaning": {
+        "en": "I seek Allah's forgiveness and turn to Him in repentance.",
+        "bn": "আমি আল্লাহর কাছে ক্ষমা চাই এবং তাঁর কাছে তাওবা করি।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "6307"
+        },
+        {
+          "book": "muslim",
+          "ref": "2702"
+        }
+      ],
+      "repeat": 100
+    },
+    {
+      "id": "rabbighfir_li",
+      "title": {
+        "en": "My Lord, forgive me",
+        "bn": "হে রব, আমাকে ক্ষমা করুন"
+      },
+      "ar": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",
+      "tr": "Rabbighfir li wa tub 'alayya innaka antat-tawwabur-rahim.",
+      "tr_bn": "রাব্বিগফির লী ওয়া তুব আলাইয়া ইন্নাকা আনতাত তাওয়াবুর রাহীম।",
+      "meaning": {
+        "en": "My Lord, forgive me and accept my repentance; You are the Accepter of repentance, the Most Merciful.",
+        "bn": "হে আমার রব, আমাকে ক্ষমা করুন এবং আমার তাওবা কবুল করুন; নিশ্চয়ই আপনি তাওবা কবুলকারী, পরম দয়ালু।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "1516"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "3434"
+        }
+      ],
+      "repeat": 100
+    },
+    {
+      "id": "afuwwun",
+      "title": {
+        "en": "You love to pardon",
+        "bn": "আপনি ক্ষমা করতে ভালোবাসেন"
+      },
+      "note": {
+        "en": "Taught for Laylat al-Qadr.",
+        "bn": "লাইলাতুল কদরের জন্য শেখানো দোয়া।"
+      },
+      "ar": "اللّٰهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+      "tr": "Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni.",
+      "tr_bn": "আল্লাহুম্মা ইন্নাকা আফুওউন তুহিব্বুল আফওয়া ফা'ফু আন্নী।",
+      "meaning": {
+        "en": "O Allah, You are Pardoning and love to pardon, so pardon me.",
+        "bn": "হে আল্লাহ, আপনি ক্ষমাশীল, ক্ষমা করতে ভালোবাসেন; অতএব আমাকে ক্ষমা করুন।"
+      },
+      "sources": [
+        {
+          "book": "tirmidhi",
+          "ref": "3513"
+        },
+        {
+          "book": "ibnmajah",
+          "ref": "3850"
+        }
+      ]
+    },
+    {
+      "id": "zalamna",
+      "title": {
+        "en": "The dua of Adam",
+        "bn": "আদম (আ.)-এর দোয়া"
+      },
+      "ar": "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+      "tr": "Rabbana dhalamna anfusana wa in lam taghfir lana wa tarhamna lanakunanna minal-khasirin.",
+      "tr_bn": "রাব্বানা যালামনা আনফুসানা ওয়া ইল্লাম তাগফির লানা ওয়া তারহামনা লানাকূনান্না মিনাল খাসিরীন।",
+      "meaning": {
+        "en": "Our Lord, we have wronged ourselves. If You do not forgive us and have mercy on us, we will surely be among the losers.",
+        "bn": "হে আমাদের রব, আমরা নিজেদের ওপর জুলুম করেছি। আপনি যদি আমাদের ক্ষমা না করেন ও দয়া না করেন, তবে অবশ্যই আমরা ক্ষতিগ্রস্তদের অন্তর্ভুক্ত হব।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "7:23"
+        }
+      ]
+    },
+    {
+      "id": "visit_sick",
+      "title": {
+        "en": "Visiting the sick",
+        "bn": "অসুস্থকে দেখতে গেলে"
+      },
+      "ar": "لَا بَأْسَ، طَهُورٌ إِنْ شَاءَ اللّٰهُ",
+      "tr": "La ba's, tahurun in sha' Allah.",
+      "tr_bn": "লা বা'সা, তাহূরুন ইনশাআল্লাহ।",
+      "meaning": {
+        "en": "No harm; it is a purification, if Allah wills.",
+        "bn": "কোনো সমস্যা নেই, আল্লাহ চাইলে এটি (গুনাহ থেকে) পবিত্রতা।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "3616"
+        }
+      ]
+    },
+    {
+      "id": "ruqyah_rabb_nas",
+      "title": {
+        "en": "For healing",
+        "bn": "আরোগ্যের জন্য"
+      },
+      "note": {
+        "en": "Said by the Prophet ﷺ while wiping over the sick person with his right hand.",
+        "bn": "নবী ﷺ ডান হাত দিয়ে অসুস্থ ব্যক্তির গায়ে বুলিয়ে এটি বলতেন।"
+      },
+      "ar": "اللّٰهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا",
+      "tr": "Allahumma rabban-nas, adh-hibil-ba's, ishfi antash-shafi, la shifa'a illa shifa'uk, shifa'an la yughadiru saqama.",
+      "tr_bn": "আল্লাহুম্মা রাব্বান নাস, আযহিবিল বা'স, ইশফি আনতাশ শাফী, লা শিফাআ ইল্লা শিফাউকা, শিফাআন লা ইউগাদিরু সাকামা।",
+      "meaning": {
+        "en": "O Allah, Lord of mankind, remove the harm and heal, for You are the Healer. There is no healing but Your healing, a healing that leaves no illness behind.",
+        "bn": "হে আল্লাহ, মানুষের রব, কষ্ট দূর করে দিন এবং আরোগ্য দিন, আপনিই আরোগ্যদাতা। আপনার আরোগ্য ছাড়া কোনো আরোগ্য নেই; এমন আরোগ্য দিন যা কোনো রোগ অবশিষ্ট রাখে না।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "5743"
+        },
+        {
+          "book": "muslim",
+          "ref": "2191"
+        }
+      ]
+    },
+    {
+      "id": "pain",
+      "title": {
+        "en": "For pain in the body",
+        "bn": "শরীরে ব্যথা হলে"
+      },
+      "note": {
+        "en": "Place your hand where it hurts, say Bismillah three times, then this seven times.",
+        "bn": "ব্যথার জায়গায় হাত রেখে তিনবার বিসমিল্লাহ বলুন, তারপর এটি সাতবার।"
+      },
+      "ar": "أَعُوذُ بِاللّٰهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+      "tr": "A'udhu billahi wa qudratihi min sharri ma ajidu wa uhadhir.",
+      "tr_bn": "আঊযু বিল্লাহি ওয়া কুদরাতিহী মিন শাররি মা আজিদু ওয়া উহাযির।",
+      "meaning": {
+        "en": "I seek refuge in Allah and His power from the evil of what I feel and what I fear.",
+        "bn": "আমি যা অনুভব করছি ও যার আশঙ্কা করছি, তার অনিষ্ট থেকে আল্লাহ ও তাঁর কুদরতের আশ্রয় চাই।"
+      },
+      "sources": [
+        {
+          "book": "muslim",
+          "ref": "2202"
+        }
+      ],
+      "repeat": 7
+    },
+    {
+      "id": "parents",
+      "title": {
+        "en": "For parents",
+        "bn": "বাবা-মায়ের জন্য"
+      },
+      "ar": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+      "tr": "Rabbir-hamhuma kama rabbayani saghira.",
+      "tr_bn": "রাব্বির হামহুমা কামা রাব্বাইয়ানী সাগীরা।",
+      "meaning": {
+        "en": "My Lord, have mercy on them both as they raised me when I was small.",
+        "bn": "হে আমার রব, তাঁদের প্রতি দয়া করুন, যেমন তাঁরা শৈশবে আমাকে লালন-পালন করেছেন।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "17:24"
+        }
+      ]
+    },
+    {
+      "id": "spouse_children",
+      "title": {
+        "en": "For spouse and children",
+        "bn": "স্ত্রী/স্বামী ও সন্তানের জন্য"
+      },
+      "ar": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+      "tr": "Rabbana hab lana min azwajina wa dhurriyyatina qurrata a'yunin waj'alna lil-muttaqina imama.",
+      "tr_bn": "রাব্বানা হাব লানা মিন আযওয়াজিনা ওয়া যুররিইয়াতিনা কুররাতা আ'ইউনিউ ওয়াজআলনা লিলমুত্তাকীনা ইমামা।",
+      "meaning": {
+        "en": "Our Lord, grant us from our spouses and children the comfort of our eyes, and make us leaders of the God-fearing.",
+        "bn": "হে আমাদের রব, আমাদের স্ত্রী/স্বামী ও সন্তানদের আমাদের চোখের শীতলতা বানিয়ে দিন এবং আমাদের মুত্তাকিদের নেতা বানান।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "25:74"
+        }
+      ]
+    },
+    {
+      "id": "muqim_salah",
+      "title": {
+        "en": "Steadfast in prayer",
+        "bn": "নামাজে অবিচল থাকার দোয়া"
+      },
+      "ar": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
+      "tr": "Rabbij-'alni muqimas-salati wa min dhurriyyati, rabbana wa taqabbal du'a'.",
+      "tr_bn": "রাব্বিজ আলনী মুকীমাস সালাতি ওয়া মিন যুররিইয়াতী, রাব্বানা ওয়া তাকাব্বাল দুআ।",
+      "meaning": {
+        "en": "My Lord, make me one who establishes prayer, and my descendants too. Our Lord, accept my prayer.",
+        "bn": "হে আমার রব, আমাকে ও আমার বংশধরদের নামাজ প্রতিষ্ঠাকারী বানান। হে আমাদের রব, আমার দোয়া কবুল করুন।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "14:40"
+        }
+      ]
+    },
+    {
+      "id": "sneezing",
+      "title": {
+        "en": "Sneezing",
+        "bn": "হাঁচি দিলে"
+      },
+      "note": {
+        "en": "The one who sneezes says Alhamdulillah. The listener replies Yarhamukallah (may Allah have mercy on you), and the sneezer answers with the words below.",
+        "bn": "হাঁচিদাতা বলবে আলহামদুলিল্লাহ। শ্রোতা বলবে ইয়ারহামুকাল্লাহ (আল্লাহ আপনার প্রতি রহম করুন), আর হাঁচিদাতা নিচের বাক্যে উত্তর দেবে।"
+      },
+      "ar": "يَهْدِيكُمُ اللّٰهُ وَيُصْلِحُ بَالَكُمْ",
+      "tr": "Yahdikumullahu wa yuslihu balakum.",
+      "tr_bn": "ইয়াহদীকুমুল্লাহু ওয়া ইউসলিহু বালাকুম।",
+      "meaning": {
+        "en": "May Allah guide you and set your affairs right.",
+        "bn": "আল্লাহ আপনাকে হিদায়াত দিন এবং আপনার অবস্থা সংশোধন করে দিন।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "6224"
+        }
+      ]
+    },
+    {
+      "id": "jazakallah",
+      "title": {
+        "en": "Thanking someone",
+        "bn": "কাউকে ধন্যবাদ জানাতে"
+      },
+      "note": {
+        "en": "Whoever says this to one who did him a favour has praised him fully.",
+        "bn": "যে উপকারকারীকে এটি বলে, সে তার যথাযথ প্রশংসা করল।"
+      },
+      "ar": "جَزَاكَ اللّٰهُ خَيْرًا",
+      "tr": "Jazakallahu khayra.",
+      "tr_bn": "জাযাকাল্লাহু খাইরান।",
+      "meaning": {
+        "en": "May Allah reward you with good.",
+        "bn": "আল্লাহ আপনাকে উত্তম প্রতিদান দিন।"
+      },
+      "sources": [
+        {
+          "book": "tirmidhi",
+          "ref": "2035"
+        }
+      ]
+    },
+    {
+      "id": "newlywed",
+      "title": {
+        "en": "Congratulating a newlywed",
+        "bn": "নবদম্পতিকে অভিনন্দন"
+      },
+      "ar": "بَارَكَ اللّٰهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+      "tr": "Barakallahu lak, wa baraka 'alayk, wa jama'a baynakuma fi khayr.",
+      "tr_bn": "বারাকাল্লাহু লাকা, ওয়া বারাকা আলাইকা, ওয়া জামাআ বাইনাকুমা ফী খাইর।",
+      "meaning": {
+        "en": "May Allah bless you, shower His blessings upon you, and bring you both together in goodness.",
+        "bn": "আল্লাহ আপনার জন্য বরকত দিন, আপনার ওপর বরকত নাজিল করুন এবং আপনাদের দুজনকে কল্যাণে একত্র রাখুন।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "2130"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "1091"
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "title": {
+        "en": "When it rains",
+        "bn": "বৃষ্টি হলে"
+      },
+      "ar": "اللّٰهُمَّ صَيِّبًا نَافِعًا",
+      "tr": "Allahumma sayyiban nafi'a.",
+      "tr_bn": "আল্লাহুম্মা সাইয়িবান নাফিআ।",
+      "meaning": {
+        "en": "O Allah, make it a beneficial rain.",
+        "bn": "হে আল্লাহ, এটিকে উপকারী বৃষ্টি বানিয়ে দিন।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "1032"
+        }
+      ]
+    },
+    {
+      "id": "after_rain",
+      "title": {
+        "en": "After rain",
+        "bn": "বৃষ্টির পর"
+      },
+      "ar": "مُطِرْنَا بِفَضْلِ اللّٰهِ وَرَحْمَتِهِ",
+      "tr": "Mutirna bi-fadlillahi wa rahmatih.",
+      "tr_bn": "মুতিরনা বিফাদলিল্লাহি ওয়া রাহমাতিহী।",
+      "meaning": {
+        "en": "We have been given rain by the grace and mercy of Allah.",
+        "bn": "আল্লাহর অনুগ্রহ ও রহমতে আমাদের ওপর বৃষ্টি হয়েছে।"
+      },
+      "sources": [
+        {
+          "book": "bukhari",
+          "ref": "846"
+        },
+        {
+          "book": "muslim",
+          "ref": "71"
+        }
+      ]
+    },
+    {
+      "id": "wind",
+      "title": {
+        "en": "When the wind blows",
+        "bn": "ঝড়ো বাতাস বইলে"
+      },
+      "ar": "اللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا",
+      "tr": "Allahumma inni as'aluka khayraha, wa a'udhu bika min sharriha.",
+      "tr_bn": "আল্লাহুম্মা ইন্নী আসআলুকা খাইরাহা, ওয়া আঊযু বিকা মিন শাররিহা।",
+      "meaning": {
+        "en": "O Allah, I ask You for its good, and I seek refuge in You from its evil.",
+        "bn": "হে আল্লাহ, আমি আপনার কাছে এর কল্যাণ চাই এবং এর অনিষ্ট থেকে আপনার আশ্রয় চাই।"
+      },
+      "sources": [
+        {
+          "book": "abudawud",
+          "ref": "5097"
+        }
+      ]
+    },
+    {
+      "id": "thunder",
+      "title": {
+        "en": "Hearing thunder",
+        "bn": "বজ্রপাতের শব্দ শুনলে"
+      },
+      "note": {
+        "en": "Reported from Abdullah ibn az-Zubayr, who would stop speaking and say this.",
+        "bn": "আবদুল্লাহ ইবনুয যুবাইর (রা.) কথা থামিয়ে এটি বলতেন।"
+      },
+      "ar": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ",
+      "tr": "Subhanal-ladhi yusabbihur-ra'du bi-hamdihi wal-mala'ikatu min khifatih.",
+      "tr_bn": "সুবহানাল্লাযী ইউসাব্বিহুর রা'দু বিহামদিহী ওয়াল মালা-ইকাতু মিন খীফাতিহী।",
+      "meaning": {
+        "en": "Glory be to Him whom the thunder glorifies with His praise, and the angels too, in awe of Him.",
+        "bn": "পবিত্র তিনি, বজ্র যাঁর প্রশংসাসহ পবিত্রতা ঘোষণা করে, এবং ফেরেশতারাও তাঁর ভয়ে (তা করে)।"
+      },
+      "sources": [
+        {
+          "book": "malik",
+          "ref": "1801"
+        }
+      ]
+    },
+    {
+      "id": "rabbana_atina",
+      "title": {
+        "en": "Good in this world and the next",
+        "bn": "দুনিয়া ও আখিরাতের কল্যাণ"
+      },
+      "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+      "tr": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar.",
+      "tr_bn": "রাব্বানা আতিনা ফিদ দুনইয়া হাসানাতাঁও ওয়া ফিল আখিরাতি হাসানাতাঁও ওয়া কিনা আযাবান নার।",
+      "meaning": {
+        "en": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+        "bn": "হে আমাদের রব, আমাদের দুনিয়াতে কল্যাণ দিন এবং আখিরাতেও কল্যাণ দিন, আর আমাদের জাহান্নামের আজাব থেকে রক্ষা করুন।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "2:201"
+        },
+        {
+          "book": "bukhari",
+          "ref": "6389"
+        }
+      ]
+    },
+    {
+      "id": "zidni_ilma",
+      "title": {
+        "en": "Increase me in knowledge",
+        "bn": "আমার জ্ঞান বাড়িয়ে দিন"
+      },
+      "ar": "رَبِّ زِدْنِي عِلْمًا",
+      "tr": "Rabbi zidni 'ilma.",
+      "tr_bn": "রাব্বি যিদনী ইলমা।",
+      "meaning": {
+        "en": "My Lord, increase me in knowledge.",
+        "bn": "হে আমার রব, আমার জ্ঞান বাড়িয়ে দিন।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "20:114"
+        }
+      ]
+    },
+    {
+      "id": "infani",
+      "title": {
+        "en": "Beneficial knowledge",
+        "bn": "উপকারী জ্ঞান"
+      },
+      "ar": "اللّٰهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا",
+      "tr": "Allahummanfa'ni bima 'allamtani, wa 'allimni ma yanfa'uni, wa zidni 'ilma.",
+      "tr_bn": "আল্লাহুম্মানফা'নী বিমা আল্লামতানী, ওয়া আল্লিমনী মা ইয়ানফাউনী, ওয়া যিদনী ইলমা।",
+      "meaning": {
+        "en": "O Allah, benefit me with what You have taught me, teach me what will benefit me, and increase me in knowledge.",
+        "bn": "হে আল্লাহ, আপনি আমাকে যা শিখিয়েছেন তা দিয়ে আমাকে উপকৃত করুন, যা আমার উপকারে আসবে তা শেখান, এবং আমার জ্ঞান বাড়িয়ে দিন।"
+      },
+      "sources": [
+        {
+          "book": "ibnmajah",
+          "ref": "251"
+        },
+        {
+          "book": "tirmidhi",
+          "ref": "3599"
+        }
+      ]
+    },
+    {
+      "id": "sharh_sadri",
+      "title": {
+        "en": "Before speaking or studying",
+        "bn": "কথা বলা বা পড়াশোনার আগে"
+      },
+      "note": {
+        "en": "The dua of Musa.",
+        "bn": "মুসা (আ.)-এর দোয়া।"
+      },
+      "ar": "رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي ۝ يَفْقَهُوا قَوْلِي",
+      "tr": "Rabbish-rah li sadri, wa yassir li amri, wahlul 'uqdatam-min lisani, yafqahu qawli.",
+      "tr_bn": "রাব্বিশ রাহ লী সাদরী, ওয়া ইয়াসসির লী আমরী, ওয়াহলুল উকদাতাম মিল লিসানী, ইয়াফকাহূ কাওলী।",
+      "meaning": {
+        "en": "My Lord, open my chest for me, ease my task for me, and untie the knot from my tongue, so they understand my speech.",
+        "bn": "হে আমার রব, আমার বুক প্রশস্ত করে দিন, আমার কাজ সহজ করে দিন, এবং আমার জিহ্বার জড়তা দূর করে দিন, যাতে তারা আমার কথা বুঝতে পারে।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "20:25-28"
+        }
+      ]
+    },
+    {
+      "id": "la_tuzigh",
+      "title": {
+        "en": "Keep our hearts steady",
+        "bn": "আমাদের অন্তর স্থির রাখুন"
+      },
+      "ar": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ",
+      "tr": "Rabbana la tuzigh qulubana ba'da idh hadaytana wa hab lana mil-ladunka rahmah, innaka antal-wahhab.",
+      "tr_bn": "রাব্বানা লা তুযিগ কুলূবানা বা'দা ইয হাদাইতানা ওয়া হাব লানা মিল লাদুনকা রাহমাহ, ইন্নাকা আনতাল ওয়াহহাব।",
+      "meaning": {
+        "en": "Our Lord, do not let our hearts deviate after You have guided us, and grant us mercy from Yourself. You are the Bestower.",
+        "bn": "হে আমাদের রব, হিদায়াত দেওয়ার পর আমাদের অন্তরকে বক্র করবেন না, এবং আপনার পক্ষ থেকে আমাদের রহমত দান করুন। নিশ্চয়ই আপনি মহাদাতা।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "3:8"
+        }
+      ]
+    },
+    {
+      "id": "faqir",
+      "title": {
+        "en": "In need of Your good",
+        "bn": "আপনার কল্যাণের মুখাপেক্ষী"
+      },
+      "note": {
+        "en": "The dua of Musa, alone and in need.",
+        "bn": "একাকী ও অভাবগ্রস্ত অবস্থায় মুসা (আ.)-এর দোয়া।"
+      },
+      "ar": "رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",
+      "tr": "Rabbi inni lima anzalta ilayya min khayrin faqir.",
+      "tr_bn": "রাব্বি ইন্নী লিমা আনযালতা ইলাইয়া মিন খাইরিন ফাকীর।",
+      "meaning": {
+        "en": "My Lord, I am truly in need of whatever good You send down to me.",
+        "bn": "হে আমার রব, আপনি আমার প্রতি যে কল্যাণই নাজিল করবেন, আমি তার মুখাপেক্ষী।"
+      },
+      "sources": [
+        {
+          "book": "quran",
+          "ref": "28:24"
+        }
+      ]
+    }
+  ]
+}
