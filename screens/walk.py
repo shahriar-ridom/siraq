@@ -33,5 +33,8 @@ def c():
     clock('122714202026.00'); start(10); card('bn-day',BN)
     clock('010110002027.00'); start(10); shot('bn-friday-top'); scr(700); shot('bn-friday'); scr(700); shot('bn-friday2')
     scale('1.6'); clock('122720102026.00'); start(10); shot('bn-big-top'); card('bn-big',BN); scr(900); shot('bn-big-rest')
+def d():
+    prefs(**SUN); scale('1.2'); clock('122718052026.00'); start(18); shot('home'); scr(900); tap('Sunnah of the day',wait=3); scr(250); shot('card-en'); scr(150); shot('card-en2')
+    tap(*MORE,wait=3); shot('sheet-en')
 MORE=('A day to fast','More about today','Coming up','White days','সামনে','আজকের দিন সম্পর্কে')
-setup(); {'a':a,'b':b,'c':c}[sys.argv[1]]()
+setup(); {'a':a,'b':b,'c':c,'d':d}[sys.argv[1]]()
