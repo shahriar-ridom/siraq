@@ -9,7 +9,6 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -92,19 +91,15 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.wakt.R
 import app.wakt.core.designsystem.motion.bouncy
-import app.wakt.core.designsystem.theme.WaktTheme
 import app.wakt.data.preferences.ThemeMode
 import app.wakt.domain.model.AsrMadhab
 import app.wakt.domain.model.CalculationMethodPref
 import app.wakt.ui.components.AccountViewModel
 import app.wakt.ui.components.GoogleSignInButton
-import app.wakt.ui.components.MoonPhase
 import app.wakt.ui.components.WaktBackdrop
 import app.wakt.ui.components.findActivity
-import app.wakt.ui.components.girihLattice
 import app.wakt.ui.components.rimBorder
 import app.wakt.ui.components.sheetElevation
-import app.wakt.ui.settings.currentLanguageTag
 import app.wakt.ui.settings.madhabLabel
 import app.wakt.ui.settings.methodFull
 import app.wakt.ui.settings.themeLabel
@@ -337,7 +332,17 @@ private fun PreferencesStep(state: OnboardingState, vm: OnboardingViewModel, onN
         }
 
         Section(R.string.theme_label) {
-            Segmented(ThemeMode.entries, prefs.themeMode, { stringResource(themeLabel(it)) }, vm::setTheme)
+            ThemeMode.entries.forEach { m ->
+                Row(
+                    Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
+                        .selectable(selected = prefs.themeMode == m, role = Role.RadioButton) { vm.setTheme(m) }
+                        .heightIn(min = 48.dp).padding(horizontal = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = prefs.themeMode == m, onClick = null)
+                    Text(stringResource(themeLabel(m)), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 12.dp))
+                }
+            }
         }
 
         SwitchCard(R.string.night_watch_switch, R.string.night_watch_body, prefs.nightWatchEnabled, vm::setNightWatch)

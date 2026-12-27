@@ -118,7 +118,9 @@ Tests: 80 JVM unit tests (`./gradlew :app:testDebugUnitTest`) and 9 instrumented
 - Hadith (`domain/hadith/`, `data/hadith/`, `ui/hadith/`):
   - `HadithGuide`: pure, unit-tested. Builds the day's deck of 12: one hadith for the occasion (`DayGuide.occasions`), up to three for what was logged in the last 7 days, then everyday ones from the source's "Virtues and Manners". Which hadith fits what is HadeethEnc's own category numbers. Only hadiths the source grades sahih or hasan, and short enough (450 letters) to show whole.
   - `HadithText` / `HadithRepository`: `assets/hadith`, split over 64 files by id. With no files, everything about hadith stays hidden; debug builds use `src/debug/assets/hadith_sample` (placeholder text).
-  - `HadithCard` on Today (pager plus arrow buttons), `HadithScreen` (`HadithRoute(open)`: list, search, topics, reader).
+  - `HadithSearch` (pure, unit-tested against the real texts): an index over title, text, lessons and topic names. `HadithWords` holds everyday synonyms in English, Bangla and borrowed Arabic; it is vocabulary only, never a judgement on what a hadith is about. Built in the background on the first search, then kept.
+  - Topics: `content/hadeethenc/categories.json` is the publisher's whole tree. `tools/content/fetch.py --topics` refreshes it (some 900 requests, so builds do it once a month).
+  - `HadithCard` on Today (pager plus arrow buttons), `HadithSection` (beside the Quran: search, common topics, all topics, results, reader) and `HadithScreen` (`HadithRoute(open)`: one hadith from Today or the notification).
   - `reminders/DailyHadith.kt`: optional notification about 10 AM through WorkManager (`dailyHadith`, off by default), channel `daily_hadith_v1`.
 - Settings → Help → Sources lists every bundled text with its publisher and version.
   - `RecitationPlayer`: a `@Singleton` MediaController client for `RecitationService`. It exposes a `PlaybackState` flow (surah, ayah index, playing, buffering, failed) and plays local files when they exist, else streams.
@@ -134,17 +136,19 @@ Tests: 80 JVM unit tests (`./gradlew :app:testDebugUnitTest`) and 9 instrumented
 - `sync/SyncWorker.kt`: periodic sync every 15 minutes, plus an expedited sync after check-ins.
 - `widget/WaktWidget.kt`: Glance widget. Shows the current wakt with check-in pills and a 14-week heatmap bitmap. Uses the brand colours unless wallpaper colours are on.
 - `ui/`:
-  - `home/`: hero card, wakt pills, streaks, heatmap, day details.
+  - `home/`: `SkyPanel` with `SkyDial` on top, `PrayerList`, then the night, Friday, day and hadith cards. `domain/sky/Sky.kt` works out where the sun or moon stands.
+  - `progress/`: streaks, heatmap and day details, as a tab of Journey.
+  - `read/`: the Quran and Hadith tabs under one icon.
   - `squads/`: rank banner, squad switcher, co-op goal, member cards with nudge, create/join sheet.
   - `quran/`: `QuranScreen` (surah list with search, Continue reading card, download controls, reader, player bar) and `QuranViewModel`.
   - `deeds/`: deeds screen and bottom sheet.
   - `settings/`.
   - `navigation/WaktNavigation.kt`: floating toolbar, FAB and backdrop.
   - `components/`:
-    - `Backdrop.kt`: wash, glows, Rub el Hizb rosettes, `rimBorder()`, `sheetElevation()`.
-    - `IslamicMotifs.kt`: Arabic prayer names, eight-point star, mihrab arch, girih lattice, moon phase, sun-path glyph.
+    - `Backdrop.kt`: the page colour and the late-night glow, `rimBorder()`, `sheetElevation()`.
+    - `IslamicMotifs.kt`: Arabic prayer names, eight-point star, mihrab arch, moon phase, sun-path glyph.
     - `XpCelebration.kt`: XP chip, rank-up card, encouragement card.
-    - Also the heatmap, rank crest and wakt pill.
+    - Also the heatmap, rank crest and `TitleTabs`, the headings that switch a screen's sections.
 - `MainActivity` is an `AppCompatActivity` so the per-app language works back to API 26. It also handles `wakt://join/<code>` invite links.
 
 ## Design decisions
@@ -164,20 +168,16 @@ Tests: 80 JVM unit tests (`./gradlew :app:testDebugUnitTest`) and 9 instrumented
 
   Light theme uses the deep variants: TealDeep #2F7F81, GoldDeep #7A5C00, EmberDeep #A24F00.
 - Wallpaper (Material You) colours are off by default.
-- **Theme:** Settings → Appearance offers System / Light / Dark.
-- **Depth (Frost style):**
-  - a static backdrop with three glows: teal top-left, ember/gold "dawn" top-right, teal at the bottom;
-  - two faint Rub el Hizb rosettes, with line opacity 14% in dark and 16% in light;
-  - cards with a light top rim and a 3dp soft shadow.
-  - The hero card's girih lattice is drawn at 20% opacity with 1.4dp lines.
+- **Theme:** `ThemeMode.SUN` is the default: light from sunrise, dark from Maghrib by the person's own prayer times (6 to 18 before a location is set). System, Light and Dark stay in Settings → Appearance, and an earlier choice is kept.
+- **Calm surfaces:** Today shows the sky, the prayers and one card at a time below them. One plain page colour, flat cards that stand out by colour, no patterns or shadows. The sky's colours (`SkyColors`) change with the hour and keep white text at 4.5:1 or better.
 - **Islamic touches** are kept subtle:
   - Arabic prayer names, moon phase by Hijri day, sun-path glyphs;
-  - the An-Nisa 4:103 verse at the bottom of Today;
+  - the An-Nisa 4:103 verse at the end of Journey → Progress;
   - the mihrab arch on the empty Squads screen.
 - **Encouragements:** after a prayer or deed, a card shows the XP and a sourced line for about 4.5s. Tap to dismiss. The same text goes in the check-in notification. The fifth prayer of a day gets a whole-day line.
 - **Night watch:**
   - Phases: wind down (bedtime − 30 min), bedtime, late (+60 min), last third of the night (Maghrib→Fajr split in three), back to calm at Fajr. Bedtime defaults to 10:30 PM; Settings → Night watch has the switch and an 8 PM–2 AM slider. Later boundaries are clamped so phases stay in order.
-  - The whole colour scheme lerps teal → ember red by `intensityAt()` (`ColorScheme.nightTinted`, `NightPalette`), animated over 1.6 s in `MainActivity`. The backdrop's dawn glow turns into a red glow.
+  - The whole colour scheme lerps teal → ember red by `intensityAt()` (`ColorScheme.nightTinted`, `NightPalette`), animated over 1.6 s in `MainActivity`. The backdrop gains a red glow at the top.
   - "Going to sleep" (hold the button for 1.1 s, or the notification action) stores `restedEvening`: no more reminders that night, tint capped at 0.15. "I'm still up" undoes it. Logging Tahajjud caps the tint at 0.55.
   - In excused mode the last third says "sleep" only, with no Tahajjud offer.
   - Without a location it falls back to 18:00 Maghrib / 05:00 Fajr.
@@ -216,7 +216,7 @@ Tests: 80 JVM unit tests (`./gradlew :app:testDebugUnitTest`) and 9 instrumented
   - A dua with `repeat > 1` offers "Count n×", which switches to the tasbih with that dua; duas with a `routine` open that routine.
   - Language follows the rule above: dua JSON keeps both languages, and `Localized.pick()` chooses at display time.
 - **Text fields and the keyboard:** the app is edge-to-edge, so Android doesn't resize it for the keyboard. `WaktNavigation` puts `imePadding()` on the NavHost and hides the floating toolbar while the keyboard is up. Lists use `hideKeyboardOnDrag()` (`ui/components/Keyboard.kt`), which watches the finger, not scroll events, because the automatic scroll that keeps a focused field in view must not close the keyboard. Every field has an IME action (Search / Done / Next / Go). Any `LazyColumn` item whose position can change above a text field must have a stable `key`; otherwise the field is recreated, focus drops, and the keyboard closes (this was the Quran search bug: the Continue card vanished on the first letter). Keep helper text above a field, not below it, so it stays visible over the keyboard.
-- **Jumu'ah card:** sits above the hero card from Thursday Maghrib to Friday Maghrib (below the night card when both show). Gold is its accent: a mihrab badge, a faint gold girih lattice, and a day track from Fajr to Maghrib with the khutbah as an eight-point star, an Asr tick and a gold band for the last hour (it glows in that phase). The border firms up in the get-ready and last-hour phases. Every guidance line names its source (Bukhari 880/881/883/929/934, Muslim 881, Abu Dawud 1047/1048, al-Hakim 3392 for Al-Kahf). The `jumuah` dua category adds Salawat Ibrahimiyyah (Bukhari 3370) and reuses five existing duas.
+- **Jumu'ah card:** sits under the prayers from Thursday Maghrib to Friday Maghrib (below the night card when both show). Gold is its accent: a mihrab badge and a day track from Fajr to Maghrib with the khutbah as an eight-point star, an Asr tick and a gold band for the last hour (it glows in that phase). The border firms up in the get-ready and last-hour phases. Every guidance line names its source (Bukhari 880/881/883/929/934, Muslim 881, Abu Dawud 1047/1048, al-Hakim 3392 for Al-Kahf). The `jumuah` dua category adds Salawat Ibrahimiyyah (Bukhari 3370) and reuses five existing duas.
 - **Tasbih writes:** `TasbihViewModel` must never persist before `repository.load()` finishes; `commit`, `select`, `setTarget` and `reset` all check `loaded` (a mode picked early is kept in `requested`). An early `select()` once saved the empty default over the real totals.
 - **Assumptions to revisit:**
   - Daily deed caps: Rawatib 5, Tahajjud/Witr 1, Quran 10 pages, Adhkar 2, Sadaqah 1, Fast 1, Custom 3.

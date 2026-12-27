@@ -38,9 +38,8 @@ Siraq is a native Android app built with Kotlin and Jetpack Compose (Material 3 
 ## Features
 
 **Today**
-- The current wakt with a live countdown, and one-tap logging: *On time* (+150 Hasanah) or *Prayed* (+100).
-- All five prayers of the day at a glance; any of them can be logged late.
-- A year of salah as a heatmap, one square a day, with a detail sheet for each day.
+- A sun dial: the sun moves along its arc from sunrise to Maghrib and tonight's moon through the night, placed by the prayer times of your location, with the current wakt and a live countdown inside.
+- The day's five prayers as a list, with one-tap logging: *On time* (+150 Hasanah) or *Prayed* (+100). Any of them can be logged late.
 - Day card: special days (Ramadan, Ayyam al-Bid, the Day of Arafah and more), sunnah fasts, and a small sunnah to practise today.
 
 **Reminders**
@@ -55,7 +54,8 @@ Siraq is a native Android app built with Kotlin and Jetpack Compose (Material 3 
 - Six ranks, from Salik to Muttaqi; seasons follow the lunar months.
 - Streaks for fard prayers and for daily ibadah.
 
-**Deeds (Journey)**
+**Journey**
+- Progress: your streaks and a year of salah as a heatmap, one square a day, with the details of each day.
 - Daily quests beyond the fard: sunnah rawatib, Tahajjud/Witr, Quran pages, morning and evening adhkar, sadaqah, voluntary fasts and custom deeds, each with a daily cap.
 
 **Squads**
@@ -69,7 +69,8 @@ Siraq is a native Android app built with Kotlin and Jetpack Compose (Material 3 
 
 **Hadith**
 - A card on Today with a few hadiths each day, picked by the date (Friday, Ramadan, fasting days…) and by what you logged this week. Swipe or use the arrows for another. The choice is made on the phone.
-- A hadith section with search, topics, grades and explanations, and an optional daily notification.
+- Beside the Quran: common topics, all of the publisher's own topics, and a search that works offline, knows everyday words (sabr, ধৈর্য and patience find the same hadiths) and forgives misspellings. Every hadith comes with its grade, reference and explanation.
+- An optional daily notification.
 - How the texts are kept and updated: [content/README.md](content/README.md).
 
 **Dhikr**
@@ -79,7 +80,7 @@ Siraq is a native Android app built with Kotlin and Jetpack Compose (Material 3 
 - First-run setup: sign in with Google or continue without an account, grant permissions, and choose preferences.
 - A guided spotlight tour of the app, replayable from Settings.
 - Calculation methods: Islamic Foundation Bangladesh, Karachi (UIS) and Muslim World League; Hanafi or Shafi'i Asr; adjustable Hijri date.
-- Light, dark and system themes; English and Bangla, switchable in the app.
+- The look follows the sun: light from sunrise, dark from Maghrib. Or keep it light, dark, or the same as the phone; English and Bangla, switchable in the app.
 - In-app updates: new releases are downloaded, verified and installed without leaving the app.
 
 ## Install
@@ -261,7 +262,9 @@ app/src/main/java/app/wakt/
 ├── widget/             Glance home-screen widget
 └── ui/                 Compose screens
     ├── home/           Today
-    ├── journey/        Deeds and Squads
+    ├── read/           Quran and Hadith
+    ├── journey/        Deeds, Progress and Squads
+    ├── progress/       Streaks and the year of salah
     ├── quran/  dhikr/  settings/  squads/  deeds/
     ├── onboarding/     First-run setup
     ├── tour/           Spotlight tour

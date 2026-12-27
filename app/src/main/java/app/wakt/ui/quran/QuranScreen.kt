@@ -68,7 +68,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.ImeAction
 import app.wakt.ui.components.hideKeyboardOnDrag
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -88,12 +87,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.wakt.R
@@ -103,7 +99,6 @@ import app.wakt.data.quran.DownloadStatus
 import app.wakt.data.quran.PlaybackState
 import app.wakt.data.quran.SurahInfo
 import app.wakt.ui.components.rimBorder
-import app.wakt.ui.components.sheetElevation
 import kotlinx.coroutines.flow.distinctUntilChanged
 import java.util.Locale
 
@@ -250,7 +245,6 @@ private fun SurahList(
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
-    val insets = WindowInsets.safeDrawing.asPaddingValues()
     val filtered = remember(state.surahs, query) {
         val q = query.trim().latinDigits()
         if (q.isEmpty()) state.surahs
@@ -262,24 +256,19 @@ private fun SurahList(
     LazyColumn(
         Modifier.fillMaxSize().hideKeyboardOnDrag(),
         state = listState,
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = insets.calculateTopPadding() + 8.dp, bottom = 220.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 220.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         // Stable keys: the Continue card disappears once you type, and an unkeyed search field would
         // then be recreated at its new index, dropping focus and closing the keyboard.
         val allSaved = state.surahs.isNotEmpty() && state.surahs.all { downloads[it.number] == DownloadStatus.Downloaded }
-        item(key = "title") {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.quran_title), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
-                if (state.surahs.isNotEmpty()) QuranOverflow(state.storageLabel, downloading = queued > 0, allSaved = allSaved, onDownloadAll = onDownloadAll, onCancelAll = onCancelAll)
-            }
-        }
         val last = state.lastPosition
         val lastSurah = last?.let { p -> state.surahs.firstOrNull { it.number == p.surah } }
         if (last != null && lastSurah != null && query.isBlank()) {
             item(key = "continue") { ContinueCard(lastSurah, last.ayah, onResume) }
         }
         item(key = "search") {
+            Row(verticalAlignment = Alignment.CenterVertically) {
             androidx.compose.material3.TextField(
                 value = query, onValueChange = { query = it.take(40) },
                 placeholder = { Text(stringResource(R.string.quran_search)) },
@@ -289,15 +278,17 @@ private fun SurahList(
                 },
                 singleLine = true, shape = androidx.compose.foundation.shape.CircleShape,
                 colors = androidx.compose.material3.TextFieldDefaults.colors(
-                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                     focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
                     unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
                 ),
                 keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
-                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                modifier = Modifier.weight(1f).padding(vertical = 4.dp),
             )
+            if (state.surahs.isNotEmpty()) QuranOverflow(state.storageLabel, downloading = queued > 0, allSaved = allSaved, onDownloadAll = onDownloadAll, onCancelAll = onCancelAll)
+            }
         }
         // The queue only earns a row while it is running; otherwise it lives in the overflow.
         if (queued > 0) {

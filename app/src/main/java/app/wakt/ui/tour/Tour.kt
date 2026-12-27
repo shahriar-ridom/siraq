@@ -70,7 +70,7 @@ import app.wakt.core.designsystem.motion.bouncy
 enum class TourSpot { HERO, PILLS, HASANAH, NIGHT, DAY, HEATMAP, NAV_QURAN, NAV_DHIKR, NAV_JOURNEY, FAB, JOURNEY_SWITCH, SETTINGS }
 
 /** Which tab a step needs on screen. */
-enum class TourTab { TODAY, QURAN, DHIKR, JOURNEY_DEEDS, JOURNEY_SQUADS }
+enum class TourTab { TODAY, QURAN, DHIKR, JOURNEY_DEEDS, JOURNEY_PROGRESS, JOURNEY_SQUADS }
 
 data class TourStep(val spot: TourSpot, val tab: TourTab, @param:StringRes val title: Int, @param:StringRes val body: Int)
 
@@ -80,11 +80,11 @@ val TOUR_STEPS = listOf(
     TourStep(TourSpot.HASANAH, TourTab.TODAY, R.string.tour_hasanah_title, R.string.tour_hasanah_body),
     TourStep(TourSpot.NIGHT, TourTab.TODAY, R.string.tour_night_title, R.string.tour_night_body),
     TourStep(TourSpot.DAY, TourTab.TODAY, R.string.tour_day_title, R.string.tour_day_body),
-    TourStep(TourSpot.HEATMAP, TourTab.TODAY, R.string.tour_heatmap_title, R.string.tour_heatmap_body),
     TourStep(TourSpot.NAV_QURAN, TourTab.QURAN, R.string.tour_quran_title, R.string.tour_quran_body),
     TourStep(TourSpot.NAV_DHIKR, TourTab.DHIKR, R.string.tour_dhikr_title, R.string.tour_dhikr_body),
     TourStep(TourSpot.NAV_JOURNEY, TourTab.JOURNEY_DEEDS, R.string.tour_deeds_title, R.string.tour_deeds_body),
     TourStep(TourSpot.FAB, TourTab.JOURNEY_DEEDS, R.string.tour_fab_title, R.string.tour_fab_body),
+    TourStep(TourSpot.HEATMAP, TourTab.JOURNEY_PROGRESS, R.string.tour_heatmap_title, R.string.tour_heatmap_body),
     TourStep(TourSpot.JOURNEY_SWITCH, TourTab.JOURNEY_SQUADS, R.string.tour_squads_title, R.string.tour_squads_body),
     TourStep(TourSpot.SETTINGS, TourTab.TODAY, R.string.tour_settings_title, R.string.tour_settings_body),
 )

@@ -41,22 +41,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -326,6 +321,7 @@ internal fun methodFull(m: CalculationMethodPref) = when (m) {
 internal fun madhabLabel(m: AsrMadhab) = if (m == AsrMadhab.HANAFI) R.string.madhab_hanafi else R.string.madhab_shafi
 
 internal fun themeLabel(m: app.wakt.data.preferences.ThemeMode) = when (m) {
+    app.wakt.data.preferences.ThemeMode.SUN -> R.string.theme_sun
     app.wakt.data.preferences.ThemeMode.SYSTEM -> R.string.theme_system
     app.wakt.data.preferences.ThemeMode.LIGHT -> R.string.theme_light
     app.wakt.data.preferences.ThemeMode.DARK -> R.string.theme_dark

@@ -2,7 +2,6 @@ package app.wakt
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
@@ -50,6 +49,7 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
             if (!settled) return@setContent
             val prefs = loaded ?: return@setContent
             val dark = when (prefs.themeMode) {
+                app.wakt.data.preferences.ThemeMode.SUN -> rememberSunIsDown(prefs)
                 app.wakt.data.preferences.ThemeMode.LIGHT -> false
                 app.wakt.data.preferences.ThemeMode.DARK -> true
                 app.wakt.data.preferences.ThemeMode.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
@@ -92,6 +92,22 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
                 }
             }
         }
+    }
+
+    /** Whether it's between Maghrib and sunrise where the person is; checked a few times a minute. */
+    @androidx.compose.runtime.Composable
+    private fun rememberSunIsDown(prefs: UserPreferences): Boolean {
+        fun check(): Boolean {
+            val zone = java.time.ZoneId.systemDefault()
+            val windows = prefs.location?.let {
+                app.wakt.domain.prayer.PrayerTimeEngine.windowsAround(it, java.time.LocalDate.now(zone), prefs.calculationMethod, prefs.asrMadhab)
+            }.orEmpty()
+            return app.wakt.domain.sky.Sky.isNight(windows, java.time.Instant.now(), zone)
+        }
+        // Worked out before the first frame, so the app never opens in the wrong look.
+        val state = androidx.compose.runtime.remember(prefs.location, prefs.calculationMethod, prefs.asrMadhab) { androidx.compose.runtime.mutableStateOf(check()) }
+        androidx.compose.runtime.LaunchedEffect(state) { while (true) { state.value = check(); kotlinx.coroutines.delay(15_000) } }
+        return state.value
     }
 
     override fun onNewIntent(intent: Intent) {
