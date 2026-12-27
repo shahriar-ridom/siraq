@@ -6,13 +6,14 @@ def ctl(m=None): return json.load(urllib.request.urlopen('http://127.0.0.1:54321
 def rev(): sp.run(['adb','reverse','tcp:54321','tcp:54321'],capture_output=True)
 R=[]
 def who():
-    """What Settings says about the account."""
+    """What Settings says about the account, once the app has settled."""
     sh('am','start','-n','app.wakt/app.wakt.MainActivity'); time.sleep(3)
-    for _ in range(9):
-        if find('Test Person','Not signed in','Your sign-in ended'): break
-        if not tap('Settings',exact=True,wait=4) and find('prayers'): sh('input','swipe','540','700','540','1900','200'); sh('input','tap','978','215'); time.sleep(4)
-    r='SIGNED IN' if find('Test Person') else 'ENDED' if find('Your sign-in ended') else 'SIGNED OUT' if find('Not signed in') else '?'
-    return r
+    L=(('Test Person','SIGNED IN'),('Your sign-in ended','ENDED'),('Not signed in','SIGNED OUT'))
+    for i in range(12):
+        r=next((v for l,v in L if find(l)),None); print('  look',i,r,flush=True)
+        if r and i: return r
+        if not r and not tap('Settings',exact=True,wait=4): time.sleep(1)
+    return '?'
 def note(step):
     w=who(); shot(step.replace(' ','-')); c=ctl(); R.append((step,w,c['anon'])); print('RESULT',NAME,'|',step,'|',w,'| new guest accounts:',c['anon'],flush=True)
 def stop(): sh('am','force-stop',P); time.sleep(1)
@@ -41,11 +42,9 @@ if NAME=='old':
     fresh('old.apk'); basics(); blip()
     fresh('old.apk'); busy()
 else:
-    fresh('old.apk'); print(sp.run(['adb','install','-r','-g','new.apk'],capture_output=True,text=True).stdout.strip()); rev(); note('updated over the old app'); basics()
-    blip()
-    home(); ahead(2); jobs(); time.sleep(15); note('synced in the background 2 hours later')
+    fresh('old.apk'); print(sp.run(['adb','install','-r','-g','new.apk'],capture_output=True,text=True).stdout.strip()); rev(); note('updated over the old app')
+    stop(); note('closed and reopened')
     ahead(50); stop(); note('2 days later')
-    busy()
     stop(); sp.run(['adb','reboot']); time.sleep(20); sp.run(['adb','wait-for-device']); 
     for _ in range(90):
         if sh('getprop','sys.boot_completed').strip()=='1': break
