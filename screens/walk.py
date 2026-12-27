@@ -7,14 +7,16 @@ def a():
     prefs(**SUN); clock('122914202026.00'); start(18); shot('day-top')
     tap('On time',wait=3); shot('day-logged'); scr(1300); shot('day-scroll'); scr(1300); shot('day-scroll2')
     tap('Quran',exact=True,wait=3); shot('read'); tap('Hadith',exact=True,wait=4); shot('hadith-start')
-    field(); type_('patiance'); shot('hadith-patiance'); sh('input','keyevent','4'); time.sleep(1); shot('hadith-patiance2')
+    field(); type_('patiance'); time.sleep(3); shot('hadith-patiance'); sh('input','keyevent','4'); time.sleep(1); shot('hadith-patiance2')
     tap('Clear',wait=2); tap('Parents',exact=True,wait=3); shot('hadith-parents')
     back(); tap('All topics',wait=3); shot('hadith-topics'); back()
     field(); type_('charity'); sh('input','keyevent','4'); time.sleep(1); shot('hadith-charity'); scr(500)
     b=(540,1200); sh('input','tap','540','1300'); time.sleep(3); shot('hadith-reader'); back(); shot('back-to-results')
     for t in ('Dhikr','Journey'): tap(t,exact=True,wait=3); shot(t)
     tap('Progress',exact=True,wait=3); shot('progress')
-    tap('Today',exact=True,wait=3); tap('Settings',wait=3); shot('settings')
+    tap('Today',exact=True,wait=3)
+    for _ in range(3): sh('input','swipe','540','700','540','1900','200'); time.sleep(1)
+    tap('Settings',wait=3); shot('settings')
 def b():
     prefs(**SUN); clock('122907002026.00'); start(18); shot('sunrise')
     for c,n in (('122917102026.00','sunset'),('122920102026.00','night'),('122923402026.00','late'),('123004402026.00','before-fajr')):

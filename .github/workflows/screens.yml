@@ -23,7 +23,7 @@ jobs:
           timeout 400 adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done' || { cat /tmp/emu.log; exit 1; }
           adb install -r app/build/outputs/apk/debug/app-debug.apk
           OUT=screens/${{ matrix.part }} python3 screens/walk.py ${{ matrix.part }} || true
-          adb logcat -d | grep -E "AndroidRuntime|FATAL" | head -60 > screens/crash-${{ matrix.part }}.txt || true
+          adb logcat -d | grep -E " E AndroidRuntime" | head -60 > screens/crash-${{ matrix.part }}.txt || true
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f screens; git commit -m screens; for i in 1 2 3 4 5; do git pull -q --rebase && git push && break; sleep 5; done
+          rm -rf screens/__pycache__; git add -f screens; git commit -m screens; for i in 1 2 3 4 5; do git pull -q --rebase && git push && break; sleep 5; done
