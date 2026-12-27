@@ -13,11 +13,13 @@ class H(http.server.BaseHTTPRequestHandler):
     def do(self):
         n=int(self.headers.get('Content-Length') or 0); body=self.rfile.read(n)
         if self.path.startswith('/ctl'):
-            if '=' in self.path: S['mode']=self.path.split('=')[1]
+            if 'reset' in self.path: S.update(google=True,anon=0,mode='ok')
+            elif '=' in self.path: S['mode']=self.path.split('=')[1]
             return self.out(200,{k:v for k,v in S.items() if k!='log'})
         S['log'].append((time.strftime('%T'),S['mode'],self.command,self.path[:80]))
         if S['mode']=='down': self.connection.close(); return
         if '/token' in self.path:
+            if S['mode']=='blip': S['refused']+=1; self.connection.close(); return
             if S['mode']=='busy': S['refused']+=1; return self.out(429,dict(code=429,error_code='over_request_rate_limit',msg='Request rate limit reached'))
             if S['mode']=='revoked': S['refused']+=1; return self.out(400,dict(code=400,error_code='refresh_token_not_found',msg='Invalid Refresh Token: Refresh Token Not Found'))
             S['refresh']+=1; g=json.loads(body)['refresh_token'][0]=='g'

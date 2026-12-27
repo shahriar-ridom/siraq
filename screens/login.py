@@ -22,22 +22,30 @@ def jobs():
     import re
     for j in set(re.findall(r'JOB #u0a\d+/(\d+)',sh('dumpsys','jobscheduler',P))): sh('cmd','jobscheduler','run','-f',P,j)
 def fresh(apk):
-    sp.run(['adb','uninstall',P],capture_output=True); print(sp.run(['adb','install','-g',apk],capture_output=True,text=True).stdout.strip()); rev()
+    sp.run(['adb','uninstall',P],capture_output=True); ctl('reset'); print(sp.run(['adb','install','-g',apk],capture_output=True,text=True).stdout.strip()); rev()
     sh('am','start','-n','app.wakt/app.wakt.MainActivity'); time.sleep(12); stop(); prefs(**{k:v for k,v in BASE.items() if k!='theme_mode'}); ctl('ok')
     sh('am','start','-n','app.wakt/app.wakt.MainActivity'); time.sleep(14); note('signed in')
 def basics():
     stop(); note('closed and reopened')
     stop(); ctl('down'); ahead(2); who(); time.sleep(20); note('2 hours later with no internet')
     ctl('ok'); time.sleep(25); jobs(); time.sleep(10); note('internet back')
+def blip():
+    """The connection is bad for the first seconds after opening, then fine."""
+    stop(); ctl('blip'); ahead(2); sh('am','start','-n','app.wakt/app.wakt.MainActivity'); time.sleep(30); ctl('ok'); time.sleep(20); note('opened on a shaky connection')
+    stop(); note('and opened again after that')
+def busy():
+    stop(); ctl('busy'); ahead(2); who(); time.sleep(12); ctl('ok'); time.sleep(20); note('server too busy for a while')
 NAME=sys.argv[1]
 setup(net=True); clock('122910002026.00')
 if NAME=='old':
-    fresh('old.apk'); basics()
+    fresh('old.apk'); basics(); blip()
+    fresh('old.apk'); busy()
 else:
     fresh('old.apk'); print(sp.run(['adb','install','-r','-g','new.apk'],capture_output=True,text=True).stdout.strip()); rev(); note('updated over the old app'); basics()
+    blip()
     home(); ahead(2); jobs(); time.sleep(15); note('synced in the background 2 hours later')
     ahead(50); stop(); note('2 days later')
-    stop(); ctl('busy'); ahead(2); who(); time.sleep(12); ctl('ok'); time.sleep(20); note('server too busy for a while')
+    busy()
     stop(); sp.run(['adb','reboot']); time.sleep(20); sp.run(['adb','wait-for-device']); 
     for _ in range(90):
         if sh('getprop','sys.boot_completed').strip()=='1': break
