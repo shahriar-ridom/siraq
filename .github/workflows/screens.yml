@@ -19,7 +19,7 @@ jobs:
         if: ${{ matrix.part == 'old' || matrix.part == 'new' }}
         env: { SUPABASE_URL: "http://127.0.0.1:54321", SUPABASE_PUBLISHABLE_KEY: test, GOOGLE_WEB_CLIENT_ID: test }
         run: |
-          one() { (cd $1; mkdir -p app/src/preview; cp -r app/src/debug/* app/src/preview/; ./gradlew --no-daemon -q :app:assemblePreview); cp $1/app/build/outputs/apk/preview/*.apk $2; }
+          one() { (cd $1; ./gradlew --no-daemon -q :app:assemblePreview); cp $1/app/build/outputs/apk/preview/*.apk $2; }
           git fetch -q --depth 1 origin tag v1.0.0; git worktree add -q ../old v1.0.0
           one ../old old.apk
           if [ $PART = new ]; then one . new.apk; fi
