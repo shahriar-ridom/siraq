@@ -64,12 +64,13 @@ fun HadithCard(deck: HadithDeck, onOpen: (Int) -> Unit, modifier: Modifier = Mod
         colors = CardDefaults.cardColors(containerColor = scheme.surfaceContainer),
     ) {
         Column(Modifier.padding(top = 20.dp, bottom = 8.dp)) {
-            Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Icon(Icons.Rounded.AutoStories, null, tint = WaktTheme.colors.gold)
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.hadith_card_title), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(reasonLabel(deck.cards[page].reason)), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                 }
+                TextButton(modifier = Modifier.bouncy(), onClick = { onOpen(0) }) { Text(stringResource(R.string.hadith_all)) }
             }
             HorizontalPager(
                 state = pager,
@@ -97,7 +98,6 @@ fun HadithCard(deck: HadithDeck, onOpen: (Int) -> Unit, modifier: Modifier = Mod
                 }
                 androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
                 TextButton(modifier = Modifier.bouncy(), onClick = { onOpen(deck.cards[page].hadith.id) }) { Text(stringResource(R.string.hadith_explanation)) }
-                TextButton(modifier = Modifier.bouncy(), onClick = { onOpen(0) }) { Text(stringResource(R.string.hadith_all)) }
             }
         }
     }
