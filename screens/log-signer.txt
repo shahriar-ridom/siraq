@@ -1,0 +1,8 @@
+== 1.0.0
+V2 Signer: certificate SHA-256 digest: 4c8eb7d69b52cbf7025cdcec90b6803390c48975ce36ad0bd152e8be9968759f
+V2 Signer: certificate SHA-1 digest: 468e3f0f0c91dd088656917743ab842ae653f33d
+package: name='app.wakt' versionCode='10000' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+== 1.1.0
+V2 Signer: certificate SHA-256 digest: 4c8eb7d69b52cbf7025cdcec90b6803390c48975ce36ad0bd152e8be9968759f
+V2 Signer: certificate SHA-1 digest: 468e3f0f0c91dd088656917743ab842ae653f33d
+package: name='app.wakt' versionCode='10100' versionName='1.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'

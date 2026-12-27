@@ -1,0 +1,21 @@
+Performing Streamed Install
+Success
+
+ 
+['Chain OUTPUT (policy ACCEPT)', 'target     prot opt source               destination         ', 'REJECT     all  --  0.0.0.0/0           !10.0.2.2             owner UID match 10192 reject-with icmp-port-unreachable', 'oem_out    all  --  0.0.0.0/0            0.0.0.0/0           ']
+total 16
+-rw------- 1 u0_a192 u0_a192 114 2026-12-28 02:00 GlanceAppWidgetManager.preferences_pb
+-rw------- 1 u0_a192 u0_a192 130 2026-12-28 02:00 wakt_settings.preferences_pb
+
+START ['versionCode=10000', 'versionName=1.0.0']
+shot found
+['Update available', '1.0.0 → 1.1.0 · 13 MB', "What's new", 'Siraq has a new look, the whole Quran works offline, and there is a hadith section.&#13;&#10;&#13;&#10;New&#13;&#10;- Quran offline: the Arabic text with Bangla and English translations is inside the app, so reading needs no internet.&#13;&#10;- Hadith: a few for each day on the home page, and a search by topic that works offline in Bangla and English. A daily notification is optional and off until you turn it on in Settings.&#13;&#10;- New look: the prayer clock is a dial. The sun crosses it by day and the real moon by night, in its true shape.&#13;&#10;- The app is light from sunrise and dark from Maghrib. You can still choose light or dark in Settings.&#13;&#10;- Streaks and your year of salah are now in Journey, under Progress.&#13;&#10;&#13;&#10;Fixed&#13;&#10;- Your Google sign-in could be lost when the internet was slow. If Siraq shows you as signed out after this update, sign in once more and it will stay.&#13;&#10;- Buttons and cards fit large text better.&#13;&#10;&#13;&#10;Your prayers, streaks and settings stay as they are. This update is about 13 MB, because the texts now come with the app.&#13;&#10;&#13;&#10;Sources&#13;&#10;- Bangla Quran translation: Rowwad Translation Center, version 1.1.4. Source: QuranEnc.com&#13;&#10;- English Quran translation: Noor International Center, version 1.1.2. Source: QuranEnc.com&#13;&#10;- Arabic Quran text: Tanzil Project, tanzil.net&#13;&#10;- Hadiths: Bangla version 1.59.0, English version 1.25.0. Source: HadeethEnc.com', 'Later', 'Update']
+tap ('Update',) True
+shot downloading
+0 ['versionCode=10000', 'versionName=1.0.0']
+shot confirm
+tap ('Update', 'Install') True
+1 ['versionCode=10100', 'versionName=1.1.0']
+shot after
+END ['versionCode=10100', 'versionName=1.1.0']
+shot new
