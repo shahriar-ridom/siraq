@@ -23,6 +23,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+      - name: Reach the sources
+        run: |
+          for u in https://quranenc.com/api/v1/translations/list https://quranenc.com/api/v1/translation/sura/bengali_rwwad/112 https://quranenc.com/en/home/download/csv/bengali_rwwad https://api.alquran.cloud/v1/surah; do curl -sS -o /dev/null -A content-import/1.0 -w "%{http_code} %{size_download} $u\n" "$u" || true; done
       - name: Download the Quran texts
         run: python3 tools/content/fetch.py
       - name: Show what arrived

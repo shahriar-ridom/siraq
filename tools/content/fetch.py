@@ -10,12 +10,12 @@ and SHA-256; build.py refuses to run when a file no longer matches it.
 HadeethEnc is not downloaded here: its page says that downloading its files accepts its terms,
 so a person does that. See content/README.md.
 """
-import hashlib, json, pathlib, re, sys, time, urllib.request
+import hashlib, json, pathlib, re, sys, time, urllib.error, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CONTENT = ROOT / "content"
 MANIFEST = CONTENT / "manifest.json"
-AGENT = {"User-Agent": "Mozilla/5.0 (content import script)"}
+AGENT = {"User-Agent": "content-import/1.0", "Accept": "*/*"}
 
 QURANENC = [
     {"key": "bengali_rwwad", "language": "bn", "publisher": "Rowwad Translation Center"},
@@ -31,6 +31,8 @@ def get(url: str, tries: int = 4) -> bytes:
                 return r.read()
         except Exception as e:
             print(f"  {url}: {e}", file=sys.stderr)
+            if isinstance(e, urllib.error.HTTPError):
+                print(f"  {dict(e.headers)}\n  {e.read(600)!r}", file=sys.stderr)
             if i == tries - 1:
                 raise
             time.sleep(3 * (i + 1))
