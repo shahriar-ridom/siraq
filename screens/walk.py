@@ -42,9 +42,9 @@ sh('pm','grant',P,'android.permission.POST_NOTIFICATIONS'); tap('Settings',exact
 print('switch',scroll_to('Daily hadith')); shot('switch-before'); tap('Daily hadith',exact=True); shot('switch-after')
 sp.run(['adb','root']); time.sleep(5); sh('settings','put','global','auto_time','0')
 sh('date','010110202027.00'); time.sleep(4); print(sh('date'))
-sh('input','keyevent','3')
-for _ in range(20):
-    time.sleep(5)
-    if 'daily_hadith' in sh('dumpsys','notification','--noredact'): break
+restart(); time.sleep(6); sh('input','keyevent','3'); time.sleep(2)
 sh('cmd','statusbar','expand-notifications'); time.sleep(4); shot('notification')
-print(tap('seals his heart','Hadith for today',wait=8)); shot('tapped')
+for _ in range(3):
+    if tap('seals his heart','Hadith for today',wait=8): break
+else: sh('input','tap','600','900'); time.sleep(8)
+shot('tapped')
