@@ -1,0 +1,14 @@
+name: Topics
+on: { push: { branches: [tmp-screens] } }
+permissions: { contents: write }
+jobs:
+  topics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tools/content/fetch.py --topics
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp content/hadeethenc/categories.json screens/categories.json
+          git add screens/categories.json; git commit -m topics; git push

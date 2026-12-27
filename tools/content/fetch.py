@@ -60,20 +60,16 @@ def quranenc(key: str) -> dict:
     return next(t for t in data["translations"] if t["key"] == key)
 
 
-#: HadeethEnc's own categories: the seven main ones, shown as topics, then those that fit a
-#: day or a deed. The numbers mirror app.wakt.domain.hadith.HadithTopic.
-ROOTS = [1, 2, 3, 4, 5, 6, 7]
-FITTING = [12, 278, 457, 469, 472, 484, 486, 509, 511, 512, 513, 514, 521, 524, 525, 526, 532, 533, 551, 721, 726]
-
-
 def topics():
-    """Which hadith ids HadeethEnc files under each category. Numbers and category names only."""
+    """HadeethEnc's whole category tree and which hadith ids it files where. Numbers and names only."""
     api = "https://hadeethenc.com/api/v1"
-    names = {l: {int(c["id"]): c["title"] for c in json.loads(get(f"{api}/categories/list/?language={l}"))} for l in ("en", "bn")}
+    tree = {l: {int(c["id"]): c for c in json.loads(get(f"{api}/categories/list/?language={l}"))} for l in ("en", "bn")}
     out = []
-    for c in ROOTS + FITTING:
+    for c, about in sorted(tree["en"].items()):
         ids = set()
         for lang in ("en", "bn"):
+            if int(tree[lang].get(c, {}).get("hadeeths_count") or 0) == 0:
+                continue
             page = 1
             while True:
                 r = json.loads(get(f"{api}/hadeeths/list/?language={lang}&category_id={c}&page={page}&per_page=500"))
@@ -81,12 +77,18 @@ def topics():
                 if page >= int(r["meta"]["last_page"]):
                     break
                 page += 1
-            time.sleep(0.3)
-        out.append({"id": c, "root": c in ROOTS, "en": names["en"][c], "bn": names["bn"].get(c, names["en"][c]), "hadiths": sorted(ids)})
-        print(f"category {c} {names['en'][c]}: {len(ids)}")
+            time.sleep(0.2)
+        if not ids:
+            continue
+        # A category the site has no Bangla name for yet comes back under its English one, or empty.
+        bn = tree["bn"].get(c, {}).get("title", "").strip()
+        out.append({"id": c, "parent": int(about["parent_id"]) if about["parent_id"] else None, "en": about["title"].strip(), "bn": bn if bn != about["title"].strip() else "", "hadiths": sorted(ids)})
+        print(f"category {c} {about['title']}: {len(ids)}")
     target = CONTENT / "hadeethenc/categories.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps({"source": "HadeethEnc.com", "read": time.strftime("%Y-%m-%d"), "categories": out}, ensure_ascii=False, indent=1) + "\n")
+    # One category a line, so a later refresh shows what moved.
+    rows = ",\n".join(json.dumps(c, ensure_ascii=False) for c in out)
+    target.write_text(f'{{"source": "HadeethEnc.com", "read": "{time.strftime("%Y-%m-%d")}", "categories": [\n{rows}\n]}}\n')
 
 
 def fetch():
