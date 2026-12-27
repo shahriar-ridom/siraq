@@ -156,12 +156,12 @@ class UserPreferencesRepository @Inject constructor(
     suspend fun setHistoryRestoredFor(userId: String?) = dataStore.edit {
         if (userId == null) it.remove(Keys.RESTORED_FOR) else it[Keys.RESTORED_FOR] = userId
     }
-    /** The server account that this phone's "synced" marks refer to. */
     /** Whether the person signed in with Google and hasn't signed out since. */
     val googleAccount: Flow<Boolean> = dataStore.data.map { it[Keys.GOOGLE_ACCOUNT] ?: false }.distinctUntilChanged()
     suspend fun hasGoogleAccount(): Boolean = googleAccount.first()
     suspend fun setGoogleAccount(signedIn: Boolean) = dataStore.edit { it[Keys.GOOGLE_ACCOUNT] = signedIn }
 
+    /** The server account that this phone's "synced" marks refer to. */
     suspend fun syncedFor(): String? = dataStore.data.first()[Keys.SYNCED_FOR]
     suspend fun setSyncedFor(userId: String?) = dataStore.edit {
         if (userId == null) it.remove(Keys.SYNCED_FOR) else it[Keys.SYNCED_FOR] = userId
