@@ -68,6 +68,13 @@ android {
     //   SIRAQ_KEYSTORE_FILE, SIRAQ_KEYSTORE_PASSWORD, SIRAQ_KEY_ALIAS, SIRAQ_KEY_PASSWORD
     val keystore = config("SIRAQ_KEYSTORE_FILE").takeIf { it.isNotBlank() }?.let { rootProject.file(it) }?.takeIf { it.exists() }
     signingConfigs {
+        // Not a secret: it only ever signs the test copy, never app.wakt itself.
+        create("sandbox") {
+            storeFile = file("sandbox.keystore")
+            storePassword = "android"
+            keyAlias = "sandbox"
+            keyPassword = "android"
+        }
         if (keystore != null) create("release") {
             storeFile = keystore
             storePassword = config("SIRAQ_KEYSTORE_PASSWORD")
@@ -86,6 +93,8 @@ android {
             if (providers.gradleProperty("sandbox").isPresent) {
                 applicationIdSuffix = ".sandbox"
                 versionNameSuffix = "-sandbox"
+                // Always the same key, so a new test build installs over the last one and keeps its data.
+                signingConfig = signingConfigs.getByName("sandbox")
             }
         }
         release {

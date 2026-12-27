@@ -13,6 +13,7 @@ import app.wakt.domain.model.AsrMadhab
 import app.wakt.domain.model.CalculationMethodPref
 import app.wakt.domain.model.GeoPoint
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
@@ -103,6 +104,7 @@ class UserPreferencesRepository @Inject constructor(
         val DAILY_HADITH = booleanPreferencesKey("daily_hadith_enabled")
         val RESTORED_FOR = stringPreferencesKey("history_restored_for_user")
         val SYNCED_FOR = stringPreferencesKey("synced_for_user")
+        val GOOGLE_ACCOUNT = booleanPreferencesKey("google_account")
         val ONBOARDED = booleanPreferencesKey("onboarded")
         val TOUR_SEEN = booleanPreferencesKey("tour_seen")
     }
@@ -155,6 +157,11 @@ class UserPreferencesRepository @Inject constructor(
         if (userId == null) it.remove(Keys.RESTORED_FOR) else it[Keys.RESTORED_FOR] = userId
     }
     /** The server account that this phone's "synced" marks refer to. */
+    /** Whether the person signed in with Google and hasn't signed out since. */
+    val googleAccount: Flow<Boolean> = dataStore.data.map { it[Keys.GOOGLE_ACCOUNT] ?: false }.distinctUntilChanged()
+    suspend fun hasGoogleAccount(): Boolean = googleAccount.first()
+    suspend fun setGoogleAccount(signedIn: Boolean) = dataStore.edit { it[Keys.GOOGLE_ACCOUNT] = signedIn }
+
     suspend fun syncedFor(): String? = dataStore.data.first()[Keys.SYNCED_FOR]
     suspend fun setSyncedFor(userId: String?) = dataStore.edit {
         if (userId == null) it.remove(Keys.SYNCED_FOR) else it[Keys.SYNCED_FOR] = userId

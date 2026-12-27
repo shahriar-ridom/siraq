@@ -1,5 +1,15 @@
 package app.wakt.ui.home
 
+import app.wakt.domain.prayer.WaktWindow
+import app.wakt.domain.model.PrayerStatus
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,8 +60,8 @@ import app.wakt.core.designsystem.motion.bouncy
 import app.wakt.core.designsystem.theme.Space
 import app.wakt.core.designsystem.theme.WaktTheme
 import app.wakt.core.i18n.L10n
-import app.wakt.domain.day.HijriDay
 import app.wakt.domain.model.Prayer
+import app.wakt.domain.sky.Moon
 import app.wakt.domain.sky.Sky
 import app.wakt.domain.sky.SkyTone
 import app.wakt.reminders.displayName
@@ -79,6 +89,7 @@ internal fun SkyPanel(
     onOpenSettings: () -> Unit,
     onOpenRanks: () -> Unit,
     onAllowLocation: () -> Unit,
+    onCheckIn: (WaktWindow, PrayerStatus) -> Unit,
     visible: () -> Boolean,
 ) {
     val clock = rememberNow(visible)
@@ -94,22 +105,26 @@ internal fun SkyPanel(
     CompositionLocalProvider(LocalContentColor provides Color.White) {
         Column(Modifier.fillMaxWidth().skyBackground(colors, tone).padding(top = topInset + Space.s)) {
             Header(state, onOpenSettings, onOpenRanks)
-            SkyDial(
-                arc = arc, now = { clock.value }, colors = colors,
-                moonDay = HijriDay.of(state.today, state.hijriOffset).day,
-                modifier = Modifier.padding(start = Space.xl, end = Space.xl, top = Space.m).tourTarget(TourSpot.HERO),
-            ) { DialText(state, clock, onAllowLocation) }
-            if (arc != null) {
-                Row(Modifier.fillMaxWidth().padding(start = Space.xl, end = Space.xl, top = Space.m), horizontalArrangement = Arrangement.SpaceBetween) {
-                    HorizonEnd(sunrise = arc.isDay, arc.start, end = false)
-                    HorizonEnd(sunrise = !arc.isDay, arc.end, end = true)
+            Column(Modifier.tourTarget(TourSpot.HERO)) {
+                SkyDial(
+                    arc = arc, now = { clock.value }, colors = colors,
+                    // One shape for the whole night: the moon as it is in the middle of it.
+                    moonPhase = remember(arc) { if (arc == null || arc.isDay) 0.5f else Moon.phase(arc.start.plus(Duration.between(arc.start, arc.end).dividedBy(2))) },
+                    modifier = Modifier.padding(start = Space.xl, end = Space.xl, top = Space.m),
+                ) { DialText(state, clock, onAllowLocation) }
+                if (arc != null) {
+                    Row(Modifier.fillMaxWidth().padding(start = Space.xl, end = Space.xl, top = Space.m), horizontalArrangement = Arrangement.SpaceBetween) {
+                        HorizonEnd(sunrise = arc.isDay, arc.start, end = false)
+                        HorizonEnd(sunrise = !arc.isDay, arc.end, end = true)
+                    }
+                } else if (state.needsLocation) {
+                    Text(
+                        stringResource(R.string.home_setup_location_body),
+                        style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, color = Color.White.copy(alpha = 0.85f),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = Space.xxl, vertical = Space.m),
+                    )
                 }
-            } else if (state.needsLocation) {
-                Text(
-                    stringResource(R.string.home_setup_location_body),
-                    style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, color = Color.White.copy(alpha = 0.85f),
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = Space.xxl, vertical = Space.m),
-                )
+                CheckIn(state, clock, onCheckIn)
             }
             Spacer(Modifier.height(Space.l))
             // The page slides up over the sky with a rounded edge.
@@ -181,6 +196,31 @@ private fun DialText(state: HomeState, clock: State<Instant>, onAllowLocation: (
         Text(stringResource(R.string.hero_begins_in, next.displayName), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Countdown { Duration.between(clock.value, next.start).hms() }
         Text(stringResource(R.string.at_time, next.start.localTime()), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+    }
+}
+
+/**
+ * Logging the running wakt, right under its countdown. Up here the two buttons are in reach the
+ * moment the app opens, whichever wakt it is; in the list Isha's would sit under the bottom bar.
+ */
+@Composable
+private fun CheckIn(state: HomeState, clock: State<Instant>, onCheckIn: (WaktWindow, PrayerStatus) -> Unit) {
+    val active by remember(state.active) { derivedStateOf { state.active?.takeIf { clock.value in it } } }
+    val window = active?.takeIf { !state.status(it).isPrayed }
+    val haptics = LocalHapticFeedback.current
+    AnimatedVisibility(window != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+        val log = { s: PrayerStatus -> window?.let { haptics.performHapticFeedback(HapticFeedbackType.Confirm); onCheckIn(it, s) } }
+        Row(Modifier.fillMaxWidth().padding(start = Space.xl, end = Space.xl, top = Space.l), horizontalArrangement = Arrangement.spacedBy(Space.s)) {
+            // On time is the expected answer, so it leads and carries the solid fill.
+            Button(
+                onClick = { log(PrayerStatus.ON_TIME) }, modifier = Modifier.weight(1.3f).heightIn(min = 48.dp).bouncy(),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color(0xFF0C4A48)),
+            ) { Text(stringResource(R.string.action_on_time_xp), style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center) }
+            Button(
+                onClick = { log(PrayerStatus.PRAYED) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).bouncy(),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.14f), contentColor = Color.White),
+            ) { Text(stringResource(R.string.action_prayed_xp), style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center) }
+        }
     }
 }
 

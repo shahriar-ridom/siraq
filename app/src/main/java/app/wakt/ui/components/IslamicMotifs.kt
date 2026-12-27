@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -23,6 +24,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.wakt.domain.model.Prayer
+import app.wakt.domain.sky.Moon
 import app.wakt.reminders.isJumuah
 import kotlin.math.PI
 import kotlin.math.cos
@@ -88,18 +90,20 @@ object MihrabArchShape : Shape {
 @Composable
 fun MoonPhase(day: Int, color: Color, modifier: Modifier = Modifier, size: Dp = 16.dp) {
     val description = stringResource(R.string.cd_moon, day)
-    Canvas(modifier.size(size).semantics { contentDescription = description }) { drawMoon(center, this.size.minDimension / 2, day, color) }
+    Canvas(modifier.size(size).semantics { contentDescription = description }) { drawMoon(center, this.size.minDimension / 2, (day - 0.5f) / 29.53f, color) }
 }
 
-/** The moon of Hijri [day] with radius [r] at [c]; see [MoonPhase]. */
-fun DrawScope.drawMoon(c: Offset, r: Float, day: Int, color: Color) {
-    // 0 new → 0.5 full → 1 new. Clamped so the first and last nights still read as a crescent.
-    val phase = ((day - 0.5f) / 29.53f).coerceIn(0.09f, 0.91f)
-    drawCircle(color.copy(alpha = 0.22f), r, c)
-    val waxing = phase < 0.5f
-    val k = cos(phase * 2 * PI).toFloat() // 1 at new moon, -1 at full
+/**
+ * The moon at [phase] (see [Moon.phase]) with radius [r] at [c]. The unlit part stays visible in
+ * [shade], so a half moon reads as half of a disc and not as a shape of its own.
+ */
+fun DrawScope.drawMoon(c: Offset, r: Float, phase: Float, color: Color, shade: Color = color.copy(alpha = 0.22f), seas: Color? = null) {
+    val p = Moon.drawn(phase)
+    drawCircle(shade, r, c)
+    val waxing = p < 0.5f
+    val k = cos(p * 2 * PI).toFloat() // 1 at new moon, 0 at half, -1 at full
     val rect = androidx.compose.ui.geometry.Rect(c, r)
-    // Lit half: right while waxing, left while waning (as seen from the northern hemisphere).
+    // Lit half: right while growing, left while shrinking (as seen from the northern hemisphere).
     val half = Path().apply {
         moveTo(c.x, c.y - r)
         arcTo(rect, -90f, if (waxing) 180f else -180f, false)
@@ -109,11 +113,21 @@ fun DrawScope.drawMoon(c: Offset, r: Float, day: Int, color: Color) {
         addOval(androidx.compose.ui.geometry.Rect(c.x - r * kotlin.math.abs(k), c.y - r, c.x + r * kotlin.math.abs(k), c.y + r))
     }
     // Crescent: carve the terminator out of the half. Gibbous: add it to the half.
-    val lit = Path().apply {
+    val lit = if (p == 0.5f) Path().apply { addOval(rect) } else Path().apply {
         op(half, terminator, if (k > 0) androidx.compose.ui.graphics.PathOperation.Difference else androidx.compose.ui.graphics.PathOperation.Union)
     }
     drawPath(lit, color)
+    // The dark seas, where there is light to see them by.
+    if (seas != null) clipPath(lit) {
+        SEAS.forEach { (x, y, size) -> drawCircle(seas, r * size, Offset(c.x + r * x, c.y + r * y)) }
+    }
 }
+
+/** A few of the moon's seas: place from the centre and size, in radii. */
+private val SEAS = listOf(
+    Triple(-0.38f, -0.30f, 0.26f), Triple(0.22f, -0.36f, 0.19f), Triple(0.46f, -0.04f, 0.15f),
+    Triple(-0.48f, 0.18f, 0.15f), Triple(0.10f, 0.42f, 0.12f),
+)
 
 /**
  * Where the sun stands at each wakt, on a shared horizon: below it before Fajr's light, high at

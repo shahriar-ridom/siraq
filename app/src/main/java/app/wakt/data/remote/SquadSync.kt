@@ -78,6 +78,10 @@ class SquadSync @Inject constructor(
             deliverNudges(uid)
             _status.value = SyncStatus(lastSuccess = clock.instant())
             true
+        } catch (e: SignInNeededException) {
+            // Trying again can't help; the account card asks the person to sign in.
+            _status.value = _status.value.copy(running = false, error = describe(e))
+            true
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             _status.value = _status.value.copy(running = false, error = describe(e))
@@ -321,6 +325,8 @@ class SquadSync @Inject constructor(
 
         fun describe(e: Throwable): String = when (e) {
             is BackendNotConfiguredException -> e.message!!
+            is SessionUnavailableException -> L10n.str(R.string.err_session)
+            is SignInNeededException -> L10n.str(R.string.account_ended_body)
             is HttpRequestException -> L10n.str(R.string.err_network)
             is PostgrestRestException -> e.message?.substringBefore('\n') ?: L10n.str(R.string.err_rejected)
             else -> e.message?.substringBefore('\n') ?: e.javaClass.simpleName

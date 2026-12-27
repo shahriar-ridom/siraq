@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import app.wakt.domain.sky.Moon
 import app.wakt.domain.sky.SkyArc
 import app.wakt.domain.sky.SkyTone
 import app.wakt.ui.components.drawMoon
@@ -88,7 +89,7 @@ fun SkyDial(
     arc: SkyArc?,
     now: () -> Instant,
     colors: SkyColors,
-    moonDay: Int,
+    moonPhase: Float,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
@@ -122,7 +123,7 @@ fun SkyDial(
                     val mf = arc.fraction(m.at)
                     drawCircle(if (mf <= f) colors.bottom else Color.White.copy(alpha = 0.75f), stroke * 0.28f, on(c, r, mf))
                 }
-                if (arc.isDay) drawSun(on(c, r, f), colors.passed) else drawMoonOnArc(on(c, r, f), moonDay, colors)
+                if (arc.isDay) drawSun(on(c, r, f), colors.passed) else drawMoonOnArc(on(c, r, f), moonPhase, colors)
             }
         }
         // The dome has a fixed size, so very large fonts stop growing inside it; every time shown
@@ -143,7 +144,7 @@ private val BODY = 24.dp
 private val TRACK = 10.dp
 private val GAP = 26.dp
 /** Half a track of room below the horizon for the round ends. */
-private val BASE = 6.dp
+private val BASE = 8.dp
 
 /** The point [f] of the way over a half circle, left horizon to right. */
 private fun on(c: Offset, r: Float, f: Float): Offset {
@@ -163,10 +164,14 @@ private fun DrawScope.drawSun(at: Offset, color: Color) {
     drawCircle(color, r, at)
 }
 
-/** Tonight's own moon, in its phase, on a dark disc so the thin nights read against the track. */
-private fun DrawScope.drawMoonOnArc(at: Offset, day: Int, colors: SkyColors) {
-    val r = 11.dp.toPx()
-    drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.35f), Color.Transparent), at, r * 2.4f), r * 2.4f, at)
-    drawCircle(colors.top, r * 1.3f, at)
-    drawMoon(at, r, day, Color(0xFFF4EFD9))
+/** Tonight's own moon in its phase, large enough on the track to tell a half from a full one. */
+private fun DrawScope.drawMoonOnArc(at: Offset, phase: Float, colors: SkyColors) {
+    val r = 17.dp.toPx()
+    // The fuller the moon, the more it glows.
+    val glow = 0.18f + 0.32f * Moon.lit(phase)
+    drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = glow), Color.Transparent), at, r * 2f), r * 2f, at)
+    drawCircle(colors.top, r * 1.16f, at)
+    drawMoon(at, r, phase, color = Color(0xFFFBF6E3), shade = lerp(colors.top, Color.White, 0.16f), seas = Color(0xFFE3DBBF))
+    // A hair of rim closes the dark side's edge.
+    drawCircle(Color.White.copy(alpha = 0.30f), r, at, style = Stroke(1.dp.toPx()))
 }

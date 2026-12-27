@@ -136,7 +136,7 @@ Tests: 80 JVM unit tests (`./gradlew :app:testDebugUnitTest`) and 9 instrumented
 - `sync/SyncWorker.kt`: periodic sync every 15 minutes, plus an expedited sync after check-ins.
 - `widget/WaktWidget.kt`: Glance widget. Shows the current wakt with check-in pills and a 14-week heatmap bitmap. Uses the brand colours unless wallpaper colours are on.
 - `ui/`:
-  - `home/`: `SkyPanel` with `SkyDial` on top, `PrayerList`, then the night, Friday, day and hadith cards. `domain/sky/Sky.kt` works out where the sun or moon stands.
+  - `home/`: `SkyPanel` with `SkyDial` and the running wakt's two buttons on top, `PrayerList`, then the night, Friday, day and hadith cards. `domain/sky/Sky.kt` works out where the sun or moon stands.
   - `progress/`: streaks, heatmap and day details, as a tab of Journey.
   - `read/`: the Quran and Hadith tabs under one icon.
   - `squads/`: rank banner, squad switcher, co-op goal, member cards with nudge, create/join sheet.
@@ -169,6 +169,8 @@ Tests: 80 JVM unit tests (`./gradlew :app:testDebugUnitTest`) and 9 instrumented
   Light theme uses the deep variants: TealDeep #2F7F81, GoldDeep #7A5C00, EmberDeep #A24F00.
 - Wallpaper (Material You) colours are off by default.
 - **Theme:** `ThemeMode.SUN` is the default: light from sunrise, dark from Maghrib by the person's own prayer times (6 to 18 before a location is set). System, Light and Dark stay in Settings → Appearance, and an earlier choice is kept.
+- **Staying signed in** (`data/remote/Backend.kt`): supabase-kt reports no user while a session is loading or can't be renewed, so "no user" never means "new phone". `userId()` creates an anonymous account only when nothing is stored and no Google sign-in is remembered (`googleAccount` in DataStore); otherwise it throws and the sync tries again. `AccountRepository.account` shows the stored account meanwhile, and `ended` when the server has really refused it. Until this fix a slow connection an hour after signing in replaced the Google session with a new anonymous one.
+- **Moon:** `domain/sky/Moon.kt` works out the real phase (Meeus, about an hour's accuracy), so it matches the sky whatever the Hijri adjustment is.
 - **Calm surfaces:** Today shows the sky, the prayers and one card at a time below them. One plain page colour, flat cards that stand out by colour, no patterns or shadows. The sky's colours (`SkyColors`) change with the hour and keep white text at 4.5:1 or better.
 - **Islamic touches** are kept subtle:
   - Arabic prayer names, moon phase by Hijri day, sun-path glyphs;
