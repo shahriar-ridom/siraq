@@ -115,7 +115,14 @@ fun DrawScope.drawMoon(c: Offset, r: Float, phase: Float, color: Color, shade: C
         }
         close()
     }
-    drawPath(lit, color)
+    if (shade.alpha == 1f && p != 0.5f) {
+        // Simple shapes over each other keep a smooth edge where some GPUs leave steps on a crescent.
+        val w = r * kotlin.math.abs(k)
+        drawArc(color, -90f, if (waxing) 180f else -180f, useCenter = false, rect.topLeft, rect.size)
+        drawOval(if (k > 0) shade else color, Offset(c.x - w, c.y - r), androidx.compose.ui.geometry.Size(2 * w, 2 * r))
+    } else {
+        drawPath(lit, color)
+    }
     // The dark seas, where there is light to see them by.
     if (seas != null) clipPath(lit) {
         SEAS.forEach { (x, y, size) -> drawCircle(seas, r * size, Offset(c.x + r * x, c.y + r * y)) }
