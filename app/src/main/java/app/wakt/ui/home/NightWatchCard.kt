@@ -30,6 +30,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -229,18 +231,19 @@ private fun AwakeContent(state: NightWatchState, night: Night, accent: Color, on
                     colors = ButtonDefaults.filledTonalButtonColors(containerColor = accent, contentColor = onPhaseAccent()),
                 ) { Text(stringResource(R.string.night_tahajjud_done)) }
             }
-            offerTahajjud && !state.tahajjudLogged -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Side by side they stay the same height, however far a label wraps at large text sizes.
+            offerTahajjud && !state.tahajjudLogged -> Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = { praying = true },
-                    modifier = Modifier.weight(1f).height(56.dp).bouncy(),
+                    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 56.dp).bouncy(),
                     border = BorderStroke(1.dp, accent),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = accent),
                 ) {
                     Icon(Icons.Rounded.NightsStay, null, Modifier.size(18.dp))
-                    Text(stringResource(R.string.night_pray_tahajjud), Modifier.padding(start = 6.dp), maxLines = 2, textAlign = TextAlign.Center)
+                    Text(stringResource(R.string.night_pray_tahajjud), Modifier.padding(start = 6.dp), textAlign = TextAlign.Center)
                 }
-                HoldToSleepButton(accent, onSleep, Modifier.weight(1f), short = true)
+                HoldToSleepButton(accent, onSleep, Modifier.weight(1f).fillMaxHeight(), short = true)
             }
             else -> HoldToSleepButton(accent, onSleep, Modifier.fillMaxWidth())
         }
@@ -442,7 +445,7 @@ private fun HoldToSleepButton(accent: Color, onConfirm: () -> Unit, modifier: Mo
 
     Box(
         modifier
-            .height(56.dp)
+            .heightIn(min = 56.dp)
             .clip(MaterialTheme.shapes.extraLarge)
             .background(accent.copy(alpha = 0.35f))
             .semantics {
@@ -468,13 +471,13 @@ private fun HoldToSleepButton(accent: Color, onConfirm: () -> Unit, modifier: Mo
             .drawBehind { drawRect(accent, size = Size(size.width * progress.value, size.height)) },
         contentAlignment = Alignment.Center,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(Icons.Rounded.Bedtime, null, tint = if (progress.value > 0.45f) ink else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(20.dp))
             Text(
                 label,
                 style = MaterialTheme.typography.labelLarge,
                 color = if (progress.value > 0.45f) ink else MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
+                textAlign = TextAlign.Center,
             )
         }
     }
