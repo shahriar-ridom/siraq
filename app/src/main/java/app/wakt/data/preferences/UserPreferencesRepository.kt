@@ -53,6 +53,8 @@ data class UserPreferences(
     val jumuahDone: Set<String> = emptySet(),
     /** Days added to the Umm al-Qura Hijri date to match the local moon sighting, −2..2. */
     val hijriOffset: Int = 0,
+    /** A notification with one of the day's hadiths each morning; off until asked for. */
+    val dailyHadith: Boolean = false,
     /** First-run setup (account, permissions, preferences) is done. */
     val onboarded: Boolean = false,
     /** The guided tour has been shown (finished or skipped). */
@@ -94,6 +96,7 @@ class UserPreferencesRepository @Inject constructor(
         val JUMUAH_DAY = longPreferencesKey("jumuah_day_epoch_day")
         val JUMUAH_DONE = stringSetPreferencesKey("jumuah_done")
         val HIJRI_OFFSET = intPreferencesKey("hijri_offset_days")
+        val DAILY_HADITH = booleanPreferencesKey("daily_hadith_enabled")
         val RESTORED_FOR = stringPreferencesKey("history_restored_for_user")
         val SYNCED_FOR = stringPreferencesKey("synced_for_user")
         val ONBOARDED = booleanPreferencesKey("onboarded")
@@ -122,6 +125,7 @@ class UserPreferencesRepository @Inject constructor(
             jumuahDay = p[Keys.JUMUAH_DAY],
             jumuahDone = p[Keys.JUMUAH_DONE] ?: emptySet(),
             hijriOffset = p[Keys.HIJRI_OFFSET] ?: defaults.hijriOffset,
+            dailyHadith = p[Keys.DAILY_HADITH] ?: defaults.dailyHadith,
             // Installs from before onboarding existed already chose a location: they're set up.
             onboarded = p[Keys.ONBOARDED] ?: false,
             tourSeen = p[Keys.TOUR_SEEN] ?: false,
@@ -182,6 +186,8 @@ class UserPreferencesRepository @Inject constructor(
     }
 
     suspend fun setHijriOffset(days: Int) = dataStore.edit { it[Keys.HIJRI_OFFSET] = days.coerceIn(-2, 2) }
+
+    suspend fun setDailyHadith(enabled: Boolean) = dataStore.edit { it[Keys.DAILY_HADITH] = enabled }
 
     suspend fun setThemeMode(mode: ThemeMode) = dataStore.edit { it[Keys.THEME_MODE] = mode.name }
 

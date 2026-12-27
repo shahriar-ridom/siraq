@@ -107,12 +107,15 @@ import java.time.format.FormatStyle
 internal fun Instant.localTime(): String = L10n.time(this)
 
 @Composable
-fun HomeScreen(onOpenSettings: () -> Unit, onOpenFriday: (app.wakt.reminders.FridayLink) -> Unit = {}, onOpenRanks: () -> Unit = {}, vm: HomeViewModel = hiltViewModel()) {
+fun HomeScreen(onOpenSettings: () -> Unit, onOpenFriday: (app.wakt.reminders.FridayLink) -> Unit = {}, onOpenRanks: () -> Unit = {}, onOpenHadith: (Int) -> Unit = {}, vm: HomeViewModel = hiltViewModel(), hadithVm: app.wakt.ui.hadith.HadithDeckViewModel = hiltViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
     val details by vm.details.collectAsStateWithLifecycle()
     val night by vm.night.collectAsStateWithLifecycle()
     val friday by vm.friday.collectAsStateWithLifecycle()
     val day by vm.day.collectAsStateWithLifecycle()
+    val hadiths by hadithVm.state.collectAsStateWithLifecycle()
+    val language = app.wakt.ui.dhikr.currentLanguage
+    androidx.compose.runtime.LaunchedEffect(language) { hadithVm.setLanguage(language) }
     LifecycleResumeEffect(Unit) { vm.onResume(); onPauseOrDispose { } }
 
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
@@ -185,6 +188,11 @@ fun HomeScreen(onOpenSettings: () -> Unit, onOpenFriday: (app.wakt.reminders.Fri
         // The day itself: occasions, the sunnah of the day, deeds that earn Hasanah.
         if (day.visible) item(key = "day") {
             DayCard(day, onToggle = vm::toggleDayDeed, onOpen = onOpenFriday, modifier = springItem().tourTarget(app.wakt.ui.tour.TourSpot.DAY))
+        }
+
+        // The day's hadiths, one at a time.
+        if (hadiths.cards.isNotEmpty()) item(key = "hadith") {
+            app.wakt.ui.hadith.HadithCard(hadiths, onOpen = onOpenHadith, modifier = springItem())
         }
 
         item(key = "streak") { StreakRow(state) }

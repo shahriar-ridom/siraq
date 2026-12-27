@@ -485,7 +485,7 @@ private fun Reader(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
-            ReaderHeader(surah, download, onDownloadTap, onBack, canListen = state.ayahs.isNotEmpty() && !playingHere, onListen = { onPlayAyah(0) })
+            ReaderHeader(surah, state.edition, locale, download, onDownloadTap, onBack, canListen = state.ayahs.isNotEmpty() && !playingHere, onListen = { onPlayAyah(0) })
         }
         when {
             state.loadingSurah -> items(4) { app.wakt.ui.components.AyahSkeleton(Modifier.padding(vertical = 12.dp)) }
@@ -501,6 +501,8 @@ private fun Reader(
 @Composable
 private fun ReaderHeader(
     surah: SurahInfo,
+    edition: app.wakt.data.quran.TranslationEdition?,
+    locale: Locale,
     download: DownloadStatus?,
     onDownloadTap: () -> Unit,
     onBack: () -> Unit,
@@ -538,6 +540,13 @@ private fun ReaderHeader(
             stringResource(R.string.quran_reciter), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
         )
+        edition?.let {
+            Text(
+                stringResource(R.string.quran_translation_credit, it.publisher, app.wakt.ui.dhikr.localizeDigits(it.version, locale.language), it.source),
+                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+            )
+        }
     }
 }
 
@@ -553,10 +562,9 @@ private fun AyahItem(ayah: Ayah, locale: Locale, active: Boolean, playing: Boole
     Column(Modifier.fillMaxWidth().background(bg, MaterialTheme.shapes.large).padding(horizontal = 4.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(ayah.arabic + marker, style = ArabicStyle.copy(color = MaterialTheme.colorScheme.onSurface), modifier = Modifier.fillMaxWidth())
         Row(verticalAlignment = Alignment.Top) {
-            if (ayah.translation.isNotBlank()) {
-                Text(ayah.translation, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-            } else {
-                Spacer(Modifier.weight(1f))
+            Column(Modifier.weight(1f)) {
+                Text(ayah.translation, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (ayah.notes.isNotBlank()) AyahNotes(ayah.notes)
             }
             IconButton(modifier = Modifier.bouncy(), onClick = onPlay) {
                 Icon(
@@ -566,6 +574,18 @@ private fun AyahItem(ayah: Ayah, locale: Locale, active: Boolean, playing: Boole
                 )
             }
         }
+    }
+}
+
+/** The translator's notes, folded away until asked for; the numbers in the translation point here. */
+@Composable
+private fun AyahNotes(notes: String) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    TextButton(modifier = Modifier.bouncy(), contentPadding = PaddingValues(horizontal = 0.dp, vertical = 8.dp), onClick = { open = !open }) {
+        Text(stringResource(if (open) R.string.quran_notes_hide else R.string.quran_notes_show))
+    }
+    AnimatedVisibility(visible = open) {
+        Text(notes, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

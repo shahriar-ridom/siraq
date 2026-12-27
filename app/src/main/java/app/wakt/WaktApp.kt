@@ -32,6 +32,7 @@ class WaktApp : Application(), Configuration.Provider {
     @Inject lateinit var dailyLogDao: DailyLogDao
     @Inject lateinit var nightScheduler: app.wakt.reminders.NightWatchScheduler
     @Inject lateinit var jumuahScheduler: app.wakt.reminders.JumuahScheduler
+    @Inject lateinit var hadithScheduler: app.wakt.reminders.DailyHadithScheduler
 
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
@@ -64,6 +65,9 @@ class WaktApp : Application(), Configuration.Provider {
                 .map { listOf(it.jumuahEnabled, it.jumuahAttend, it.khutbahMinutes, it.location, it.calculationMethod, it.asrMadhab, it.excusedSince) }
                 .distinctUntilChanged()
                 .collect { jumuahScheduler.schedule() }
+        }
+        appScope.launch {
+            preferences.preferences.map { it.dailyHadith }.distinctUntilChanged().collect { hadithScheduler.set(it) }
         }
         appScope.launch {
             preferences.preferences.map { it.hijriOffset }.distinctUntilChanged().collect { app.wakt.core.i18n.L10n.hijriOffset = it }

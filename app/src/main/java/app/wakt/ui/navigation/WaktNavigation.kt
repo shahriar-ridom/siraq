@@ -78,6 +78,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import app.wakt.data.repository.XpEvents
 import app.wakt.ui.components.XpCelebrationHost
 import app.wakt.ui.deeds.DeedsBottomSheet
@@ -93,6 +94,8 @@ import kotlinx.serialization.Serializable
 @Serializable data object JourneyRoute
 @Serializable data object DhikrRoute
 @Serializable data object SettingsRoute
+/** The hadith section; [open] is a hadith to show first, or 0 for the list. */
+@Serializable data class HadithRoute(val open: Int = 0)
 
 private enum class TopLevel(val route: Any, val label: Int, val icon: ImageVector, val spot: app.wakt.ui.tour.TourSpot? = null) {
     Today(TodayRoute, R.string.nav_today, Icons.Rounded.WbSunny),
@@ -108,6 +111,7 @@ fun WaktNavigation(
     openSquadsRequest: Int = 0,
     openQuranRequest: Int = 0,
     fridayLinkRequest: FridayLinkRequest? = null,
+    hadithRequest: HadithRequest? = null,
     autoTour: Boolean = false,
     onTourSeen: () -> Unit = {},
 ) {
@@ -132,6 +136,12 @@ fun WaktNavigation(
     }
     // Bumped when the recitation notification is tapped.
     androidx.compose.runtime.LaunchedEffect(openQuranRequest) { if (openQuranRequest > 0) nav.navigateTopLevel(QuranRoute) }
+    // A tap on the daily hadith notification.
+    androidx.compose.runtime.LaunchedEffect(hadithRequest) {
+        val request = hadithRequest ?: return@LaunchedEffect
+        nav.currentBackStackEntryFlow.first()
+        nav.navigate(HadithRoute(request.id)) { launchSingleTop = true }
+    }
     val entry by nav.currentBackStackEntryAsState()
     val current = TopLevel.entries.firstOrNull { tl -> entry?.destination?.hierarchy?.any { it.hasRoute(tl.route::class) } == true }
     var showDeedSheet by rememberSaveable { mutableStateOf(false) }
@@ -190,6 +200,7 @@ fun WaktNavigation(
                     HomeScreen(
                         onOpenSettings = { nav.navigate(SettingsRoute) },
                         onOpenFriday = openFriday,
+                        onOpenHadith = { nav.navigate(HadithRoute(it)) },
                         onOpenRanks = { journeyTab = app.wakt.ui.journey.JOURNEY_SQUADS; nav.navigateTopLevel(JourneyRoute) },
                     )
                 }
@@ -202,6 +213,9 @@ fun WaktNavigation(
             }
             composable<DhikrRoute> {
                 withShared(sharedLayout) { DhikrScreen(link = pendingLink?.takeIf { it.surah == null }, onLinkOpened = { pendingLink = null }) }
+            }
+            composable<HadithRoute> { entry ->
+                app.wakt.ui.hadith.HadithScreen(open = entry.toRoute<HadithRoute>().open, onBack = { nav.popBackStack() })
             }
             composable<SettingsRoute> {
                 SettingsScreen(onBack = { nav.popBackStack() }, onReplayTour = { nav.popBackStack(); tour.start() })
@@ -383,6 +397,9 @@ private fun androidx.compose.animation.AnimatedContentScope.withShared(
 
 /** A Friday link from a notification; a new instance each time, so the same link can open twice. */
 class FridayLinkRequest(val link: FridayLink)
+
+/** A hadith from a notification; a new instance each time, like [FridayLinkRequest]. */
+class HadithRequest(val id: Int)
 
 
 private fun NavHostController.navigateTopLevel(route: Any) = navigate(route) {

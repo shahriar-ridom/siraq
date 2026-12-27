@@ -32,6 +32,7 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
     @Inject lateinit var nightWatch: app.wakt.data.repository.NightWatchRepository
     private var openSquadsRequest by mutableIntStateOf(0)
     private var openQuranRequest by mutableIntStateOf(0)
+    private var hadithRequest by androidx.compose.runtime.mutableStateOf<app.wakt.ui.navigation.HadithRequest?>(null)
     private var fridayLinkRequest by androidx.compose.runtime.mutableStateOf<app.wakt.ui.navigation.FridayLinkRequest?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,6 +41,7 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         handleInvite(intent)
         handleOpenQuran(intent)
         handleFridayLink(intent)
+        handleHadith(intent)
         setContent {
             // Wait for the stored theme before the first frame: composing once with defaults and
             // again with the real theme costs a full extra composition at cold start, and flashes.
@@ -82,7 +84,7 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
                     ) { onboarded ->
                         if (!onboarded) app.wakt.ui.onboarding.OnboardingScreen()
                         else WaktNavigation(
-                            xpEvents, openSquadsRequest, openQuranRequest, fridayLinkRequest,
+                            xpEvents, openSquadsRequest, openQuranRequest, fridayLinkRequest, hadithRequest,
                             autoTour = !prefs.tourSeen,
                             onTourSeen = { lifecycleScope.launch { preferences.setTourSeen(true) } },
                         )
@@ -97,6 +99,13 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         handleInvite(intent)
         handleOpenQuran(intent)
         handleFridayLink(intent)
+        handleHadith(intent)
+    }
+
+    /** Tapping the daily hadith opens it in the hadith section. */
+    private fun handleHadith(intent: Intent?) {
+        if (intent?.action != ACTION_OPEN_HADITH) return
+        hadithRequest = app.wakt.ui.navigation.HadithRequest(intent.getIntExtra(EXTRA_HADITH, 0))
     }
 
     /** A Friday reminder's "Read Al-Kahf", "Salawat" or "Duas" button. */
@@ -122,6 +131,8 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
 
     companion object {
         const val ACTION_OPEN_FRIDAY = "app.wakt.action.OPEN_FRIDAY"
+        const val ACTION_OPEN_HADITH = "app.wakt.action.OPEN_HADITH"
+        const val EXTRA_HADITH = "wakt.hadith"
         const val EXTRA_FRIDAY_LINK = "wakt.fridayLink"
     }
 }

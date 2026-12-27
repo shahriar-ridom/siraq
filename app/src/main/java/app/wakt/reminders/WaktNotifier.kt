@@ -85,6 +85,9 @@ class WaktNotifier @Inject constructor(
                 description = L10n.str(R.string.ch_friday_desc)
             },
             // LOW: progress bars shouldn't buzz or pop up.
+            NotificationChannel(CH_HADITH, L10n.str(R.string.ch_hadith), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = L10n.str(R.string.ch_hadith_desc)
+            },
             NotificationChannel(CH_DOWNLOAD, L10n.str(R.string.ch_download), NotificationManager.IMPORTANCE_LOW).apply {
                 description = L10n.str(R.string.ch_download_desc)
                 setShowBadge(false)
@@ -303,6 +306,26 @@ class WaktNotifier @Inject constructor(
 
     fun clearFriday() = manager.cancel(ID_FRIDAY)
 
+    /** One of today's hadiths, whole; a tap opens it with its explanation. */
+    fun showHadith(hadith: app.wakt.data.hadith.Hadith, version: String) {
+        val source = L10n.str(R.string.hadith_source, app.wakt.ui.dhikr.localizeDigits(version, L10n.locale.language))
+        val open = PendingIntent.getActivity(
+            context, 2,
+            Intent(context, MainActivity::class.java).setAction(MainActivity.ACTION_OPEN_HADITH).putExtra(MainActivity.EXTRA_HADITH, hadith.id)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val notification = NotificationCompat.Builder(context, CH_HADITH)
+            .setSmallIcon(R.drawable.ic_stat_wakt)
+            .setContentTitle(L10n.str(R.string.hadith_card_title))
+            .setContentText(hadith.text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText("${hadith.text}\n\n${hadith.takhrij} ${hadith.grade}\n$source"))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build()
+        post(null, ID_HADITH, notification)
+    }
+
     private fun fridayLink(link: FridayLink): PendingIntent = PendingIntent.getActivity(
         context, 100 + link.ordinal,
         Intent(context, MainActivity::class.java)
@@ -368,6 +391,7 @@ class WaktNotifier @Inject constructor(
         const val CH_SQUAD = "wakt_squad_v1"
         const val CH_NIGHT = "wakt_night_v1"
         const val CH_FRIDAY = "wakt_friday_v1"
+        const val CH_HADITH = "daily_hadith_v1"
         const val CH_DOWNLOAD = "quran_download_v1"
         private const val ID_START = 1
         private const val ID_NUDGE = 2
@@ -376,6 +400,7 @@ class WaktNotifier @Inject constructor(
         private const val ID_SQUAD = 5
         private const val ID_NIGHT = 6
         private const val ID_FRIDAY = 7
+        private const val ID_HADITH = 8
         private const val CONFIRM_TIMEOUT_MS = 6_000L
     }
 }

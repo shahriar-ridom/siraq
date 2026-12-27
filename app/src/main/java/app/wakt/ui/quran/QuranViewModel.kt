@@ -14,6 +14,7 @@ import app.wakt.data.quran.QuranRepository
 import app.wakt.data.quran.ReadingPosition
 import app.wakt.data.quran.RecitationPlayer
 import app.wakt.data.quran.SurahInfo
+import app.wakt.data.quran.TranslationEdition
 import app.wakt.data.quran.localized
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +40,8 @@ data class QuranState(
     /** Ayah to bring into view when a surah opens (1-based). */
     val startAyah: Int = 1,
     val ayahs: List<Ayah> = emptyList(),
+    /** Whose translation is on screen, for the credit line. */
+    val edition: TranslationEdition? = null,
     val loadingSurah: Boolean = false,
     val surahFailed: Boolean = false,
     /** "Offline: 3 surahs · 42 MB", or null when nothing is downloaded. */
@@ -105,8 +108,9 @@ class QuranViewModel @Inject constructor(
         _state.update { it.copy(open = surah, startAyah = startAyah, ayahs = emptyList(), loadingSurah = true, surahFailed = false) }
         surahJob?.cancel()
         surahJob = viewModelScope.launch {
-            val ayahs = runCatching { repository.surah(surah.number, QuranRepository.translationFor(language)) }.getOrNull()
-            _state.update { it.copy(ayahs = ayahs.orEmpty(), loadingSurah = false, surahFailed = ayahs == null) }
+            val ayahs = runCatching { repository.surah(surah.number, language) }.getOrNull()
+            val edition = runCatching { repository.edition(language) }.getOrNull()
+            _state.update { it.copy(ayahs = ayahs.orEmpty(), edition = edition, loadingSurah = false, surahFailed = ayahs == null) }
             repository.savePosition(ReadingPosition(surah.number, startAyah))
         }
     }

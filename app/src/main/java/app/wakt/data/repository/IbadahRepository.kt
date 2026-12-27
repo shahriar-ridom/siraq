@@ -58,6 +58,7 @@ class IbadahRepository @Inject constructor(
 
     suspend fun getDay(date: LocalDate): DailyLogEntity? = dailyDao.get(date)
     suspend fun getDeeds(date: LocalDate): List<DeedLogEntity> = deedDao.forDate(date)
+    suspend fun getDeeds(dates: List<LocalDate>): List<DeedLogEntity> = deedDao.forDates(dates)
 
     suspend fun logPrayer(date: LocalDate, prayer: Prayer, status: PrayerStatus): LogResult = write(date) {
         val day = dailyDao.get(date) ?: emptyDay(date)

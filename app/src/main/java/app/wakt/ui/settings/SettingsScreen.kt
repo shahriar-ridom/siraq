@@ -97,6 +97,7 @@ fun SettingsScreen(onBack: () -> Unit, onReplayTour: () -> Unit = {}, vm: Settin
 
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var sheet by rememberSaveable { mutableStateOf<SettingsSheet?>(null) }
+    LaunchedEffect(Unit) { vm.loadSources() }
     var timeTarget by rememberSaveable { mutableStateOf<TimeTarget?>(null) }
     val needsNotifications = !p.notifications && Build.VERSION.SDK_INT >= 33
     val needsExact = !p.exactAlarms && Build.VERSION.SDK_INT >= 31
@@ -175,6 +176,12 @@ fun SettingsScreen(onBack: () -> Unit, onReplayTour: () -> Unit = {}, vm: Settin
                 if (prefs.nightWatchEnabled) ({
                     NavRow(stringResource(R.string.bedtime_label), minutesLabel(prefs.bedtimeMinutes)) { timeTarget = TimeTarget.BEDTIME }
                 }) else null,
+                if (state.sources?.hadith.orEmpty().isNotEmpty()) ({
+                    SwitchRow(stringResource(R.string.hadith_daily_switch), stringResource(R.string.hadith_daily_body), prefs.dailyHadith) { on ->
+                        vm.setDailyHadith(on)
+                        if (on && needsNotifications) launcher.launch(arrayOf(Manifest.permission.POST_NOTIFICATIONS))
+                    }
+                }) else null,
             )
 
             Group(
@@ -204,6 +211,7 @@ fun SettingsScreen(onBack: () -> Unit, onReplayTour: () -> Unit = {}, vm: Settin
             Group(
                 stringResource(R.string.help_section),
                 { NavRow(stringResource(R.string.tour_replay), stringResource(R.string.tour_replay_body), onClick = onReplayTour) },
+                { NavRow(stringResource(R.string.sources_title), stringResource(R.string.sources_body)) { sheet = SettingsSheet.SOURCES } },
                 { UpdateRow() },
             )
 
@@ -284,6 +292,7 @@ fun SettingsScreen(onBack: () -> Unit, onReplayTour: () -> Unit = {}, vm: Settin
                 onDismiss = { sheet = null },
             )
         }
+        SettingsSheet.SOURCES -> state.sources?.let { SourcesSheet(it) { sheet = null } }
         SettingsSheet.LANGUAGE -> {
             val tags = listOf("", "en", "bn")
             val current = currentLanguageTag()
@@ -305,7 +314,7 @@ fun SettingsScreen(onBack: () -> Unit, onReplayTour: () -> Unit = {}, vm: Settin
     }
 }
 
-private enum class SettingsSheet { METHOD, ASR, HIJRI, NUDGE, THEME, LANGUAGE }
+private enum class SettingsSheet { METHOD, ASR, HIJRI, NUDGE, THEME, LANGUAGE, SOURCES }
 private enum class TimeTarget { BEDTIME, KHUTBAH }
 
 internal fun methodFull(m: CalculationMethodPref) = when (m) {
@@ -437,6 +446,35 @@ private fun ChoiceSheet(title: String, options: List<String>, selected: Int, foo
             footer?.let {
                 Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
             }
+        }
+    }
+}
+
+/** Where every bundled text comes from, in the words its publisher asks for. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SourcesSheet(sources: Sources, onDismiss: () -> Unit) {
+    val language = app.wakt.ui.dhikr.currentLanguage
+    @Composable
+    fun line(title: Int, body: String) = Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
+        Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(stringResource(R.string.sources_title), style = MaterialTheme.typography.headlineSmall)
+            line(R.string.sources_arabic, stringResource(R.string.sources_arabic_body))
+            listOf(R.string.sources_quran_bn, R.string.sources_quran_en).zip(sources.quran).forEach { (title, e) ->
+                line(title, stringResource(R.string.quran_translation_credit, e.publisher, app.wakt.ui.dhikr.localizeDigits(e.version, language), e.source))
+            }
+            listOf(R.string.sources_hadith_bn, R.string.sources_hadith_en).zip(sources.hadith).forEach { (title, e) ->
+                line(title, stringResource(R.string.hadith_source, app.wakt.ui.dhikr.localizeDigits(e.version, language)))
+            }
+            line(R.string.sources_recitation, stringResource(R.string.sources_recitation_body))
+            line(R.string.sources_duas, stringResource(R.string.sources_duas_body))
         }
     }
 }

@@ -52,7 +52,7 @@ sealed interface DownloadStatus {
 }
 
 /**
- * A queue of surahs to save for offline use: recitation plus both translations. One worker
+ * A queue of surahs whose recitation is saved for offline use (the text is in the app). One worker
  * takes them in order as a foreground job, with a progress notification, so the queue keeps
  * going when the app is closed. The queue is saved to disk and resumes after a restart; files
  * already saved are skipped, so a retry picks up where it stopped.
@@ -208,9 +208,7 @@ class QuranDownloadWorker @AssistedInject constructor(
     }
 
     private suspend fun downloadSurah(surah: Int, onProgress: suspend (Float) -> Unit) {
-        // Text first, both languages, so switching language offline still works.
-        var ayahs: List<Ayah> = emptyList()
-        QuranRepository.TRANSLATIONS.forEach { ayahs = repository.surah(surah, it) }
+        val ayahs = repository.surah(surah, L10n.locale.language)
         val done = AtomicInteger(0)
         val gate = Semaphore(4)
         var lastPercent = -1

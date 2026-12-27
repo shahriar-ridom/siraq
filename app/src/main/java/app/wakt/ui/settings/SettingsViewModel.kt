@@ -37,11 +37,15 @@ import javax.inject.Inject
 
 data class Permissions(val notifications: Boolean, val location: Boolean, val exactAlarms: Boolean, val promoted: Boolean?)
 
+/** Bangla then English. [hadith] is empty while no hadith files are bundled. */
+data class Sources(val quran: List<app.wakt.data.quran.TranslationEdition>, val hadith: List<app.wakt.data.hadith.HadithEdition>)
+
 data class SettingsState(
     val prefs: UserPreferences = UserPreferences(),
     val permissions: Permissions = Permissions(false, false, false, null),
     val summary: AdhanScheduler.Summary? = null,
     val message: String? = null,
+    val sources: Sources? = null,
     /** Debug: the Friday reminder the next preview tap posts. */
     val nextFridayPhase: app.wakt.domain.friday.FridayPhase = app.wakt.domain.friday.FridayPhase.EVE,
 )
@@ -58,9 +62,18 @@ class SettingsViewModel @Inject constructor(
     private val clock: Clock,
     private val nightWatch: app.wakt.data.repository.NightWatchRepository,
     private val jumuahScheduler: app.wakt.reminders.JumuahScheduler,
+    private val quran: app.wakt.data.quran.QuranRepository,
+    private val hadiths: app.wakt.data.hadith.HadithRepository,
 ) : ViewModel() {
 
     private val local = MutableStateFlow(SettingsState())
+
+    /** Every bundled text with its publisher and version, for the Sources sheet. */
+    fun loadSources() = viewModelScope.launch {
+        val quranEditions = listOf("bn", "en").map { quran.edition(it) }
+        val hadithEditions = listOf("bn", "en").mapNotNull { hadiths.edition(it) }
+        local.update { it.copy(sources = Sources(quranEditions, hadithEditions)) }
+    }
 
     val state: StateFlow<SettingsState> = combine(local, preferences.preferences) { s, p -> s.copy(prefs = p) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsState())
@@ -107,6 +120,7 @@ class SettingsViewModel @Inject constructor(
     fun setNightWatch(on: Boolean) = viewModelScope.launch { preferences.setNightWatchEnabled(on) }
     fun setJumuah(on: Boolean) = viewModelScope.launch { preferences.setJumuahEnabled(on) }
     fun setJumuahAttend(on: Boolean) = viewModelScope.launch { preferences.setJumuahAttend(on) }
+    fun setDailyHadith(on: Boolean) = viewModelScope.launch { preferences.setDailyHadith(on) }
     fun setHijriOffset(days: Int) = viewModelScope.launch { preferences.setHijriOffset(days) }
     fun setKhutbah(minutes: Int) = viewModelScope.launch { preferences.setKhutbahMinutes(minutes) }
 
