@@ -19,8 +19,7 @@ def card(tag,label):
     if tap(*MORE,wait=3): shot(tag+'-sheet'); back()
 def a():
     prefs(**SUN)
-    clock('122720102026.00'); start(16); scr(150); shot('scroll1'); scr(150); shot('scroll2'); scr(300); shot('scroll3')
-    sh('settings','put','system','font_scale','1.3'); clock('122723402026.00'); start(10); shot('late-top'); scr(1100); shot('late-card'); scale('1.0')
+    start(16)
     for d in ('121020102026','121220102026','121420102026','121620102026','121720102026','121920102026','122220102026','122320102026','122520102026','122720102026','123020102026','010220102027','010520102027','010720102027'):
         clock(d+'.00'); start(11); shot('moon-'+d[:4])
 def b():

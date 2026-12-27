@@ -5,7 +5,7 @@ jobs:
   screens:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: { fail-fast: false, matrix: { part: [d] } }
+    strategy: { fail-fast: false, matrix: { part: [a, d] } }
     env: { PART: "${{ matrix.part }}" }
     steps:
       - uses: actions/checkout@v7
@@ -13,7 +13,7 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v6
       - name: Test app
-        if: ${{ matrix.part == 'a' || matrix.part == 'b' || matrix.part == 'd' }}
+        if: ${{ matrix.part == 'a' || matrix.part == 'd' }}
         run: ./gradlew --no-daemon -q :app:assembleDebug -Psandbox
       - name: Release-like apps against a stand-in server on this machine
         if: ${{ matrix.part == 'old' || matrix.part == 'new' }}
