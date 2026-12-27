@@ -57,7 +57,6 @@ import app.wakt.domain.day.TonightNote
 import app.wakt.reminders.FridayLink
 import app.wakt.ui.components.EightPointStarShape
 import app.wakt.ui.components.MoonPhase
-import app.wakt.ui.components.girihLattice
 import app.wakt.ui.components.rimBorder
 import app.wakt.ui.components.sheetElevation
 
@@ -81,40 +80,26 @@ fun DayCard(
     // Gold is kept for the great days; ordinary days and weekdays wear the teal.
     val accent = if (tone == OccasionTone.FESTIVE || tone == OccasionTone.SACRED || tone == OccasionTone.LUNAR) gold else scheme.primary
     val festive = tone == OccasionTone.FESTIVE
-    // Great days open expanded; ordinary days stay a single line under the wakt.
-    var expanded by androidx.compose.runtime.saveable.rememberSaveable(plan.date) { androidx.compose.runtime.mutableStateOf(main != null && tone != OccasionTone.SACRED) }
+    // The two Eids open by themselves; every other day is one row until it's tapped.
+    var expanded by androidx.compose.runtime.saveable.rememberSaveable(plan.date) { androidx.compose.runtime.mutableStateOf(festive) }
 
     Card(
         modifier = modifier,
         shape = HeroCardShape,
-        border = if (main == null) rimBorder() else BorderStroke(if (festive) 2.dp else 1.dp, accent.copy(alpha = if (festive) 0.8f else 0.35f)),
+        border = if (festive) BorderStroke(2.dp, accent.copy(alpha = 0.8f)) else rimBorder(),
         elevation = sheetElevation(),
-        colors = CardDefaults.cardColors(containerColor = scheme.surfaceContainerHigh),
+        colors = CardDefaults.cardColors(containerColor = scheme.surfaceContainerLow),
     ) {
         Box {
-            if (festive || tone == OccasionTone.SACRED) Box(Modifier.matchParentSize().girihLattice(accent.copy(alpha = 0.08f)))
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                state.preview?.let { Text("Preview: $it · ${plan.date} · ${plan.hijri.day}/${plan.hijri.month}", style = WaktTheme.numerals.tooltip, color = scheme.error) }
-                Header(plan, accent, expanded, onToggleExpanded = { expanded = !expanded })
-                if (!expanded) {
-                    // Collapsed: one quiet line with the deed count, so the wakt stays the hero.
-                    val done = plan.deeds.count { it in state.done }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            stringResource(R.string.day_deeds_count, done, plan.deeds.size),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = scheme.onSurfaceVariant,
-                            modifier = Modifier.weight(1f),
-                        )
-                        androidx.compose.material3.TextButton(modifier = Modifier.bouncy(), onClick = { expanded = true }) { Text(stringResource(R.string.day_expand)) }
-                    }
-                }
+            Column {
+                state.preview?.let { Text("Preview: $it · ${plan.date} · ${plan.hijri.day}/${plan.hijri.month}", style = WaktTheme.numerals.tooltip, color = scheme.error, modifier = Modifier.padding(start = 20.dp, top = 12.dp)) }
+                Header(plan, accent, plan.deeds.count { it in state.done }, expanded, onToggleExpanded = { expanded = !expanded })
                 androidx.compose.animation.AnimatedVisibility(
                     visible = expanded,
                     enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.spring(stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow)) + androidx.compose.animation.fadeIn(),
                     exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.spring(stiffness = androidx.compose.animation.core.Spring.StiffnessMedium)) + androidx.compose.animation.fadeOut(),
                 ) {
-                  Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                  Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(stringResource(main?.let(::occasionBody) ?: plan.tip?.let(::tipBody) ?: R.string.day_tip_label), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                         (main?.let(::occasionSource) ?: plan.tip?.let(::tipSource))?.let {
@@ -160,29 +145,24 @@ fun DayCard(
     }
 }
 
+/** The whole row opens the card. Closed, it says what the day is and how many of its deeds are done. */
 @Composable
-private fun Header(plan: DayPlan, accent: Color, expanded: Boolean, onToggleExpanded: () -> Unit) {
+private fun Header(plan: DayPlan, accent: Color, done: Int, expanded: Boolean, onToggleExpanded: () -> Unit) {
     val main = plan.main
     val rotation by androidx.compose.animation.core.animateFloatAsState(if (expanded) 180f else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.7f, stiffness = 400f), label = "chevron")
     Row(
-        Modifier.clickable(onClick = onToggleExpanded),
+        Modifier.clickable(onClick = onToggleExpanded).heightIn(min = 72.dp).padding(horizontal = 20.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Badge(plan, accent)
         Column(Modifier.weight(1f)) {
-            // The Arabic name rides on the small label line, so the title keeps the full width.
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                val label = if (main == null) stringResource(R.string.day_tip_label)
-                else stringResource(R.string.day_today_label, L10n.date("EEEE", plan.date))
-                Text(label, style = MaterialTheme.typography.labelMedium, color = accent, modifier = Modifier.weight(1f))
-                main?.arabic?.let { Text(it, style = app.wakt.core.designsystem.theme.ArabicLabelStyle, color = accent.copy(alpha = 0.85f), maxLines = 1) }
-            }
-            Text(
-                stringResource(main?.let(::occasionName) ?: plan.tip?.let(::tipTitle) ?: R.string.day_tip_label),
-                style = if (main != null) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
-            )
+            Text(stringResource(main?.let(::occasionName) ?: plan.tip?.let(::tipTitle) ?: R.string.day_tip_label), style = MaterialTheme.typography.titleMedium)
+            val label = if (main == null) stringResource(R.string.day_tip_label) else stringResource(R.string.day_today_label, L10n.date("EEEE", plan.date))
+            val count = if (expanded || plan.deeds.isEmpty()) "" else " · " + stringResource(R.string.day_deeds_count, done, plan.deeds.size)
+            Text(label + count, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        if (expanded) main?.arabic?.let { Text(it, style = app.wakt.core.designsystem.theme.ArabicLabelStyle, color = accent, maxLines = 1) }
         Icon(
             Icons.Rounded.ExpandMore,
             contentDescription = stringResource(if (expanded) R.string.day_collapse else R.string.day_expand),
@@ -227,7 +207,7 @@ private fun Deeds(state: DayCardState, plan: DayPlan, accent: Color, onToggle: (
 private fun DeedRow(deed: DayDeed, done: Boolean, xp: Int, accent: Color, onToggle: () -> Unit, onOpen: (() -> Unit)?) {
     val scheme = MaterialTheme.colorScheme
     val label = stringResource(dayDeedLabel(deed))
-    val bg by animateColorAsState(if (done) accent.copy(alpha = 0.16f) else scheme.surfaceContainer, label = "deed-bg")
+    val bg by animateColorAsState(if (done) accent.copy(alpha = 0.16f) else scheme.surfaceContainerHigh, label = "deed-bg")
     val state = stringResource(if (done) R.string.cd_day_deed_done else R.string.cd_day_deed_open, label)
     Surface(shape = MaterialTheme.shapes.large, color = bg) {
         Row(
@@ -258,7 +238,7 @@ private fun DeedRow(deed: DayDeed, done: Boolean, xp: Int, accent: Color, onTogg
 @Composable
 private fun Tonight(note: TonightNote, occasion: Occasion?, accent: Color) {
     val scheme = MaterialTheme.colorScheme
-    Surface(shape = MaterialTheme.shapes.large, color = scheme.surfaceContainerLow) {
+    Surface(shape = MaterialTheme.shapes.large, color = scheme.surfaceContainerHigh) {
         Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Icon(Icons.Rounded.NightsStay, null, tint = accent, modifier = Modifier.size(20.dp))
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

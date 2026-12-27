@@ -1,6 +1,5 @@
 package app.wakt.data.hadith
 
-import app.wakt.ui.hadith.search
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -19,12 +18,16 @@ class HadithTextTest {
         assertEquals(entries.first { it.ref.id == 7 }.ref.length, h.text.length)
     }
 
-    @Test fun `search matches every word, a number, and the topic`() {
-        val all = sample.entries("en")
-        assertEquals(all.size, all.search("", null).size)
-        assertEquals(listOf(12), all.search("card 12", null).map { it.ref.id })
-        assertTrue(all.search("sample", 472).all { 472 in it.ref.topics })
-        assertTrue(all.search("nothing like this", null).isEmpty())
+    @Test fun `the search is given every hadith with its text`() {
+        val docs = sample.searchDocs("en")
+        assertEquals(sample.entries("en").map { it.ref.id }, docs.map { it.id })
+        assertEquals(sample.hadith(sample.entries("en").first(), "en").text, docs.first().text)
+    }
+
+    @Test fun `a topic without a Bangla name shows its English one`() {
+        val topics = sample.topics().associateBy { it.id }
+        assertEquals("নমুনা বিষয়", topics.getValue(5).name("bn"))
+        assertEquals("Another sample topic", topics.getValue(472).name("bn"))
     }
 
     /** Runs once the HadeethEnc files are in: every listed hadith opens, in both languages. */

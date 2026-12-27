@@ -6,13 +6,9 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -20,7 +16,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Density
@@ -85,42 +80,6 @@ object MihrabArchShape : Shape {
         })
     }
 }
-
-/**
- * A faint lattice of eight-pointed stars, fading out from the top-end corner so it never sits
- * under text that needs contrast. [color] should already be low-alpha.
- */
-fun Modifier.girihLattice(color: Color, cell: Dp = 34.dp, strokeWidth: Dp = 1.dp): Modifier = this
-    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-    .drawWithCache {
-        val step = cell.toPx()
-        val stroke = Stroke(width = strokeWidth.toPx())
-        val width = size.width
-        val height = size.height
-        val stars = buildList {
-            var y = -step / 2
-            var row = 0
-            while (y < height + step) {
-                var x = if (row % 2 == 0) 0f else step / 2
-                x -= step / 2
-                while (x < width + step) {
-                    add(eightPointStar(Offset(x, y), step * 0.34f))
-                    x += step
-                }
-                y += step / 2
-                row++
-            }
-        }
-        val fade = Brush.radialGradient(
-            0f to Color.Black, 0.55f to Color.Black.copy(alpha = 0.5f), 1f to Color.Transparent,
-            center = Offset(size.width, 0f),
-            radius = size.maxDimension * 0.85f,
-        )
-        onDrawBehind {
-            stars.forEach { drawPath(it, color, style = stroke) }
-            drawRect(fade, blendMode = BlendMode.DstIn)
-        }
-    }
 
 /**
  * Tonight's moon for a Hijri [day] of the month (1 = thin crescent after the new moon, ~14 = full).

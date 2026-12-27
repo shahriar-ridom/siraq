@@ -73,10 +73,8 @@
     <string name="home_setup_location_title">Set your location</string>
     <string name="home_setup_notif_title">Turn on wakt reminders</string>
     <string name="home_setup_location_body">"Prayer times are calculated on your phone from your approximate location. "</string>
-    <string name="home_setup_notif_body">Allow notifications so we can remind you when each wakt begins and before it ends.</string>
     <string name="allow">Allow</string>
     <string name="hero_logged">%1$s, logged</string>
-    <string name="hero_wakt">%1$s wakt</string>
     <string name="hero_left_ends">left, ends at %1$s</string>
     <string name="action_prayed_xp">Prayed +100</string>
     <string name="action_on_time_xp">On time +150</string>
@@ -364,7 +362,6 @@
     <string name="night_watch_phases">Reminders come 30 minutes before bedtime, at bedtime, an hour after, and when the last third of the night begins.</string>
     <!-- Quran -->
     <string name="nav_quran">Quran</string>
-    <string name="quran_title">The Quran</string>
     <string name="quran_search">Search surah</string>
     <string name="quran_continue">Continue reading</string>
     <string name="quran_continue_at">%1$s · Ayah %2$d</string>
@@ -419,7 +416,6 @@
 
     <!-- Dhikr tab: tasbih and duas -->
     <string name="nav_dhikr">Dhikr</string>
-    <string name="dhikr_title">Dhikr</string>
     <string name="dhikr_tab_tasbih">Tasbih</string>
     <string name="dhikr_tab_duas">Duas</string>
     <string name="cancel">Cancel</string>
@@ -741,7 +737,6 @@
     <string name="nav_journey">Journey</string>
     <string name="log_a_deed">Log a deed</string>
     <string name="undo">Undo</string>
-    <string name="loading">Loading</string>
     <string name="duas_saved_empty_title">Nothing saved yet</string>
     <string name="duas_no_results_title">No matching duas</string>
     <string name="cd_open_ranks">Open ranks</string>
@@ -803,10 +798,10 @@
     <string name="help_section">Help</string>
     <string name="tour_replay">Take the tour</string>
     <string name="tour_replay_body">A one-minute walk through the app</string>
-    <string name="tour_hero_title">The wakt right now</string>
-    <string name="tour_hero_body">The prayer whose time it is, and how long is left. When you\'ve prayed, tap On time or Prayed to log it and earn Hasanah.</string>
+    <string name="tour_hero_title">The sun and your prayers</string>
+    <string name="tour_hero_body">The sun moves along this arc from sunrise to Maghrib, and the moon through the night. In the middle is the prayer whose time it is and how long is left.</string>
     <string name="tour_pills_title">Today\'s five prayers</string>
-    <string name="tour_pills_body">Each wakt of the day at a glance. Tap one to log it, even late; a prayer prayed late still counts.</string>
+    <string name="tour_pills_body">Each wakt with its time. When you\'ve prayed, tap On time or Prayed to log it. Tap any row to log it late; a prayer prayed late still counts. The flame opens your streaks and your year.</string>
     <string name="tour_hasanah_title">Hasanah and rank</string>
     <string name="tour_hasanah_body">Every prayer and good deed earns Hasanah, and your rank grows with it. Tap here to see your rank in full.</string>
     <string name="tour_night_title">Night watch</string>
@@ -815,8 +810,8 @@
     <string name="tour_day_body">Special days, sunnah fasts and a small sunnah for today. Tick a deed when you\'ve done it to earn Hasanah.</string>
     <string name="tour_heatmap_title">Your year of salah</string>
     <string name="tour_heatmap_body">One square a day: the deeper the colour, the fuller the day. Tap any day to see what you logged.</string>
-    <string name="tour_quran_title">Quran</string>
-    <string name="tour_quran_body">Read any surah with its translation, no connection needed, and listen to the recitation, even with the screen off.</string>
+    <string name="tour_quran_title">Quran and hadith</string>
+    <string name="tour_quran_body">Read any surah with its translation, no connection needed, and listen to the recitation. Switch to Hadith at the top to search hadiths by topic.</string>
     <string name="tour_dhikr_title">Dhikr</string>
     <string name="tour_dhikr_body">A tasbih counter you can feel, with the adhkar after salah and before sleep, and a library of duas.</string>
     <string name="tour_deeds_title">Deeds</string>
@@ -863,7 +858,6 @@
     <string name="quran_notes_hide">Hide notes</string>
     <string name="hadith_title">Hadith</string>
     <string name="hadith_card_title">Hadith for today</string>
-    <string name="hadith_all">See all</string>
     <string name="hadith_explanation">Explanation</string>
     <string name="hadith_benefits">What it teaches</string>
     <string name="hadith_search">Search hadiths</string>
@@ -902,4 +896,27 @@
     <string name="sources_recitation_body">Mishary Alafasy, from Al Quran Cloud</string>
     <string name="sources_duas">Duas and daily guidance</string>
     <string name="sources_duas_body">Translations and pronunciation are Siraq\'s own wording. Each dua shows the collection it comes from.</string>
+
+    <!-- The sun dial, the calmer home page and hadith search -->
+    <string name="sky_sunrise">Sunrise</string>
+    <string name="home_prayers">Today’s prayers</string>
+    <string name="cd_streak_open">Streak of %1$d days. Open your progress.</string>
+    <string name="cd_log_prayer">Log %1$s</string>
+    <string name="time_range" translatable="false">%1$s – %2$s</string>
+    <string name="nav_progress">Progress</string>
+    <string name="theme_sun">With the sun</string>
+    <string name="hadith_search_topic">Search by topic, like patience</string>
+    <string name="hadith_topics">Common topics</string>
+    <string name="hadith_all_topics">All topics</string>
+    <string name="hadith_none">Nothing found. Try another word.</string>
+    <string name="topic_prayer">Prayer</string>
+    <string name="topic_fasting">Fasting</string>
+    <string name="topic_charity">Charity</string>
+    <string name="topic_quran">Quran</string>
+    <string name="topic_dua">Duas</string>
+    <string name="topic_parents">Parents</string>
+    <string name="topic_character">Good character</string>
+    <string name="topic_repentance">Repentance</string>
+    <string name="topic_marriage">Marriage</string>
+    <string name="topic_knowledge">Knowledge</string>
 </resources>

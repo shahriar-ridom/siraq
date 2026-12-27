@@ -68,7 +68,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.ImeAction
 import app.wakt.ui.components.hideKeyboardOnDrag
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -88,12 +87,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.wakt.R
@@ -103,7 +99,6 @@ import app.wakt.data.quran.DownloadStatus
 import app.wakt.data.quran.PlaybackState
 import app.wakt.data.quran.SurahInfo
 import app.wakt.ui.components.rimBorder
-import app.wakt.ui.components.sheetElevation
 import kotlinx.coroutines.flow.distinctUntilChanged
 import java.util.Locale
 

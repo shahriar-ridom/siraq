@@ -56,7 +56,7 @@ import app.wakt.domain.friday.FridayPhase
 import app.wakt.domain.friday.FridaySunnah
 import app.wakt.reminders.FridayLink
 import app.wakt.ui.components.MihrabArchShape
-import app.wakt.ui.components.girihLattice
+import app.wakt.ui.components.rimBorder
 import app.wakt.ui.components.sheetElevation
 import java.time.Instant
 import kotlin.math.PI
@@ -86,12 +86,11 @@ fun JumuahCard(
     Card(
         modifier = modifier,
         shape = HeroCardShape,
-        border = BorderStroke(if (emphasis) 2.dp else 1.dp, gold.copy(alpha = if (emphasis) 0.8f else 0.35f)),
+        border = if (emphasis) BorderStroke(2.dp, gold.copy(alpha = 0.8f)) else rimBorder(),
         elevation = sheetElevation(),
-        colors = CardDefaults.cardColors(containerColor = scheme.surfaceContainerHigh),
+        colors = CardDefaults.cardColors(containerColor = scheme.surfaceContainerLow),
     ) {
         Box {
-            Box(Modifier.matchParentSize().girihLattice(gold.copy(alpha = 0.08f)))
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Header(state.phase, gold)
 
@@ -167,7 +166,7 @@ private fun DayTrack(friday: Friday, now: Instant, phase: FridayPhase, gold: Col
         drawRoundRect(gold, Offset(x(lastF), cy - h / 2), Size(w - x(lastF), h), r)
 
         drawLine(scheme.onSurfaceVariant.copy(alpha = 0.7f), Offset(x(asrF), cy - h * 1.4f), Offset(x(asrF), cy + h * 1.4f), 1.5.dp.toPx())
-        drawStar(Offset(x(khutbahF), cy), 9.dp.toPx(), gold, scheme.surfaceContainerHigh)
+        drawStar(Offset(x(khutbahF), cy), 9.dp.toPx(), gold, scheme.surfaceContainerLow)
 
         if (phase >= FridayPhase.MORNING) {
             drawCircle(scheme.primary.copy(alpha = 0.25f), 11.dp.toPx(), Offset(x(nowF), cy))

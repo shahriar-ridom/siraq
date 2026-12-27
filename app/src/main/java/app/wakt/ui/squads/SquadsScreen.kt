@@ -194,7 +194,7 @@ private fun SyncErrorRow(error: String, onRetry: () -> Unit) {
 private fun RankBanner(rank: Rank, seasonal: Boolean, seasonLabel: String, onSeasonal: (Boolean) -> Unit) {
     val accent = WaktTheme.colors.rankAccent(rank.tier)
     val progress by animateFloatAsState(rank.progress, WaktMorphSpring, label = "rankProgress")
-    Card(border = rimBorder(), elevation = sheetElevation(), shape = HeroCardShape, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
+    Card(border = rimBorder(), elevation = sheetElevation(), shape = HeroCardShape, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                 SegmentedButton(seasonal, { onSeasonal(true) }, SegmentedButtonDefaults.itemShape(0, 2)) { Text(stringResource(R.string.season)) }

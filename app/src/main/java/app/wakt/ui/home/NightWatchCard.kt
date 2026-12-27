@@ -146,7 +146,8 @@ fun NightWatchCard(
     val border = when {
         state.rested -> rimBorder()
         pulsing -> null
-        else -> BorderStroke(if (urgent) 2.dp else 1.dp, accent.copy(alpha = 0.6f))
+        urgent -> BorderStroke(2.dp, accent.copy(alpha = 0.6f))
+        else -> rimBorder()
     }
     val glow = accent.copy(alpha = if (state.rested) 0.08f else 0.10f + 0.18f * state.intensity)
 
