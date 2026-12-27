@@ -2,40 +2,41 @@ Tue Dec 29 10:00:01 +06 2026
 Performing Streamed Install
 Success
 total 16
--rw------- 1 u0_a192 u0_a192 114 2026-12-29 10:00 GlanceAppWidgetManager.preferences_pb
+-rw------- 1 u0_a192 u0_a192  23 2026-12-29 10:00 GlanceAppWidgetManager.preferences_pb
 -rw------- 1 u0_a192 u0_a192 108 2026-12-29 10:00 wakt_settings.preferences_pb
 
+  look 0 None
 tap ('Settings',) True
+  look 1 SIGNED IN
 shot signed-in
 RESULT new | signed in | SIGNED IN | new guest accounts: 0
 Performing Streamed Install
 Success
-shot updated-over-the-old-app
-RESULT new | updated over the old app | ? | new guest accounts: 0
+  look 0 SIGNED IN
+  look 1 None
 tap ('Settings',) True
+  look 2 SIGNED IN
+shot updated-over-the-old-app
+RESULT new | updated over the old app | SIGNED IN | new guest accounts: 0
+  look 0 SIGNED IN
+  look 1 SIGNED IN
 shot closed-and-reopened
 RESULT new | closed and reopened | SIGNED IN | new guest accounts: 0
-tap ('Settings',) True
-shot 2-hours-later-with-no-internet
-RESULT new | 2 hours later with no internet | SIGNED IN | new guest accounts: 0
-shot internet-back
-RESULT new | internet back | SIGNED IN | new guest accounts: 0
-tap ('Settings',) True
-shot opened-on-a-shaky-connection
-RESULT new | opened on a shaky connection | SIGNED IN | new guest accounts: 0
-tap ('Settings',) True
-shot and-opened-again-after-that
-RESULT new | and opened again after that | SIGNED IN | new guest accounts: 0
-shot synced-in-the-background-2-hours-later
-RESULT new | synced in the background 2 hours later | SIGNED IN | new guest accounts: 0
+  look 0 SIGNED IN
+  look 1 SIGNED IN
 shot 2-days-later
-RESULT new | 2 days later | ? | new guest accounts: 0
-tap ('Settings',) True
-shot server-too-busy-for-a-while
-RESULT new | server too busy for a while | SIGNED IN | new guest accounts: 0
+RESULT new | 2 days later | SIGNED IN | new guest accounts: 0
 Tue Jan  5 09:00:01 UTC 2027
-shot phone-restarted
-RESULT new | phone restarted | ? | new guest accounts: 0
+  look 0 SIGNED IN
+  look 1 None
 tap ('Settings',) True
+  look 2 SIGNED IN
+shot phone-restarted
+RESULT new | phone restarted | SIGNED IN | new guest accounts: 0
+  look 0 SIGNED IN
+  look 1 SIGNED IN
+  look 0 None
+tap ('Settings',) True
+  look 1 ENDED
 shot server-really-ended-the-sign-in
 RESULT new | server really ended the sign-in | ENDED | new guest accounts: 0
