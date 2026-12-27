@@ -1,0 +1,17 @@
+Tue Dec 29 10:00:01 +06 2026
+Performing Streamed Install
+Success
+total 16
+-rw------- 1 u0_a192 u0_a192  23 2026-12-29 10:00 GlanceAppWidgetManager.preferences_pb
+-rw------- 1 u0_a192 u0_a192 108 2026-12-29 10:00 wakt_settings.preferences_pb
+
+tap ('Settings',) True
+shot signed-in
+RESULT old | signed in | SIGNED IN | new guest accounts: 0
+shot closed-and-reopened
+RESULT old | closed and reopened | SIGNED IN | new guest accounts: 0
+tap ('Settings',) True
+shot 2-hours-later-with-no-internet
+RESULT old | 2 hours later with no internet | SIGNED OUT | new guest accounts: 0
+shot internet-back
+RESULT old | internet back | SIGNED IN | new guest accounts: 0
