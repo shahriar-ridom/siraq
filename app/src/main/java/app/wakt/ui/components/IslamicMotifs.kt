@@ -103,18 +103,17 @@ fun DrawScope.drawMoon(c: Offset, r: Float, phase: Float, color: Color, shade: C
     val waxing = p < 0.5f
     val k = cos(p * 2 * PI).toFloat() // 1 at new moon, 0 at half, -1 at full
     val rect = androidx.compose.ui.geometry.Rect(c, r)
-    // Lit half: right while growing, left while shrinking (as seen from the northern hemisphere).
-    val half = Path().apply {
+    // Down the lit rim (right while growing, left while shrinking, as seen from the northern
+    // hemisphere), then back up along the terminator: half an ellipse bulging into the dark or the light.
+    val lit = Path().apply {
+        if (p == 0.5f) { addOval(rect); return@apply }
         moveTo(c.x, c.y - r)
         arcTo(rect, -90f, if (waxing) 180f else -180f, false)
+        val w = r * kotlin.math.abs(k)
+        if (w > r * 0.01f) {
+            arcTo(androidx.compose.ui.geometry.Rect(c.x - w, c.y - r, c.x + w, c.y + r), 90f, if (waxing == k > 0) -180f else 180f, false)
+        }
         close()
-    }
-    val terminator = Path().apply {
-        addOval(androidx.compose.ui.geometry.Rect(c.x - r * kotlin.math.abs(k), c.y - r, c.x + r * kotlin.math.abs(k), c.y + r))
-    }
-    // Crescent: carve the terminator out of the half. Gibbous: add it to the half.
-    val lit = if (p == 0.5f) Path().apply { addOval(rect) } else Path().apply {
-        op(half, terminator, if (k > 0) androidx.compose.ui.graphics.PathOperation.Difference else androidx.compose.ui.graphics.PathOperation.Union)
     }
     drawPath(lit, color)
     // The dark seas, where there is light to see them by.
