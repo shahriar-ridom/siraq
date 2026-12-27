@@ -5,25 +5,19 @@ jobs:
   screens:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: { fail-fast: false, matrix: { part: [d] } }
+    strategy: { fail-fast: false, matrix: { part: [upgrade] } }
     env: { PART: "${{ matrix.part }}" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v6
-      - name: Test app
-        if: ${{ matrix.part == 'a' || matrix.part == 'd' }}
-        run: ./gradlew --no-daemon -q :app:assembleDebug -Psandbox
-      - name: Release-like apps against a stand-in server on this machine
-        if: ${{ matrix.part == 'old' || matrix.part == 'new' }}
-        env: { SUPABASE_URL: "http://127.0.0.1:54321", SUPABASE_PUBLISHABLE_KEY: test, GOOGLE_WEB_CLIENT_ID: test }
+      - run: python3 tools/content/build.py --check && python3 tools/content/fetch.py --check || true
+      - name: Old and new, release-like, with no server
         run: |
-          one() { (cd $1; ./gradlew --no-daemon -q :app:assemblePreview); cp $1/app/build/outputs/apk/preview/*.apk $2; }
           git fetch -q --depth 1 origin tag v1.0.0; git worktree add -q ../old v1.0.0
-          one ../old old.apk
-          if [ $PART = new ]; then one . new.apk; fi
-          ls -l *.apk
+          (cd ../old; ./gradlew --no-daemon -q :app:assemblePreview -PappVersion=1.0.0); cp ../old/app/build/outputs/apk/preview/*.apk old.apk
+          ./gradlew --no-daemon -q :app:assemblePreview -PappVersion=1.1.0; cp app/build/outputs/apk/preview/*.apk new.apk; ls -l *.apk
       - name: Emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
@@ -33,10 +27,7 @@ jobs:
           echo no | avdmanager create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_6
           (emulator -avd t -no-window -gpu swiftshader_indirect -no-snapshot -no-audio -no-boot-anim > /tmp/emu.log 2>&1 &)
           timeout 400 adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done' || { cat /tmp/emu.log; exit 1; }
-          case $PART in
-            old|new) python3 screens/server.py & OUT=screens/$PART PYTHONPATH=screens timeout 1300 python3 -u screens/login.py $PART 2>&1 | tee screens/log-$PART.txt || true;;
-            *) adb install -r app/build/outputs/apk/debug/app-debug.apk; OUT=screens/$PART python3 screens/walk.py $PART || true;;
-          esac
+          OUT=screens/upgrade PYTHONPATH=screens timeout 1500 python3 -u screens/upgrade.py old.apk new.apk 2>&1 | tee screens/log-upgrade.txt || true
           adb logcat -d | grep -E " E AndroidRuntime" | head -60 > screens/crash-$PART.txt || true
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
