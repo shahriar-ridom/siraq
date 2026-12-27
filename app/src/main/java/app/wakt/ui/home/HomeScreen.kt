@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -130,7 +132,7 @@ fun HomeScreen(
         if (state.loaded && !state.needsLocation && state.needsNotifications) item(key = "notifications") { NotificationsRow(allow, side) }
 
         if (state.windows.isNotEmpty()) item(key = "pills") {
-            PrayerList(state, vm::isStarted, vm::checkIn, onOpenProgress, side.tourTarget(TourSpot.PILLS))
+            PrayerList(state, vm::isStarted, vm::checkIn, onOpenProgress, (if (state.needsNotifications) side else side.tuckedUp(20.dp)).tourTarget(TourSpot.PILLS))
         }
 
         if (night.active) item(key = "night") {
@@ -152,6 +154,12 @@ fun HomeScreen(
             app.wakt.ui.hadith.HadithCard(hadiths, onOpen = onOpenHadith, modifier = springItem().then(side))
         }
     }
+}
+
+/** Moves an item up into the empty top of the sheet, taking that much less room. */
+private fun Modifier.tuckedUp(by: Dp) = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints)
+    layout(placeable.width, placeable.height - by.roundToPx()) { placeable.place(0, -by.roundToPx()) }
 }
 
 /** One quiet line while reminders are off; it goes away once they're allowed. */

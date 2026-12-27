@@ -107,6 +107,7 @@ fun HadithSection(vm: HadithViewModel = hiltViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
     val language = currentLanguage
     LaunchedEffect(language) { vm.setLanguage(language) }
+    LaunchedEffect(language, state.loading) { if (!state.loading) vm.warmUp() }
     var allTopics by rememberSaveable { mutableStateOf(false) }
     val results = rememberLazyListState()
     val reading = state.open
