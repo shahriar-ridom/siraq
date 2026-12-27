@@ -1,0 +1,48 @@
+{
+ "files": [
+  {
+   "file": "quranenc/bengali_rwwad",
+   "bytes": 9784237,
+   "sha256": "de7f0ee43469c011a7e6c7dcfcb5da5a7bda8e37d41aa5bce4f0d8549ca43f2f",
+   "source": "QuranEnc.com",
+   "url": "https://quranenc.com/api/v1/translation/sura/bengali_rwwad/",
+   "key": "bengali_rwwad",
+   "language": "bn",
+   "publisher": "Rowwad Translation Center",
+   "version": "1.1.4",
+   "updated": "2026-11-23"
+  },
+  {
+   "file": "quranenc/english_saheeh",
+   "bytes": 5431293,
+   "sha256": "1933ca501ece7493825275eb680d92c45bb1004cde3ede21c47348c4b5743b90",
+   "source": "QuranEnc.com",
+   "url": "https://quranenc.com/api/v1/translation/sura/english_saheeh/",
+   "key": "english_saheeh",
+   "language": "en",
+   "publisher": "Noor International Center",
+   "version": "1.1.2",
+   "updated": "2025-06-24"
+  },
+  {
+   "file": "alqurancloud/arabic.json",
+   "bytes": 3092243,
+   "sha256": "460729d68148c5fa458256d6379b5f7e57ea1cdf62687b48e3ae6cc42bfb3d32",
+   "source": "Al Quran Cloud",
+   "url": "https://api.alquran.cloud/v1/quran/ar.alafasy",
+   "publisher": "Tanzil Project",
+   "version": null,
+   "updated": null
+  },
+  {
+   "file": "alqurancloud/surahs.json",
+   "bytes": 19276,
+   "sha256": "9eabbbdc27f9d37acdf7b1823aed10061f8d655151dda6760639d3a5dce10dfb",
+   "source": "Al Quran Cloud",
+   "url": "https://api.alquran.cloud/v1/surah",
+   "publisher": "Tanzil Project",
+   "version": null,
+   "updated": null
+  }
+ ]
+}
