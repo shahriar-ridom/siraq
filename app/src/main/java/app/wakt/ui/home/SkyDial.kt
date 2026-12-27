@@ -46,11 +46,13 @@ data class SkyColors(val top: Color, val bottom: Color, val dome: Color, val pas
         private val Night = SkyColors(Color(0xFF07121C), Color(0xFF10283A), Color(0xFF1B3B52), Color(0xFFC9D8EA))
         /** The sun on the horizon warms the lower sky. */
         private val Horizon = SkyColors(Color(0xFF17323F), Color(0xFF8F4A2C), Color(0xFFA0552C), Color(0xFFFFB347))
+        /** On its way between the two the sky turns violet: teal straight into amber would go through mud. */
+        private val Dusk = SkyColors(Color(0xFF1B3350), Color(0xFF5E4668), Color(0xFF6E5078), Color(0xFFFFC06A))
         /** The night watch's late red, so the panel warns together with the rest of the app. */
         private val Late = SkyColors(Color(0xFF1C080A), Color(0xFF3A1417), Color(0xFF5E1D22), Color(0xFFFF8A80))
 
         fun of(tone: SkyTone, nightIntensity: Float): SkyColors =
-            Night.to(Day, tone.light).to(Horizon, tone.warmth * 0.85f).to(Late, nightIntensity.coerceIn(0f, 1f))
+            Night.to(Day, tone.light).to(Dusk, (tone.warmth * 2).coerceAtMost(1f)).to(Horizon, (tone.warmth * 2 - 1).coerceAtLeast(0f)).to(Late, nightIntensity.coerceIn(0f, 1f))
     }
 
     private fun to(o: SkyColors, f: Float) = SkyColors(lerp(top, o.top, f), lerp(bottom, o.bottom, f), lerp(dome, o.dome, f), lerp(passed, o.passed, f))
