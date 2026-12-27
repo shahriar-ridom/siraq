@@ -8,9 +8,9 @@ R=[]
 def who():
     """What Settings says about the account."""
     sh('am','start','-n','app.wakt/app.wakt.MainActivity'); time.sleep(3)
-    for _ in range(4):
+    for _ in range(9):
         if find('Test Person','Not signed in','Your sign-in ended'): break
-        if not tap('Settings',exact=True,wait=3): sh('input','swipe','540','700','540','1900','200'); time.sleep(1)
+        if not tap('Settings',exact=True,wait=4) and find('prayers'): sh('input','swipe','540','700','540','1900','200'); sh('input','tap','996','80'); time.sleep(4)
     r='SIGNED IN' if find('Test Person') else 'ENDED' if find('Your sign-in ended') else 'SIGNED OUT' if find('Not signed in') else '?'
     return r
 def note(step):

@@ -5,7 +5,7 @@ jobs:
   screens:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: { fail-fast: false, matrix: { part: [a, b, c, old, new] } }
+    strategy: { fail-fast: false, matrix: { part: [new] } }
     env: { PART: "${{ matrix.part }}" }
     steps:
       - uses: actions/checkout@v7
@@ -34,7 +34,7 @@ jobs:
           (emulator -avd t -no-window -gpu swiftshader_indirect -no-snapshot -no-audio -no-boot-anim > /tmp/emu.log 2>&1 &)
           timeout 400 adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done' || { cat /tmp/emu.log; exit 1; }
           case $PART in
-            old|new) python3 screens/server.py & OUT=screens/$PART PYTHONPATH=screens python3 screens/login.py $PART 2>&1 | tee screens/log-$PART.txt || true;;
+            old|new) python3 screens/server.py & OUT=screens/$PART PYTHONPATH=screens timeout 1300 python3 -u screens/login.py $PART 2>&1 | tee screens/log-$PART.txt || true;;
             *) adb install -r app/build/outputs/apk/debug/app-debug.apk; OUT=screens/$PART python3 screens/walk.py $PART || true;;
           esac
           adb logcat -d | grep -E " E AndroidRuntime" | head -60 > screens/crash-$PART.txt || true

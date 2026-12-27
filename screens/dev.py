@@ -1,6 +1,11 @@
 """Drives the emulator: seeds the app's settings, sets the clock, taps by label, takes pictures."""
 import subprocess as sp, re, time, struct, os
 P='app.wakt.sandbox'
+_run=sp.run
+def run(*a,**k):
+    try: return _run(*a,**{'timeout':90,**k})
+    except sp.TimeoutExpired: print('timeout',a[0][:4],flush=True); return sp.CompletedProcess(a[0],1,'' if k.get('text') else b'','')
+sp.run=run
 def sh(*a): return sp.run(['adb','shell',*a],capture_output=True,text=True).stdout
 def vint(n):
     o=b''
