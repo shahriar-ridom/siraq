@@ -19,7 +19,7 @@ def a():
     tap('Settings',wait=3); shot('settings')
 def b():
     prefs(**SUN); clock('122907002026.00'); start(18); shot('sunrise')
-    for c,n in (('122917102026.00','sunset'),('122920102026.00','night'),('122923402026.00','late'),('123004402026.00','before-fajr')):
+    for c,n in (('122916502026.00','near-sunset'),('122917102026.00','sunset'),('122917302026.00','dusk'),('122920102026.00','night'),('122923402026.00','late'),('123004402026.00','before-fajr')):
         clock(c); start(12); shot(n)
         if n in('night','late'): scr(1300); shot(n+'-scroll'); scr(1300); shot(n+'-scroll2')
         if n=='night':
