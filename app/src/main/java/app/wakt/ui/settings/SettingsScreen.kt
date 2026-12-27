@@ -326,6 +326,7 @@ internal fun methodFull(m: CalculationMethodPref) = when (m) {
 internal fun madhabLabel(m: AsrMadhab) = if (m == AsrMadhab.HANAFI) R.string.madhab_hanafi else R.string.madhab_shafi
 
 internal fun themeLabel(m: app.wakt.data.preferences.ThemeMode) = when (m) {
+    app.wakt.data.preferences.ThemeMode.SUN -> R.string.theme_sun
     app.wakt.data.preferences.ThemeMode.SYSTEM -> R.string.theme_system
     app.wakt.data.preferences.ThemeMode.LIGHT -> R.string.theme_light
     app.wakt.data.preferences.ThemeMode.DARK -> R.string.theme_dark

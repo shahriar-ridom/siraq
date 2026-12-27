@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.IntOffset
 import app.wakt.core.designsystem.motion.WaktMotion
 import app.wakt.core.designsystem.motion.bouncy
@@ -85,7 +86,6 @@ import app.wakt.ui.deeds.DeedsBottomSheet
 import app.wakt.ui.dhikr.DhikrScreen
 import app.wakt.ui.home.HomeScreen
 import app.wakt.ui.settings.SettingsScreen
-import app.wakt.ui.quran.QuranScreen
 import app.wakt.ui.tour.tourTarget
 import kotlinx.serialization.Serializable
 
@@ -94,8 +94,8 @@ import kotlinx.serialization.Serializable
 @Serializable data object JourneyRoute
 @Serializable data object DhikrRoute
 @Serializable data object SettingsRoute
-/** The hadith section; [open] is a hadith to show first, or 0 for the list. */
-@Serializable data class HadithRoute(val open: Int = 0)
+/** One hadith, opened from Today or its notification; the section itself lives beside the Quran. */
+@Serializable data class HadithRoute(val open: Int)
 
 private enum class TopLevel(val route: Any, val label: Int, val icon: ImageVector, val spot: app.wakt.ui.tour.TourSpot? = null) {
     Today(TodayRoute, R.string.nav_today, Icons.Rounded.WbSunny),
@@ -119,8 +119,10 @@ fun WaktNavigation(
     val tour = androidx.compose.runtime.remember { app.wakt.ui.tour.TourState() }
     // A Friday link waiting for its screen to pick it up: Al-Kahf in the reader, salawat or Jumu'ah duas.
     var pendingLink by rememberSaveable { mutableStateOf<FridayLink?>(null) }
+    var readSection by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(app.wakt.ui.read.READ_QURAN) }
     val openFriday: (FridayLink) -> Unit = { link ->
         pendingLink = link
+        if (link.surah != null) readSection = app.wakt.ui.read.READ_QURAN
         nav.navigateTopLevel(if (link.surah != null) QuranRoute else DhikrRoute)
     }
     androidx.compose.runtime.LaunchedEffect(fridayLinkRequest) {
@@ -129,13 +131,14 @@ fun WaktNavigation(
         nav.currentBackStackEntryFlow.first()
         openFriday(request.link)
     }
+    val openHadiths = { readSection = app.wakt.ui.read.READ_HADITH; nav.navigateTopLevel(QuranRoute) }
     // Bumped by MainActivity when an invite link arrives.
     var journeyTab by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(app.wakt.ui.journey.JOURNEY_DEEDS) }
     androidx.compose.runtime.LaunchedEffect(openSquadsRequest) {
         if (openSquadsRequest > 0) { journeyTab = app.wakt.ui.journey.JOURNEY_SQUADS; nav.navigateTopLevel(JourneyRoute) }
     }
     // Bumped when the recitation notification is tapped.
-    androidx.compose.runtime.LaunchedEffect(openQuranRequest) { if (openQuranRequest > 0) nav.navigateTopLevel(QuranRoute) }
+    androidx.compose.runtime.LaunchedEffect(openQuranRequest) { if (openQuranRequest > 0) { readSection = app.wakt.ui.read.READ_QURAN; nav.navigateTopLevel(QuranRoute) } }
     // A tap on the daily hadith notification.
     androidx.compose.runtime.LaunchedEffect(hadithRequest) {
         val request = hadithRequest ?: return@LaunchedEffect
@@ -146,6 +149,8 @@ fun WaktNavigation(
     val current = TopLevel.entries.firstOrNull { tl -> entry?.destination?.hierarchy?.any { it.hasRoute(tl.route::class) } == true }
     var showDeedSheet by rememberSaveable { mutableStateOf(false) }
     val immersive = androidx.compose.runtime.remember { mutableStateOf(false) }
+    val skyOnTop = androidx.compose.runtime.remember { mutableStateOf(false) }
+    StatusBarIcons(light = skyOnTop.value)
 
     // First launch after setup (or first launch of an update that added the tour): start once
     // the first screen has laid out, so the spotlight has something to land on.
@@ -157,14 +162,15 @@ fun WaktNavigation(
         val step = tour.current ?: return@LaunchedEffect
         when (step.tab) {
             app.wakt.ui.tour.TourTab.TODAY -> if (current != TopLevel.Today) nav.navigateTopLevel(TodayRoute)
-            app.wakt.ui.tour.TourTab.QURAN -> nav.navigateTopLevel(QuranRoute)
+            app.wakt.ui.tour.TourTab.QURAN -> { readSection = app.wakt.ui.read.READ_QURAN; nav.navigateTopLevel(QuranRoute) }
             app.wakt.ui.tour.TourTab.DHIKR -> nav.navigateTopLevel(DhikrRoute)
             app.wakt.ui.tour.TourTab.JOURNEY_DEEDS -> { journeyTab = app.wakt.ui.journey.JOURNEY_DEEDS; nav.navigateTopLevel(JourneyRoute) }
+            app.wakt.ui.tour.TourTab.JOURNEY_PROGRESS -> { journeyTab = app.wakt.ui.journey.JOURNEY_PROGRESS; nav.navigateTopLevel(JourneyRoute) }
             app.wakt.ui.tour.TourTab.JOURNEY_SQUADS -> { journeyTab = app.wakt.ui.journey.JOURNEY_SQUADS; nav.navigateTopLevel(JourneyRoute) }
         }
     }
 
-    androidx.compose.runtime.CompositionLocalProvider(LocalImmersiveMode provides immersive, app.wakt.ui.tour.LocalTour provides tour) {
+    androidx.compose.runtime.CompositionLocalProvider(LocalImmersiveMode provides immersive, LocalSkyOnTop provides skyOnTop, app.wakt.ui.tour.LocalTour provides tour) {
     Box(Modifier.fillMaxSize()) {
         app.wakt.ui.components.WaktBackdrop(Modifier.matchParentSize())
         // One shared layout over every destination, so an element (the rank crest) can travel
@@ -200,13 +206,14 @@ fun WaktNavigation(
                     HomeScreen(
                         onOpenSettings = { nav.navigate(SettingsRoute) },
                         onOpenFriday = openFriday,
-                        onOpenHadith = { nav.navigate(HadithRoute(it)) },
+                        onOpenHadith = { if (it == 0) openHadiths() else nav.navigate(HadithRoute(it)) },
+                        onOpenProgress = { journeyTab = app.wakt.ui.journey.JOURNEY_PROGRESS; nav.navigateTopLevel(JourneyRoute) },
                         onOpenRanks = { journeyTab = app.wakt.ui.journey.JOURNEY_SQUADS; nav.navigateTopLevel(JourneyRoute) },
                     )
                 }
             }
             composable<QuranRoute> {
-                withShared(sharedLayout) { QuranScreen(openSurah = pendingLink?.surah, onOpened = { pendingLink = null }) }
+                withShared(sharedLayout) { app.wakt.ui.read.ReadScreen(readSection, { readSection = it }, openSurah = pendingLink?.surah, onOpened = { pendingLink = null }) }
             }
             composable<JourneyRoute> {
                 withShared(sharedLayout) { app.wakt.ui.journey.JourneyScreen(tab = journeyTab, onTab = { journeyTab = it }) }
@@ -215,7 +222,7 @@ fun WaktNavigation(
                 withShared(sharedLayout) { DhikrScreen(link = pendingLink?.takeIf { it.surah == null }, onLinkOpened = { pendingLink = null }) }
             }
             composable<HadithRoute> { entry ->
-                app.wakt.ui.hadith.HadithScreen(open = entry.toRoute<HadithRoute>().open, onBack = { nav.popBackStack() })
+                app.wakt.ui.hadith.HadithScreen(open = entry.toRoute<HadithRoute>().open, onBack = { nav.popBackStack() }, onAll = { nav.popBackStack(); openHadiths() })
             }
             composable<SettingsRoute> {
                 SettingsScreen(onBack = { nav.popBackStack() }, onReplayTour = { nav.popBackStack(); tour.start() })
@@ -304,14 +311,17 @@ fun WaktNavigation(
         }
 
         // Soft fade under the status bar: content dissolves instead of being cut by a hard band.
+        // Today's sky runs all the way up, so it does without.
         val scrim = MaterialTheme.colorScheme.background
+        AnimatedVisibility(visible = !skyOnTop.value, modifier = Modifier.align(Alignment.TopCenter), enter = fadeIn(WaktMotion.fade()), exit = fadeOut(WaktMotion.fade())) {
         Box(
-            Modifier.align(Alignment.TopCenter).fillMaxWidth()
+            Modifier.fillMaxWidth()
                 .windowInsetsTopHeight(WindowInsets.statusBars.add(WindowInsets(top = 24.dp)))
                 .background(androidx.compose.ui.graphics.Brush.verticalGradient(
                     0f to scrim.copy(alpha = 0.96f), 0.55f to scrim.copy(alpha = 0.85f), 1f to scrim.copy(alpha = 0f),
                 )),
         )
+        }
 
         app.wakt.ui.tour.TourOverlay(tour, onFinish = onTourSeen)
         // A new version waits until the tour is over.
@@ -371,6 +381,22 @@ private fun ToolbarItem(label: String, icon: ImageVector, selected: Boolean, mod
 
 /** True while a reading screen (Quran reader, a dua category) wants the bottom chrome hidden. */
 val LocalImmersiveMode = androidx.compose.runtime.staticCompositionLocalOf { mutableStateOf(false) }
+
+/** True while Today's sky is under the status bar, whatever the theme. */
+val LocalSkyOnTop = androidx.compose.runtime.staticCompositionLocalOf { mutableStateOf(false) }
+
+/** Light status bar icons over the sky; everywhere else they follow the theme. */
+@Composable
+private fun StatusBarIcons(light: Boolean) {
+    val view = androidx.compose.ui.platform.LocalView.current
+    val window = androidx.activity.compose.LocalActivity.current?.window ?: return
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    androidx.compose.runtime.LaunchedEffect(light, dark) {
+        // The activity sets the bars' style when the theme changes; this comes after it.
+        kotlinx.coroutines.yield()
+        androidx.core.view.WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !dark && !light
+    }
+}
 
 /** Hides the floating toolbar while [active] and this composable is on screen. */
 @Composable

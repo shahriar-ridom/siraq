@@ -25,7 +25,8 @@ data class UserPreferences(
     val asrMadhab: AsrMadhab = AsrMadhab.HANAFI,
     val nudgeMinutesBeforeEnd: Int = 20,
     val dynamicColor: Boolean = false, // brand palette by default; wallpaper colors are opt-in
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    /** Follows the sun until another look is picked. */
+    val themeMode: ThemeMode = ThemeMode.SUN,
     /** Non-null while Excused / Travel mode is on: streaks are frozen from this date. */
     val excusedSince: LocalDate? = null,
     /** Null until the user grants location or picks a city; no reminders are scheduled without it. */
@@ -68,8 +69,11 @@ data class UserPreferences(
     val bedtime: java.time.LocalTime get() = java.time.LocalTime.of(bedtimeMinutes / 60 % 24, bedtimeMinutes % 60)
 }
 
-/** Light or dark appearance; SYSTEM follows the phone's dark theme setting. */
-enum class ThemeMode { SYSTEM, LIGHT, DARK }
+/**
+ * Light or dark appearance. SUN is light from sunrise to Maghrib and dark from Maghrib to sunrise;
+ * SYSTEM follows the phone's dark theme setting.
+ */
+enum class ThemeMode { SUN, SYSTEM, LIGHT, DARK }
 
 @Singleton
 class UserPreferencesRepository @Inject constructor(

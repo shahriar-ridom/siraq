@@ -128,31 +128,32 @@ fun Modifier.girihLattice(color: Color, cell: Dp = 34.dp, strokeWidth: Dp = 1.dp
  */
 @Composable
 fun MoonPhase(day: Int, color: Color, modifier: Modifier = Modifier, size: Dp = 16.dp) {
+    val description = stringResource(R.string.cd_moon, day)
+    Canvas(modifier.size(size).semantics { contentDescription = description }) { drawMoon(center, this.size.minDimension / 2, day, color) }
+}
+
+/** The moon of Hijri [day] with radius [r] at [c]; see [MoonPhase]. */
+fun DrawScope.drawMoon(c: Offset, r: Float, day: Int, color: Color) {
     // 0 new → 0.5 full → 1 new. Clamped so the first and last nights still read as a crescent.
     val phase = ((day - 0.5f) / 29.53f).coerceIn(0.09f, 0.91f)
-    val description = stringResource(R.string.cd_moon, day)
-    Canvas(modifier.size(size).semantics { contentDescription = description }) {
-        val r = this.size.minDimension / 2
-        val c = center
-        drawCircle(color.copy(alpha = 0.22f), r, c)
-        val waxing = phase < 0.5f
-        val k = cos(phase * 2 * PI).toFloat() // 1 at new moon, -1 at full
-        val rect = androidx.compose.ui.geometry.Rect(c, r)
-        // Lit half: right while waxing, left while waning (as seen from the northern hemisphere).
-        val half = Path().apply {
-            moveTo(c.x, c.y - r)
-            arcTo(rect, -90f, if (waxing) 180f else -180f, false)
-            close()
-        }
-        val terminator = Path().apply {
-            addOval(androidx.compose.ui.geometry.Rect(c.x - r * kotlin.math.abs(k), c.y - r, c.x + r * kotlin.math.abs(k), c.y + r))
-        }
-        // Crescent: carve the terminator out of the half. Gibbous: add it to the half.
-        val lit = Path().apply {
-            op(half, terminator, if (k > 0) androidx.compose.ui.graphics.PathOperation.Difference else androidx.compose.ui.graphics.PathOperation.Union)
-        }
-        drawPath(lit, color)
+    drawCircle(color.copy(alpha = 0.22f), r, c)
+    val waxing = phase < 0.5f
+    val k = cos(phase * 2 * PI).toFloat() // 1 at new moon, -1 at full
+    val rect = androidx.compose.ui.geometry.Rect(c, r)
+    // Lit half: right while waxing, left while waning (as seen from the northern hemisphere).
+    val half = Path().apply {
+        moveTo(c.x, c.y - r)
+        arcTo(rect, -90f, if (waxing) 180f else -180f, false)
+        close()
     }
+    val terminator = Path().apply {
+        addOval(androidx.compose.ui.geometry.Rect(c.x - r * kotlin.math.abs(k), c.y - r, c.x + r * kotlin.math.abs(k), c.y + r))
+    }
+    // Crescent: carve the terminator out of the half. Gibbous: add it to the half.
+    val lit = Path().apply {
+        op(half, terminator, if (k > 0) androidx.compose.ui.graphics.PathOperation.Difference else androidx.compose.ui.graphics.PathOperation.Union)
+    }
+    drawPath(lit, color)
 }
 
 /**

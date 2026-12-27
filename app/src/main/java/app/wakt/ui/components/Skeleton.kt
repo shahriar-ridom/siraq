@@ -28,7 +28,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import app.wakt.R
-import app.wakt.core.designsystem.theme.HeroCardShape
 
 /**
  * A placeholder shape that breathes between two surface tones while content loads. It keeps
@@ -44,18 +43,6 @@ fun SkeletonBlock(modifier: Modifier = Modifier, shape: Shape = MaterialTheme.sh
         label = "skeletonPulse",
     )
     Box(modifier.background(lerp(scheme.surfaceContainerHigh, scheme.surfaceContainerHighest, pulse), shape))
-}
-
-/** Today's hero card and prayer pills, before the first prayer times are computed. */
-@Composable
-fun HeroSkeleton(modifier: Modifier = Modifier) {
-    val loading = stringResource(R.string.loading)
-    Column(modifier.clearAndSetSemantics { contentDescription = loading }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        SkeletonBlock(Modifier.fillMaxWidth().height(300.dp), HeroCardShape)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            repeat(5) { SkeletonBlock(Modifier.weight(1f).height(80.dp), MaterialTheme.shapes.large) }
-        }
-    }
 }
 
 /** One surah row: number badge, two lines of text, the Arabic name. */

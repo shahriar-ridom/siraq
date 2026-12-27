@@ -11,8 +11,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.AutoStories
-import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -25,7 +24,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -34,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.wakt.R
 import app.wakt.core.designsystem.motion.bouncy
+import app.wakt.core.designsystem.theme.Space
 import app.wakt.core.designsystem.theme.WaktTheme
 import app.wakt.data.hadith.Hadith
 import app.wakt.domain.hadith.HadithReason
@@ -50,7 +49,6 @@ fun HadithCard(deck: HadithDeck, onOpen: (Int) -> Unit, modifier: Modifier = Mod
     val scheme = MaterialTheme.colorScheme
     val pager = rememberPagerState { deck.cards.size }
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
     val source = hadithSource(deck.version)
     // A new day starts from its first hadith.
     LaunchedEffect(deck.date) { pager.scrollToPage(0) }
@@ -61,16 +59,15 @@ fun HadithCard(deck: HadithDeck, onOpen: (Int) -> Unit, modifier: Modifier = Mod
         border = rimBorder(),
         elevation = sheetElevation(),
         shape = MaterialTheme.shapes.extraLarge,
-        colors = CardDefaults.cardColors(containerColor = scheme.surfaceContainer),
+        colors = CardDefaults.cardColors(containerColor = scheme.surfaceContainerLow),
     ) {
-        Column(Modifier.padding(top = 20.dp, bottom = 8.dp)) {
-            Row(Modifier.padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Icon(Icons.Rounded.AutoStories, null, tint = WaktTheme.colors.gold)
+        Column(Modifier.padding(top = Space.m, bottom = Space.s)) {
+            Row(Modifier.padding(start = 20.dp, end = Space.s), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.hadith_card_title), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(reasonLabel(deck.cards[page].reason)), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                 }
-                TextButton(modifier = Modifier.bouncy(), onClick = { onOpen(0) }) { Text(stringResource(R.string.hadith_all)) }
+                IconButton(modifier = Modifier.bouncy(), onClick = { onOpen(0) }) { Icon(Icons.Rounded.Search, stringResource(R.string.hadith_search), tint = scheme.onSurfaceVariant) }
             }
             HorizontalPager(
                 state = pager,
@@ -78,9 +75,10 @@ fun HadithCard(deck: HadithDeck, onOpen: (Int) -> Unit, modifier: Modifier = Mod
                 key = { deck.cards[it].hadith.id },
                 modifier = Modifier.animateContentSize(),
             ) { i ->
-                HadithBody(deck.cards[i].hadith, source, Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
+                HadithBody(deck.cards[i].hadith, source, Modifier.padding(horizontal = 20.dp, vertical = Space.s))
             }
-            Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Sharing sits with the explanation, one tap further in.
+            Row(Modifier.padding(horizontal = Space.s), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(modifier = Modifier.bouncy(), enabled = page > 0, onClick = { scope.launch { pager.animateScrollToPage(page - 1) } }) {
                     Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.hadith_previous))
                 }
@@ -92,9 +90,6 @@ fun HadithCard(deck: HadithDeck, onOpen: (Int) -> Unit, modifier: Modifier = Mod
                 )
                 IconButton(modifier = Modifier.bouncy(), enabled = page < deck.cards.lastIndex, onClick = { scope.launch { pager.animateScrollToPage(page + 1) } }) {
                     Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.hadith_next))
-                }
-                IconButton(modifier = Modifier.bouncy(), onClick = { shareHadith(context, deck.cards[page].hadith, source) }) {
-                    Icon(Icons.Rounded.Share, stringResource(R.string.dua_share), tint = scheme.onSurfaceVariant)
                 }
                 androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
                 TextButton(modifier = Modifier.bouncy(), onClick = { onOpen(deck.cards[page].hadith.id) }) { Text(stringResource(R.string.hadith_explanation)) }

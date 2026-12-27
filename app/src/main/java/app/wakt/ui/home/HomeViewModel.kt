@@ -15,7 +15,6 @@ import app.wakt.domain.prayer.PrayerTimeEngine
 import app.wakt.domain.prayer.WaktWindow
 import app.wakt.reminders.PrayerCheckIn
 import app.wakt.reminders.WaktNotifier
-import app.wakt.ui.components.HeatmapGrid
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -42,6 +41,8 @@ data class HomeState(
     /** May be yesterday's Isha after midnight. */
     val active: WaktWindow? = null,
     val next: WaktWindow? = null,
+    /** The sun's or the moon's crossing under way, for the dial. */
+    val arc: app.wakt.domain.sky.SkyArc? = null,
     val logs: Map<LocalDate, DailyLogEntity> = emptyMap(),
     val stats: UserStatsEntity? = null,
     val locationLabel: String? = null,
@@ -51,7 +52,6 @@ data class HomeState(
     val hijriOffset: Int = 0,
 ) {
     fun status(window: WaktWindow): PrayerStatus = logs[window.date]?.fard?.get(window.prayer) ?: PrayerStatus.NONE
-    val levels: Map<LocalDate, Int> get() = logs.mapValues { it.value.contributionLevel }
     val rank: Rank get() = RankEngine.rankFor(stats?.lifetimeXp ?: 0)
 }
 
@@ -166,7 +166,8 @@ class HomeViewModel @Inject constructor(
     fun tahajjudDone() = viewModelScope.launch { night.value.night?.let { nightWatch.logTahajjud(it) } }
 
     private val today = now.map { LocalDate.now(clock) }.distinctUntilChanged()
-    private val logs = today.flatMapLatest { repository.observeHeatmap(HeatmapGrid(it).start.minusDays(1), it) }
+    // Today and yesterday are enough here: before Fajr the list still shows yesterday's Isha.
+    private val logs = today.flatMapLatest { repository.observeHeatmap(it.minusDays(1), it) }
         .map { list -> list.associateBy { it.date } }
     private val permissions = MutableStateFlow(notifier.canPost())
 
@@ -179,6 +180,7 @@ class HomeViewModel @Inject constructor(
             windows = around.filter { it.date == PrayerTimeEngine.salahDay(around, date, instant) },
             active = PrayerTimeEngine.activeWindow(around, instant),
             next = around.firstOrNull { it.start.isAfter(instant) },
+            arc = app.wakt.domain.sky.Sky.arc(around, instant),
             logs = logs,
             stats = stats,
             locationLabel = prefs.locationLabel,
@@ -189,9 +191,6 @@ class HomeViewModel @Inject constructor(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
 
-    private val _details = MutableStateFlow<DayDetails?>(null)
-    val details: StateFlow<DayDetails?> = _details
-
     fun onResume() { permissions.value = notifier.canPost() }
 
     fun checkIn(window: WaktWindow, status: PrayerStatus) = viewModelScope.launch {
@@ -199,12 +198,6 @@ class HomeViewModel @Inject constructor(
     }
 
     fun useDeviceLocation() = viewModelScope.launch { location.refreshFromDevice() }
-
-    fun openDay(date: LocalDate) = viewModelScope.launch {
-        _details.value = DayDetails(date, repository.getDay(date), repository.getDeeds(date))
-    }
-
-    fun closeDay() { _details.value = null }
 
     fun isStarted(window: WaktWindow): Boolean = !Instant.now(clock).isBefore(window.start)
 }

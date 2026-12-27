@@ -337,7 +337,17 @@ private fun PreferencesStep(state: OnboardingState, vm: OnboardingViewModel, onN
         }
 
         Section(R.string.theme_label) {
-            Segmented(ThemeMode.entries, prefs.themeMode, { stringResource(themeLabel(it)) }, vm::setTheme)
+            ThemeMode.entries.forEach { m ->
+                Row(
+                    Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
+                        .selectable(selected = prefs.themeMode == m, role = Role.RadioButton) { vm.setTheme(m) }
+                        .heightIn(min = 48.dp).padding(horizontal = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = prefs.themeMode == m, onClick = null)
+                    Text(stringResource(themeLabel(m)), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 12.dp))
+                }
+            }
         }
 
         SwitchCard(R.string.night_watch_switch, R.string.night_watch_body, prefs.nightWatchEnabled, vm::setNightWatch)

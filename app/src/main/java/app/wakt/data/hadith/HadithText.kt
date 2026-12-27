@@ -1,6 +1,5 @@
 package app.wakt.data.hadith
 
-import app.wakt.data.dhikr.DuaRepository
 import app.wakt.domain.hadith.HadithRef
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -24,11 +23,12 @@ data class Hadith(
 )
 
 /** One line of the hadith list. */
-data class HadithEntry(val ref: HadithRef, val title: String) {
-    val searchable: String by lazy { DuaRepository.normalize(title) }
-}
+data class HadithEntry(val ref: HadithRef, val title: String)
 
-@Serializable data class HadithTopicName(val id: Int, val en: String, val bn: String)
+/** A HadeethEnc category. [bn] is empty where the publisher has no Bangla name yet. */
+@Serializable data class HadithTopicName(val id: Int, val parent: Int? = null, val en: String, val bn: String) {
+    fun name(language: String): String = if (language == "bn" && bn.isNotEmpty()) bn else en
+}
 
 /** The file a language's hadiths came from. [info] is the publisher's own version note, kept whole. */
 @Serializable data class HadithEdition(val version: String, val source: String, val info: String, val updated: String? = null)
@@ -58,6 +58,17 @@ class HadithText(private val root: String = "hadith", private val open: (String)
         return Hadith(id, entry.title, ar.text, t.text, t.grade, t.takhrij, t.explanation, t.benefits, "https://hadeethenc.com/$lang/browse/hadith/$id")
     }
 
+    /** Everything the search looks in, read once for the whole language. */
+    fun searchDocs(language: String): List<app.wakt.domain.hadith.SearchDoc> {
+        val lang = folder(language)
+        val texts = HashMap<String, SearchDto>()
+        for (k in 0 until SHARDS) texts += read<Map<String, SearchDto>>("$lang/$k.json")
+        return entries(language).map { e ->
+            val t = texts.getValue(e.ref.id.toString())
+            app.wakt.domain.hadith.SearchDoc(e.ref.id, e.title, t.text, t.benefits, e.ref.topics)
+        }
+    }
+
     companion object {
         /** Matches tools/content/build.py. */
         const val SHARDS = 64
@@ -67,4 +78,6 @@ class HadithText(private val root: String = "hadith", private val open: (String)
 
 @Serializable private data class EntryDto(val id: Int, val title: String, val topics: List<Int>, val graded: Boolean, val length: Int)
 @Serializable private data class TextDto(val text: String, val grade: String, val takhrij: String, val explanation: String = "", val benefits: String = "")
+/** Only the parts the search needs; the rest of the file is skipped over. */
+@Serializable private data class SearchDto(val text: String, val benefits: String = "")
 @Serializable private data class ArabicDto(val text: String)
