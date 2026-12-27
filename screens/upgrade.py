@@ -23,9 +23,11 @@ def keys(b):
 def ver(): return re.findall(r'versionCode=\d+|versionName=\S+|firstInstallTime=.*|signatures=.*',sh('dumpsys','package',P))[:4]
 old,new=sys.argv[1:3]
 setup(); clock('122110002026.00'); setup()
+net=sh('ping','-c','1','-W','3','8.8.8.8'); print('NETWORK','off' if '1 received' not in net else 'ON')
+if '1 received' in net: sys.exit('the phone has a network; stopping')
 print(sp.run(['adb','install','-g',old],capture_output=True,text=True)); print(ver())
 sh('am','start','-n',P+'/app.wakt.MainActivity'); time.sleep(12)
-prefs(**{**BASE,'theme_mode':'DARK','display_name':'Test Person','calculation_method':'KARACHI','hijri_offset_days':1,'bedtime_minutes':1380})
+prefs(**{**BASE,'theme_mode':'DARK','display_name':'Test Person','calc_method':'KARACHI','hijri_offset_days':1,'bedtime_minutes':1380})
 for d in (22,23,24,25,26,27):
     for t in ('0600','1300','1600','1735','2000'):
         clock(f'12{d}{t}2026.00'); sh('am','start','-n',P+'/app.wakt.MainActivity'); time.sleep(6)

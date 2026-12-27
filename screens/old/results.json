@@ -1,1 +1,0 @@
-[["signed in", "SIGNED IN", 0], ["closed and reopened", "SIGNED IN", 0], ["2 hours later with no internet", "SIGNED OUT", 0], ["internet back", "SIGNED IN", 0], ["opened on a shaky connection", "SIGNED OUT", 1], ["and opened again after that", "?", 1], ["signed in", "SIGNED IN", 0], ["server too busy for a while", "SIGNED OUT", 1]]
