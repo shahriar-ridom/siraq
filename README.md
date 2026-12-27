@@ -70,7 +70,7 @@ Siraq is a native Android app built with Kotlin and Jetpack Compose (Material 3 
 **Hadith**
 - A card on Today with a few hadiths each day, picked by the date (Friday, Ramadan, fasting days…) and by what you logged this week. Swipe or use the arrows for another. The choice is made on the phone.
 - A hadith section with search, topics, grades and explanations, and an optional daily notification.
-- These appear once HadeethEnc's files are added; see [content/README.md](content/README.md).
+- How the texts are kept and updated: [content/README.md](content/README.md).
 
 **Dhikr**
 - A tasbih counter with haptic feedback, the adhkar after salah and before sleep, and a library of duas.
@@ -343,6 +343,6 @@ The licence covers Siraq's code. It does not cover the Quran, hadith and dua tex
 - Bangla translation of the Quran: Rowwad Translation Center. Source: [QuranEnc.com](https://quranenc.com)
 - English translation of the Quran: Noor International Center. Source: [QuranEnc.com](https://quranenc.com)
 - Arabic text: [Tanzil Project](https://tanzil.net), from [Al Quran Cloud](https://alquran.cloud), which also serves the recitation
-- Hadiths, once added: [HadeethEnc.com](https://hadeethenc.com)
+- Hadiths, in Bangla and English: [HadeethEnc.com](https://hadeethenc.com)
 
 Versions are in `content/manifest.json` and in the app under Settings → Sources.
