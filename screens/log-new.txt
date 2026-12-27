@@ -11,7 +11,7 @@ RESULT new | signed in | SIGNED IN | new guest accounts: 0
 Performing Streamed Install
 Success
 shot updated-over-the-old-app
-RESULT new | updated over the old app | SIGNED IN | new guest accounts: 0
+RESULT new | updated over the old app | ? | new guest accounts: 0
 tap ('Settings',) True
 shot closed-and-reopened
 RESULT new | closed and reopened | SIGNED IN | new guest accounts: 0
@@ -20,6 +20,12 @@ shot 2-hours-later-with-no-internet
 RESULT new | 2 hours later with no internet | SIGNED IN | new guest accounts: 0
 shot internet-back
 RESULT new | internet back | SIGNED IN | new guest accounts: 0
+tap ('Settings',) True
+shot opened-on-a-shaky-connection
+RESULT new | opened on a shaky connection | SIGNED IN | new guest accounts: 0
+tap ('Settings',) True
+shot and-opened-again-after-that
+RESULT new | and opened again after that | SIGNED IN | new guest accounts: 0
 shot synced-in-the-background-2-hours-later
 RESULT new | synced in the background 2 hours later | SIGNED IN | new guest accounts: 0
 shot 2-days-later
