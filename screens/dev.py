@@ -41,9 +41,10 @@ def back(): sh('input','keyevent','4'); time.sleep(2)
 def lang(l): sh('cmd','locale','set-app-locales',P,'--locales',l); time.sleep(3)
 def clock(s): sh('date',s); time.sleep(1); print(sh('date').strip())
 def start(wait=7): sh('am','force-stop',P); sh('am','start','-n',P+'/app.wakt.MainActivity'); time.sleep(wait)
-def setup():
+def setup(net=False):
     sp.run(['adb','root'],capture_output=True); time.sleep(5)
-    sh('svc','wifi','disable'); sh('svc','data','disable'); sh('settings','put','global','auto_time','0'); sh('settings','put','global','auto_time_zone','0')
+    if not net: sh('svc','wifi','disable'); sh('svc','data','disable')
+    sh('settings','put','global','auto_time','0'); sh('settings','put','global','auto_time_zone','0')
     sh('cmd','alarm','set-timezone','Asia/Dhaka'); sh('setprop','persist.sys.timezone','Asia/Dhaka')
     sh('settings','put','global','sysui_demo_allowed','1')
     sh('pm','grant',P,'android.permission.POST_NOTIFICATIONS'); sh('pm','grant',P,'android.permission.ACCESS_COARSE_LOCATION')
