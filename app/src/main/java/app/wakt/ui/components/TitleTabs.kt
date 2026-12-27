@@ -13,7 +13,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
@@ -29,7 +28,6 @@ import app.wakt.core.designsystem.motion.WaktMotion
 fun TitleTabs(labels: List<Int>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup().padding(horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
         labels.forEachIndexed { i, label ->
             val scheme = MaterialTheme.colorScheme
@@ -37,7 +35,7 @@ fun TitleTabs(labels: List<Int>, selected: Int, onSelect: (Int) -> Unit, modifie
             Text(
                 stringResource(label), color = ink, maxLines = 1,
                 style = if (i == selected) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleLarge,
-                modifier = Modifier.clip(MaterialTheme.shapes.medium)
+                modifier = Modifier.alignByBaseline().clip(MaterialTheme.shapes.medium)
                     .selectable(selected = i == selected, role = Role.Tab) { onSelect(i) }
                     .heightIn(min = 48.dp).padding(horizontal = 8.dp, vertical = 8.dp),
             )

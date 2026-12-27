@@ -90,6 +90,9 @@ class HadithViewModel @Inject constructor(private val repository: HadithReposito
         }
     }
 
+    /** Builds the search while the person is still choosing a word, so the first answer is quick. */
+    fun warmUp() { viewModelScope.launch { repository.search(language) } }
+
     fun ask(query: String) { _state.update { it.copy(query = query, topic = null) }; look() }
 
     /** Shows everything the publisher files under [topic]. */
