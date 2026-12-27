@@ -124,7 +124,7 @@ private val SHEET_EDGE = 28.dp
 private fun Header(state: HomeState, onOpenSettings: () -> Unit, onOpenRanks: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(start = Space.xl, end = Space.s), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
         Column(Modifier.weight(1f)) {
-            Text(L10n.date(stringResource(R.string.date_header_pattern), state.today), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(L10n.date(stringResource(R.string.date_header_pattern), state.today), style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(
                 listOfNotNull(state.locationLabel, L10n.hijriDate(state.today, state.hijriOffset)).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.8f), maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -158,7 +158,6 @@ private fun Header(state: HomeState, onOpenSettings: () -> Unit, onOpenRanks: ()
 /** The middle of the dial: whose time it is and how long is left, or what comes next. */
 @Composable
 private fun DialText(state: HomeState, clock: State<Instant>, onAllowLocation: () -> Unit) {
-    val soft = Color.White.copy(alpha = 0.85f)
     if (state.needsLocation) {
         Text(stringResource(R.string.home_setup_location_title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         Button(
@@ -177,11 +176,11 @@ private fun DialText(state: HomeState, clock: State<Instant>, onAllowLocation: (
             style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
         Countdown { Duration.between(clock.value, now.end).hms() }
-        Text(stringResource(R.string.hero_left_until, now.end.localTime()), style = MaterialTheme.typography.bodySmall, color = soft, maxLines = 1)
+        Text(stringResource(R.string.hero_left_until, now.end.localTime()), style = MaterialTheme.typography.bodySmall, maxLines = 1)
     } else if (next != null) {
         Text(stringResource(R.string.hero_begins_in, next.displayName), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Countdown { Duration.between(clock.value, next.start).hms() }
-        Text(stringResource(R.string.at_time, next.start.localTime()), style = MaterialTheme.typography.bodySmall, color = soft, maxLines = 1)
+        Text(stringResource(R.string.at_time, next.start.localTime()), style = MaterialTheme.typography.bodySmall, maxLines = 1)
     }
 }
 
