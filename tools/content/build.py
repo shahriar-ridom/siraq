@@ -136,7 +136,7 @@ def hadith_sources() -> dict[str, object]:
     for c in topics["categories"]:
         for h in c["hadiths"]:
             by_hadith[h].append(c["id"])
-    out: dict[str, object] = {"hadith/topics.json": [{"id": c["id"], "parent": c.get("parent"), "en": c["en"], "bn": c["bn"]} for c in topics["categories"]]}
+    out: dict[str, object] = {"hadith/topics.json": [{"id": c["id"], "parent": c["parent"], "en": c["en"], "bn": c["bn"]} for c in topics["categories"]]}
     editions = {}
     arabic: dict[int, dict[str, str]] = {}
     for lang, (version, path) in found.items():

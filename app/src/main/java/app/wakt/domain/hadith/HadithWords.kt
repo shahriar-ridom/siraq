@@ -34,7 +34,7 @@ object HadithWords {
         backbiting backbite gheebah ghibah gossip slander গীবত গিবত পরনিন্দা চোগলখোরী
         envy jealousy envious hasad হিংসা হাসাদ ঈর্ষা
         pride arrogance arrogant proud kibr অহংকার অহঙ্কার অহমিকা
-        kindness kind gentleness gentle দয়া কোমলতা নম্রতা সদাচরণ
+        kindness gentleness gentle দয়া কোমলতা নম্রতা সদাচরণ
         mercy merciful compassion রহমত দয়া
         manners character morals akhlaq adab চরিত্র আখলাক শিষ্টাচার আদব
         modesty shyness haya লজ্জা হায়া লজ্জাশীলতা

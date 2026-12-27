@@ -24,7 +24,7 @@ class HadithSearch(private val docs: List<SearchDoc>, topics: List<SearchTopic>)
     /** Word → where it stands: the document's index and the fields holding it, packed together. */
     private val postings = HashMap<String, MutableList<Int>>()
     private val vocabulary: Array<String>
-    private val topicWords: List<Pair<SearchTopic, Set<String>>> = topics.filter { it.size > 0 }.map { t -> t to t.names.flatMap(::words).toSet() }
+    private val topicWords: List<Pair<SearchTopic, Set<String>>> = topics.filter { it.size > 0 }.map { t -> t to t.names.flatMap(::words).toSet() - VAGUE }
     /** Documents by index of each topic. */
     private val topicDocs = HashMap<Int, MutableList<Int>>()
 
@@ -113,7 +113,7 @@ class HadithSearch(private val docs: List<SearchDoc>, topics: List<SearchTopic>)
         private const val FIELD_BITS = 3
         private const val FIELD_MASK = 7
         /** Results scoring under this share of the best one are only passing mentions. */
-        private const val CUT = 0.18f
+        private const val CUT = 0.25f
         private const val MAX_TOPICS = 4
 
         /** 1 for the same word, a little less for another form of it, 0 for anything else. */
@@ -124,18 +124,20 @@ class HadithSearch(private val docs: List<SearchDoc>, topics: List<SearchTopic>)
             var same = 0
             while (same < short && wanted[same] == word[same]) same++
             val long = maxOf(wanted.length, word.length)
+            // Dropping letters is riskier than adding them: "hasad" isn't "has", nor "backbite" "back".
+            if (same == word.length) return if (short >= 4 && long - short <= 3) 0.9f else 0f
             return when {
                 // One is the other plus an ending: fast, fasting; রোজা, রোজার.
                 same == short && long - short <= (if (short <= 3) 2 else 4) -> 0.9f
                 // The endings differ: patience, patient; marriage, married.
-                same >= 5 && long - same <= 4 && short - same <= 3 -> 0.7f
+                same >= 5 && same * 3 >= long * 2 && short - same <= 3 -> 0.7f
                 else -> 0f
             }
         }
 
         /** How close a misspelling comes: one slip in a short word, two in a long one. */
         internal fun misspelt(typed: String, word: String): Float {
-            val allowed = when { typed.length >= 7 -> 2; typed.length >= 4 -> 1; else -> 0 }
+            val allowed = when { typed.length >= 8 -> 2; typed.length >= 4 -> 1; else -> 0 }
             if (allowed == 0 || kotlin.math.abs(typed.length - word.length) > allowed) return 0f
             val slips = distance(typed, word, allowed)
             return if (slips > allowed) 0f else 0.8f - 0.2f * slips
@@ -189,8 +191,12 @@ class HadithSearch(private val docs: List<SearchDoc>, topics: List<SearchTopic>)
                 in '\u0980'..'\u09FF', in 'ء'..'ي' -> out.append(c)
                 else -> if (Character.getType(c) != Character.NON_SPACING_MARK.toInt() && (out.isEmpty() || out.last() != ' ')) out.append(' ')
             }
-            return out.toString().trim()
+            // Long vowels and doubled endings: Ramadaan, Qiyaam, ধৈর্য্য.
+            return out.toString().replace("aa", "a").replace("্জ্জ", "্জ").trim()
         }
+
+        /** Means charity in a sentence, but only "giving" in a topic's name (giving preference). */
+        private val VAGUE = setOf("দান")
 
         private val STOP: Set<String> = words(
             "a an the of on in to and or for with about by is are be do does how what when who his her my your our their from at as it that this i you we " +

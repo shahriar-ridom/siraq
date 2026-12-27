@@ -151,4 +151,8 @@ if __name__ == "__main__":
         sys.exit(check())
     if "--topics" not in sys.argv:
         fetch()
-    topics()
+    # Reading the whole tree takes some nine hundred requests, so a build only does it once a month.
+    tree = CONTENT / "hadeethenc/categories.json"
+    read = json.loads(tree.read_text())["read"] if tree.exists() else "1970-01-01"
+    if "--topics" in sys.argv or time.time() - time.mktime(time.strptime(read, "%Y-%m-%d")) > 30 * 86400:
+        topics()
