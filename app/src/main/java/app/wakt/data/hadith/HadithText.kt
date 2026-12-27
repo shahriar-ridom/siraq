@@ -1,6 +1,7 @@
 package app.wakt.data.hadith
 
 import app.wakt.domain.hadith.HadithRef
+import app.wakt.domain.hadith.SearchDoc
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.InputStream
@@ -59,13 +60,14 @@ class HadithText(private val root: String = "hadith", private val open: (String)
     }
 
     /** Everything the search looks in, read once for the whole language. */
-    fun searchDocs(language: String): List<app.wakt.domain.hadith.SearchDoc> {
+    fun searchDocs(language: String): List<SearchDoc> {
         val lang = folder(language)
+        val entries = entries(language)
         val texts = HashMap<String, SearchDto>()
-        for (k in 0 until SHARDS) texts += read<Map<String, SearchDto>>("$lang/$k.json")
-        return entries(language).map { e ->
+        entries.map { it.ref.id % SHARDS }.distinct().forEach { texts += read<Map<String, SearchDto>>("$lang/$it.json") }
+        return entries.map { e ->
             val t = texts.getValue(e.ref.id.toString())
-            app.wakt.domain.hadith.SearchDoc(e.ref.id, e.title, t.text, t.benefits, e.ref.topics)
+            SearchDoc(e.ref.id, e.title, t.text, t.benefits, e.ref.topics)
         }
     }
 
