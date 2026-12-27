@@ -127,7 +127,7 @@ fun HomeScreen(
         contentPadding = PaddingValues(bottom = insets.calculateBottomPadding() + 112.dp),
         verticalArrangement = Arrangement.spacedBy(Space.l),
     ) {
-        item(key = "sky") { SkyPanel(state, top, onOpenSettings, onOpenRanks, onAllowLocation = allow, onCheckIn = vm::checkIn, visible = { skyVisible }) }
+        item(key = "sky") { SkyPanel(state, top, onOpenSettings, onOpenRanks, onAllowLocation = allow, onCheckIn = vm::checkIn, visible = { skyVisible }, scrolled = { listState.firstVisibleItemScrollOffset }) }
 
         if (state.loaded && !state.needsLocation && state.needsNotifications) item(key = "notifications") { NotificationsRow(allow, side) }
 
