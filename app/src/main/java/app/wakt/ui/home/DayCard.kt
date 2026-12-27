@@ -1,18 +1,32 @@
 package app.wakt.ui.home
 
+import app.wakt.core.designsystem.theme.Space
+import androidx.compose.ui.semantics.heading
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.AnimatedVisibility
 import app.wakt.core.designsystem.motion.bouncy
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -32,7 +46,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -61,10 +74,9 @@ import app.wakt.ui.components.rimBorder
 import app.wakt.ui.components.sheetElevation
 
 /**
- * The day on Today: what makes it special (or the sunnah of the day when nothing does), deeds
- * to tick for Hasanah, what tonight calls for, and the next big day.
+ * The day on Today: what makes it special (or the sunnah of the day when nothing does) and deeds
+ * to tick for Hasanah. Its other occasions, tonight and the next big day wait behind one line.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DayCard(
     state: DayCardState,
@@ -83,6 +95,8 @@ fun DayCard(
     // The two Eids open by themselves; every other day is one row until it's tapped.
     var expanded by androidx.compose.runtime.saveable.rememberSaveable(plan.date) { androidx.compose.runtime.mutableStateOf(festive) }
 
+    var more by androidx.compose.runtime.saveable.rememberSaveable(plan.date) { androidx.compose.runtime.mutableStateOf(false) }
+
     Card(
         modifier = modifier,
         shape = HeroCardShape,
@@ -94,55 +108,35 @@ fun DayCard(
             Column {
                 state.preview?.let { Text("Preview: $it · ${plan.date} · ${plan.hijri.day}/${plan.hijri.month}", style = WaktTheme.numerals.tooltip, color = scheme.error, modifier = Modifier.padding(start = 20.dp, top = 12.dp)) }
                 Header(plan, accent, plan.deeds.count { it in state.done }, expanded, onToggleExpanded = { expanded = !expanded })
-                androidx.compose.animation.AnimatedVisibility(
+                AnimatedVisibility(
                     visible = expanded,
-                    enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.spring(stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow)) + androidx.compose.animation.fadeIn(),
-                    exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.spring(stiffness = androidx.compose.animation.core.Spring.StiffnessMedium)) + androidx.compose.animation.fadeOut(),
+                    enter = expandVertically(spring(stiffness = Spring.StiffnessMediumLow)) + fadeIn(),
+                    exit = shrinkVertically(spring(stiffness = Spring.StiffnessMedium)) + fadeOut(),
                 ) {
-                  Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(stringResource(main?.let(::occasionBody) ?: plan.tip?.let(::tipBody) ?: R.string.day_tip_label), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
-                        (main?.let(::occasionSource) ?: plan.tip?.let(::tipSource))?.let {
-                            Text(stringResource(it), style = MaterialTheme.typography.labelSmall, color = accent)
-                        }
-                    }
-
-                    val others = plan.others
-                    if (others.isNotEmpty()) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(stringResource(R.string.day_also), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
-                            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                others.forEach { o ->
-                                    Surface(shape = CircleShape, color = accent.copy(alpha = 0.12f)) {
-                                        Text(stringResource(occasionName(o)), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
-                                    }
-                                }
+                    Column(Modifier.padding(bottom = Space.s)) {
+                        Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(stringResource(main?.let(::occasionBody) ?: plan.tip?.let(::tipBody) ?: R.string.day_tip_label), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                            (main?.let(::occasionSource) ?: plan.tip?.let(::tipSource))?.let {
+                                Text(stringResource(it), style = MaterialTheme.typography.labelMedium, color = accent)
                             }
+                            if (state.excused) Text(stringResource(R.string.day_card_excused), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                         }
-                    }
-
-                    if (state.excused) Text(stringResource(R.string.day_card_excused), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
-
-                    Deeds(state, plan, accent, onToggle, onOpen)
-
-                    plan.tonight?.let { t -> Tonight(t.note, t.occasion, accent) }
-
-                    plan.comingUp?.let { c ->
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Icon(Icons.Rounded.Event, null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
-                            val whenText = if (c.inDays == 1) stringResource(R.string.day_tomorrow) else stringResource(R.string.day_in_days, c.inDays)
-                            Text(
-                                stringResource(R.string.day_coming, stringResource(occasionName(c.occasion)), whenText),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = scheme.onSurfaceVariant,
+                        Spacer(Modifier.height(Space.s))
+                        plan.deeds.forEach { deed ->
+                            // The card is already named after the day's sunnah, so its own row only asks whether it's done.
+                            DeedRow(
+                                label = stringResource(if (deed == plan.tip) R.string.day_did_it else dayDeedLabel(deed)), name = stringResource(dayDeedLabel(deed)),
+                                done = deed in state.done, xp = state.nextXp[deed] ?: 0, accent = accent,
+                                onToggle = { onToggle(deed) }, onOpen = deed.link?.let { l -> { onOpen(FridayLink.of(l)) } },
                             )
                         }
+                        if (plan.others.isNotEmpty() || plan.tonight != null || plan.comingUp != null) MoreRow(plan) { more = true }
                     }
-                  }
                 }
             }
         }
     }
+    if (more) DaySheet(plan, accent) { more = false }
 }
 
 /** The whole row opens the card. Closed, it says what the day is and how many of its deeds are done. */
@@ -188,68 +182,98 @@ private fun Badge(plan: DayPlan, accent: Color) {
     }
 }
 
+/**
+ * One deed. The row ticks it (and logs its Hasanah); the arrow, when there is one, opens it. What
+ * it earns sits under the name, so long names and large text have the whole width to wrap in.
+ */
 @Composable
-private fun Deeds(state: DayCardState, plan: DayPlan, accent: Color, onToggle: (DayDeed) -> Unit, onOpen: (FridayLink) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(
-            stringResource(R.string.day_deeds_count, plan.deeds.count { it in state.done }, plan.deeds.size),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+private fun DeedRow(label: String, name: String, done: Boolean, xp: Int, accent: Color, onToggle: () -> Unit, onOpen: (() -> Unit)?) {
+    val scheme = MaterialTheme.colorScheme
+    val description = stringResource(if (done) R.string.cd_day_deed_done else R.string.cd_day_deed_open, name)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .toggleable(value = done, role = Role.Checkbox, onValueChange = { onToggle() })
+            .semantics { contentDescription = description }
+            .heightIn(min = 56.dp)
+            .padding(start = 20.dp, end = Space.s, top = Space.s, bottom = Space.s),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Icon(
+            if (done) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked, null,
+            tint = if (done) accent else scheme.outline, modifier = Modifier.size(26.dp),
         )
-        plan.deeds.forEach { deed ->
-            DeedRow(deed, done = deed in state.done, xp = state.nextXp[deed] ?: 0, accent = accent, onToggle = { onToggle(deed) }, onOpen = deed.link?.let { l -> { onOpen(FridayLink.of(l)) } })
+        Column(Modifier.weight(1f)) {
+            Text(label, style = MaterialTheme.typography.bodyLarge)
+            if (!done && xp > 0) Text(stringResource(R.string.xp_amount, xp), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+        }
+        if (onOpen != null) IconButton(modifier = Modifier.bouncy(), onClick = onOpen) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowForward, stringResource(R.string.day_open_deed, name), tint = scheme.primary)
         }
     }
 }
 
-/** The whole row ticks the deed (and logs its Hasanah); the arrow, when there is one, opens it. */
+/** One quiet line for everything else the day holds; tapping it tells the rest. */
 @Composable
-private fun DeedRow(deed: DayDeed, done: Boolean, xp: Int, accent: Color, onToggle: () -> Unit, onOpen: (() -> Unit)?) {
+private fun MoreRow(plan: DayPlan, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val label = stringResource(dayDeedLabel(deed))
-    val bg by animateColorAsState(if (done) accent.copy(alpha = 0.16f) else scheme.surfaceContainerHigh, label = "deed-bg")
-    val state = stringResource(if (done) R.string.cd_day_deed_done else R.string.cd_day_deed_open, label)
-    Surface(shape = MaterialTheme.shapes.large, color = bg) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .toggleable(value = done, role = Role.Checkbox, onValueChange = { onToggle() })
-                .semantics { contentDescription = state }
-                .padding(start = 12.dp, end = if (onOpen != null) 0.dp else 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Icon(
-                if (done) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
-                null,
-                tint = if (done) accent else scheme.onSurfaceVariant,
-                modifier = Modifier.size(22.dp),
-            )
-            Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            if (!done && xp > 0) Text(stringResource(R.string.plus_n, xp), style = WaktTheme.numerals.xpDelta, color = WaktTheme.colors.gold)
-            if (onOpen != null) IconButton(modifier = Modifier.bouncy(), onClick = onOpen) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowForward, stringResource(R.string.day_open), tint = scheme.onSurfaceVariant)
+    val tonight = plan.tonight
+    val coming = plan.comingUp
+    val text = when {
+        tonight != null -> tonightShort(tonight)
+        coming != null -> stringResource(R.string.day_coming, stringResource(occasionName(coming.occasion)), inDays(coming.inDays))
+        else -> stringResource(R.string.day_more)
+    }
+    HorizontalDivider(Modifier.padding(horizontal = 20.dp, vertical = Space.xs), color = scheme.outlineVariant.copy(alpha = 0.6f))
+    Row(
+        Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).heightIn(min = 52.dp).padding(start = 20.dp, end = 20.dp, top = Space.s, bottom = Space.s),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Icon(if (tonight != null) Icons.Rounded.NightsStay else Icons.Rounded.Event, null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(22.dp).padding(1.dp))
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = scheme.onSurfaceVariant)
+    }
+}
+
+/** Everything the day holds: its other occasions, what tonight calls for, and the next big day. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DaySheet(plan: DayPlan, accent: Color, onDismiss: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = scheme.surfaceContainerLow) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = Space.xl, end = Space.xl, bottom = Space.xxl), verticalArrangement = Arrangement.spacedBy(Space.l)) {
+            Text(stringResource(R.string.day_more), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            plan.others.forEach { o -> DaySection(stringResource(R.string.day_also), stringResource(occasionName(o)), stringResource(occasionBody(o)), stringResource(occasionSource(o)), accent) }
+            plan.tonight?.let { t ->
+                val occasion = t.occasion
+                val text = if (t.note == TonightNote.FAST_AHEAD && occasion != null) stringResource(R.string.tonight_fast_ahead, stringResource(occasionName(occasion))) else stringResource(tonightText(t.note))
+                DaySection(stringResource(R.string.day_tonight), null, text, stringResource(tonightSource(t.note)), accent)
             }
+            plan.comingUp?.let { c -> DaySection(stringResource(R.string.day_next), stringResource(occasionName(c.occasion)), inDays(c.inDays), null, accent) }
         }
     }
 }
 
 @Composable
-private fun Tonight(note: TonightNote, occasion: Occasion?, accent: Color) {
-    val scheme = MaterialTheme.colorScheme
-    Surface(shape = MaterialTheme.shapes.large, color = scheme.surfaceContainerHigh) {
-        Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Icon(Icons.Rounded.NightsStay, null, tint = accent, modifier = Modifier.size(20.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.day_tonight), style = MaterialTheme.typography.labelMedium, color = accent)
-                val text = if (note == TonightNote.FAST_AHEAD && occasion != null) stringResource(R.string.tonight_fast_ahead, stringResource(occasionName(occasion)))
-                else stringResource(tonightText(note))
-                Text(text, style = MaterialTheme.typography.bodyMedium)
-                Text(stringResource(tonightSource(note)), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
-            }
-        }
+private fun DaySection(label: String, title: String?, body: String, source: String?, accent: Color) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+        Text(label, style = MaterialTheme.typography.labelLarge, color = accent)
+        title?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
+        Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        source?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
+}
+
+@Composable
+private fun inDays(n: Int): String = if (n == 1) stringResource(R.string.day_tomorrow) else stringResource(R.string.day_in_days, n)
+
+@Composable
+private fun tonightShort(t: app.wakt.domain.day.Tonight): String = when (t.note) {
+    TonightNote.EID_FITR_EVE, TonightNote.EID_ADHA_EVE -> stringResource(R.string.tonight_short_eid, stringResource(occasionName(t.occasion ?: Occasion.EID_FITR)))
+    TonightNote.QADR_NIGHT -> stringResource(R.string.tonight_short_qadr)
+    TonightNote.RAMADAN_NIGHT -> stringResource(R.string.tonight_short_ramadan)
+    TonightNote.FAST_AHEAD -> stringResource(R.string.tonight_short_fast, stringResource(occasionName(t.occasion ?: Occasion.MONDAY)))
 }
 
 fun occasionName(o: Occasion): Int = when (o) {

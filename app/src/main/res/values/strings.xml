@@ -586,7 +586,6 @@
     <string name="day_tomorrow">tomorrow</string>
     <string name="day_in_days">in %1$d days</string>
     <string name="day_card_excused">Excused: dhikr, dua and charity still count.</string>
-    <string name="day_open">Open</string>
     <string name="cd_day_deed_done">%1$s, done</string>
     <string name="cd_day_deed_open">%1$s, not done yet</string>
     <string name="deed_day">Deed of the day</string>
@@ -799,9 +798,9 @@
     <string name="tour_replay">Take the tour</string>
     <string name="tour_replay_body">A one-minute walk through the app</string>
     <string name="tour_hero_title">The sun and your prayers</string>
-    <string name="tour_hero_body">The sun moves along this arc from sunrise to Maghrib, and the moon through the night. In the middle is the prayer whose time it is and how long is left.</string>
+    <string name="tour_hero_body">The sun moves along this arc from sunrise to Maghrib, and the moon through the night, in its own shape. In the middle is the prayer whose time it is. When you\'ve prayed, tap On time or Prayed to log it and earn Hasanah.</string>
     <string name="tour_pills_title">Today\'s five prayers</string>
-    <string name="tour_pills_body">Each wakt with its time. When you\'ve prayed, tap On time or Prayed to log it. Tap any row to log it late; a prayer prayed late still counts. The flame opens your streaks and your year.</string>
+    <string name="tour_pills_body">Each wakt with its time. Tap any row to log it, even late; a prayer prayed late still counts. The flame opens your streaks and your year.</string>
     <string name="tour_hasanah_title">Hasanah and rank</string>
     <string name="tour_hasanah_body">Every prayer and good deed earns Hasanah, and your rank grows with it. Tap here to see your rank in full.</string>
     <string name="tour_night_title">Night watch</string>
@@ -919,4 +918,17 @@
     <string name="topic_repentance">Repentance</string>
     <string name="topic_marriage">Marriage</string>
     <string name="topic_knowledge">Knowledge</string>
+
+    <!-- The day card, and a sign-in that lasts -->
+    <string name="day_did_it">I did this today</string>
+    <string name="day_open_deed">Open %1$s</string>
+    <string name="day_more">More about today</string>
+    <string name="day_next">Coming up</string>
+    <string name="tonight_short_eid">Tomorrow is %1$s</string>
+    <string name="tonight_short_qadr">Tonight may be Laylat al-Qadr</string>
+    <string name="tonight_short_ramadan">Tonight: taraweeh, then suhoor</string>
+    <string name="tonight_short_fast">A day to fast is next: %1$s</string>
+    <string name="account_ended">Your sign-in ended</string>
+    <string name="account_ended_body">Sign in with Google again to keep saving your history and squads. Nothing on this phone is lost.</string>
+    <string name="err_session">Couldn\'t reach your account just now. It will try again by itself.</string>
 </resources>

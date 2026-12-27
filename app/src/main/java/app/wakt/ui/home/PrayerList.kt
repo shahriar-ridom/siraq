@@ -19,7 +19,6 @@ import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -42,7 +41,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.wakt.R
 import app.wakt.core.designsystem.motion.bouncy
@@ -55,8 +53,8 @@ import app.wakt.reminders.displayName
 import app.wakt.ui.components.SunPathGlyph
 
 /**
- * The day's five prayers, one roomy row each. The running wakt opens up with its two buttons;
- * any wakt that has begun can be tapped to log it, late ones too.
+ * The day's five prayers, one roomy row each. The running wakt stands out (its
+ * buttons are under the dial); any wakt that has begun can be tapped to log it, late ones too.
  */
 @Composable
 internal fun PrayerList(
@@ -132,18 +130,7 @@ private fun PrayerRow(window: WaktWindow, status: PrayerStatus, active: Boolean,
                     }
                 }
             }
-            if (active && !status.isPrayed) {
-                Row(Modifier.padding(start = Space.m, end = Space.m, bottom = Space.m), horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                    // On time is the expected answer, so it leads and carries the solid fill.
-                    Button(onClick = { log(PrayerStatus.ON_TIME) }, modifier = Modifier.weight(1.3f).heightIn(min = 48.dp).bouncy()) {
-                        Text(stringResource(R.string.action_on_time_xp), style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center)
-                    }
-                    FilledTonalButton(
-                        onClick = { log(PrayerStatus.PRAYED) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).bouncy(),
-                        colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(containerColor = scheme.surfaceContainerLow, contentColor = scheme.primary),
-                    ) { Text(stringResource(R.string.action_prayed_xp), style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center) }
-                }
-            } else if (active) {
+            if (active && status.isPrayed) {
                 Text(
                     stringResource(if (status == PrayerStatus.ON_TIME) R.string.hero_prayed_on_time else R.string.hero_prayed),
                     style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 70.dp, end = Space.m, bottom = Space.m),

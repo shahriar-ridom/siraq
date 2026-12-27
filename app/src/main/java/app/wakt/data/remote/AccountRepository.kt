@@ -24,10 +24,12 @@ import io.github.jan.supabase.auth.status.SessionStatus
 import io.github.jan.supabase.auth.user.UserInfo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonPrimitive
 import java.security.MessageDigest
 import java.util.UUID
@@ -41,6 +43,8 @@ data class Account(
     val google: Boolean = false,
     val email: String? = null,
     val name: String? = null,
+    /** A Google sign-in the server no longer accepts: ask for it again rather than start over. */
+    val ended: Boolean = false,
 )
 
 sealed interface SignInOutcome {
@@ -67,9 +71,24 @@ class AccountRepository @Inject constructor(
 ) {
     val googleConfigured: Boolean get() = backend.isConfigured && BuildConfig.GOOGLE_WEB_CLIENT_ID.isNotBlank()
 
-    val account: StateFlow<Account> = (backend.client?.auth?.sessionStatus?.map { status ->
-        (status as? SessionStatus.Authenticated)?.session?.user.toAccount()
+    /**
+     * Who is signed in, as the person sees it. A session that is still loading, or can't be renewed
+     * without a connection, is theirs all the same, so it is read from the phone and keeps showing.
+     */
+    val account: StateFlow<Account> = (backend.client?.auth?.let { auth ->
+        combine(auth.sessionStatus, preferences.googleAccount) { status, google ->
+            when (status) {
+                is SessionStatus.Authenticated -> status.session.user.toAccount()
+                is SessionStatus.NotAuthenticated -> Account(ended = google)
+                SessionStatus.Initializing, is SessionStatus.RefreshFailure -> auth.sessionManager.loadSession()?.user.toAccount()
+            }
+        }
     } ?: flowOf(Account())).stateIn(scope, SharingStarted.Eagerly, Account())
+
+    init {
+        // Remembered beside the session, so losing one is never mistaken for a new phone.
+        scope.launch { account.filter { it.google }.collect { preferences.setGoogleAccount(true) } }
+    }
 
     /** [activityContext] must be an Activity: Credential Manager shows its sheet over it. */
     suspend fun signInWithGoogle(activityContext: Context): SignInOutcome {
@@ -87,9 +106,8 @@ class AccountRepository @Inject constructor(
 
         return try {
             val auth = backend.requireClient().auth
-            auth.awaitInitialization()
-            val before = auth.currentUserOrNull()
-            val outcome = if (before != null && before.identities.isNullOrEmpty()) {
+            val before = backend.currentUser()
+            val outcome = if (before != null && !before.toAccount().google) {
                 try {
                     auth.linkIdentityWithIdToken(Google, token) { nonce = rawNonce }
                     SignInOutcome.Linked
@@ -100,7 +118,8 @@ class AccountRepository @Inject constructor(
             } else {
                 signIn(token, rawNonce)
             }
-            auth.retrieveUserForCurrentSession(updateSession = true)
+            // Only fills in the name and email; the sign-in itself has already worked.
+            runCatching { auth.retrieveUserForCurrentSession(updateSession = true) }
             if (auth.currentUserOrNull()?.id != before?.id) sync.onAccountChanged()
             adoptGoogleName()
             syncScheduler.syncNow()
@@ -114,6 +133,7 @@ class AccountRepository @Inject constructor(
     /** Back to a fresh anonymous account. Everything logged stays on the phone. */
     suspend fun signOut() {
         val auth = backend.client?.auth ?: return
+        preferences.setGoogleAccount(false)
         runCatching { auth.signOut() }
         // signOut can fail offline; the local session is cleared either way.
         runCatching { auth.clearSession() }
@@ -159,7 +179,8 @@ class AccountRepository @Inject constructor(
 
 private fun UserInfo?.toAccount(): Account {
     if (this == null) return Account()
-    val google = identities.orEmpty().any { it.provider == "google" }
+    // Some answers leave the identities out; the account's own record of its providers doesn't.
+    val google = identities.orEmpty().any { it.provider == "google" } || appMetadata.toString().contains("\"google\"")
     fun meta(key: String) = (userMetadata?.get(key) as? JsonPrimitive)?.content?.takeIf { it.isNotBlank() }
     return Account(
         hasSession = true,

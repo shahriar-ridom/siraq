@@ -124,14 +124,14 @@ fun AccountCard(modifier: Modifier = Modifier, compact: Boolean = false, vm: Acc
                 )
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     if (compact && !signedIn) {
-                        Text(stringResource(R.string.account_banner), style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(if (state.account.ended) R.string.account_ended_body else R.string.account_banner), style = MaterialTheme.typography.bodyMedium)
                     } else {
                         Text(
-                            if (signedIn) state.account.name ?: stringResource(R.string.account_signed_in) else stringResource(R.string.account_guest),
+                            if (signedIn) state.account.name ?: stringResource(R.string.account_signed_in) else stringResource(if (state.account.ended) R.string.account_ended else R.string.account_guest),
                             style = MaterialTheme.typography.titleMedium,
                         )
                         Text(
-                            if (signedIn) state.account.email ?: stringResource(R.string.account_signed_in) else stringResource(R.string.account_guest_body),
+                            if (signedIn) state.account.email ?: stringResource(R.string.account_signed_in) else stringResource(if (state.account.ended) R.string.account_ended_body else R.string.account_guest_body),
                             style = MaterialTheme.typography.bodyMedium,
                             color = scheme.onSurfaceVariant,
                         )
