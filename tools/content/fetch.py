@@ -5,9 +5,10 @@ Nothing here edits a text. content/manifest.json records each file's publisher, 
 and SHA-256; build.py refuses to run when a file no longer matches it.
 
     python3 tools/content/fetch.py          # download everything, rewrite the manifest
+    python3 tools/content/fetch.py --topics # only refresh HadeethEnc's category lists
     python3 tools/content/fetch.py --check  # say whether a newer version is out (exit 1 if so)
 
-HadeethEnc is not downloaded here: its page says that downloading its files accepts its terms,
+HadeethEnc's texts are not downloaded here: its page says that downloading its files accepts its terms,
 so a person does that. See content/README.md.
 """
 import hashlib, json, pathlib, re, sys, time, urllib.error, urllib.request
@@ -59,12 +60,45 @@ def quranenc(key: str) -> dict:
     return next(t for t in data["translations"] if t["key"] == key)
 
 
+#: HadeethEnc's own categories: the seven main ones, shown as topics, then those that fit a
+#: day or a deed. The numbers mirror app.wakt.domain.hadith.HadithTopic.
+ROOTS = [1, 2, 3, 4, 5, 6, 7]
+FITTING = [12, 278, 457, 469, 472, 484, 486, 509, 511, 512, 513, 514, 521, 524, 525, 526, 532, 533, 551, 721, 726]
+
+
+def topics():
+    """Which hadith ids HadeethEnc files under each category. Numbers and category names only."""
+    api = "https://hadeethenc.com/api/v1"
+    names = {l: {int(c["id"]): c["title"] for c in json.loads(get(f"{api}/categories/list/?language={l}"))} for l in ("en", "bn")}
+    out = []
+    for c in ROOTS + FITTING:
+        ids = set()
+        for lang in ("en", "bn"):
+            page = 1
+            while True:
+                r = json.loads(get(f"{api}/hadeeths/list/?language={lang}&category_id={c}&page={page}&per_page=500"))
+                ids |= {int(h["id"]) for h in r["data"]}
+                if page >= int(r["meta"]["last_page"]):
+                    break
+                page += 1
+            time.sleep(0.3)
+        out.append({"id": c, "root": c in ROOTS, "en": names["en"][c], "bn": names["bn"].get(c, names["en"][c]), "hadiths": sorted(ids)})
+        print(f"category {c} {names['en'][c]}: {len(ids)}")
+    target = CONTENT / "hadeethenc/categories.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps({"source": "HadeethEnc.com", "read": time.strftime("%Y-%m-%d"), "categories": out}, ensure_ascii=False, indent=1) + "\n")
+
+
 def fetch():
     old = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     files = [f for f in old.get("files", []) if f["source"] not in ("QuranEnc.com", "Al Quran Cloud")]
     for t in QURANENC:
         about = quranenc(t["key"])
-        print({k: v for k, v in about.items() if k != "description"})
+        have = next((f for f in old.get("files", []) if f.get("key") == t["key"]), None)
+        if have and have["version"] == str(about["version"]) and (CONTENT / have["file"]).is_dir() and fingerprint(CONTENT / have["file"])[1] == have["sha256"]:
+            print(f"{t['key']}: {have['version']} is the newest")
+            files.append(have)
+            continue
         # One file per surah, each the API's answer byte for byte.
         folder = CONTENT / "quranenc" / t["key"]
         folder.mkdir(parents=True, exist_ok=True)
@@ -81,6 +115,10 @@ def fetch():
         print(f"{path}: {size:,} bytes, version {about['version']}")
     # The same Arabic edition the reader has always shown; its text is the Tanzil Project's.
     for name, url in (("arabic.json", f"{QURANCLOUD}/quran/ar.alafasy"), ("surahs.json", f"{QURANCLOUD}/surah")):
+        have = next((f for f in old.get("files", []) if f["file"] == f"alqurancloud/{name}"), None)
+        if have and (CONTENT / have["file"]).exists() and fingerprint(CONTENT / have["file"])[1] == have["sha256"]:
+            files.append(have)
+            continue
         files.append(save(f"alqurancloud/{name}", get(url), source="Al Quran Cloud", url=url, publisher="Tanzil Project", version=None, updated=None))
     MANIFEST.write_text(json.dumps({"files": files}, ensure_ascii=False, indent=1) + "\n")
 
@@ -95,15 +133,20 @@ def check() -> int:
             if not same:
                 print(f"::warning::{f['publisher']} has version {now}; the app bundles {f['version']}")
                 stale = 1
-        elif f["source"] == "HadeethEnc.com":
-            page = get(f"https://hadeethenc.com/en/check/{f['language']}/v{f['version']}").decode("utf-8", "replace")
-            newer = re.search(r"new version \(v([\d.]+)\)", page)
-            print(f"HadeethEnc {f['language']}: bundled {f['version']}, " + (f"newest {newer[1]}" if newer else "still the newest"))
-            if newer:
-                print(f"::warning::HadeethEnc {f['language']} has version {newer[1]}; the app bundles {f['version']}")
-                stale = 1
+    for p in (CONTENT / "hadeethenc").glob("*.xlsx"):
+        lang, version = re.search(r"_(bn|en)-v([\d.]+)\.xlsx$", p.name).groups()
+        page = get(f"https://hadeethenc.com/en/check/{lang}/v{version}").decode("utf-8", "replace")
+        newer = re.search(r"new version \(v([\d.]+)\)", page)
+        print(f"HadeethEnc {lang}: bundled {version}, " + (f"newest {newer[1]}" if newer else "still the newest"))
+        if newer:
+            print(f"::warning::HadeethEnc {lang} has version {newer[1]}; the app bundles {version}")
+            stale = 1
     return stale
 
 
 if __name__ == "__main__":
-    sys.exit(check() if "--check" in sys.argv else fetch())
+    if "--check" in sys.argv:
+        sys.exit(check())
+    if "--topics" not in sys.argv:
+        fetch()
+    topics()

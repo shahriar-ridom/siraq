@@ -1,0 +1,72 @@
+# For every branch but main: bring in the published texts, run the tests, and build a copy to try.
+#
+# 1. "texts" fetches a newer Quran translation if there is one, turns everything in content/ into
+#    the app's assets, checks them against the originals, and commits what changed.
+# 2. "app" runs the unit tests and builds a sandbox APK (it installs beside the real Siraq).
+#    Download it from the run's page, under Artifacts.
+name: Branch build
+
+on:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: branch-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  texts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch newer texts
+        run: python3 tools/content/fetch.py
+      - name: Build the app's text files
+        run: python3 tools/content/build.py
+      - name: Commit what changed
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content app/src/main/assets
+          git diff --cached --quiet || { git commit -m "Import published texts"; git push; }
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  app:
+    needs: texts
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.texts.outputs.sha }}
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Unit tests
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+      - name: Build the sandbox APK
+        run: ./gradlew --no-daemon :app:assembleDebug -Psandbox
+      - name: Build the release variant (unsigned)
+        run: |
+          ./gradlew --no-daemon :app:assembleRelease
+          ls -l app/build/outputs/apk/*/*.apk
+      - uses: actions/upload-artifact@v6
+        with:
+          name: siraq-sandbox
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: test-reports
+          path: app/build/reports/tests
+          retention-days: 7
