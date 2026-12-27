@@ -111,8 +111,16 @@ Tests: 80 JVM unit tests (`./gradlew :app:testDebugUnitTest`) and 9 instrumented
   - `remote/SquadSync` handles push and pull, nudges and friendly error messages.
 - `reminders/`: `AdhanScheduler` (exact alarms), receivers, `WaktNotifier` (channels, the actions Prayed / On time / Snooze, and the live Updates pill), `PrayerCheckIn`.
 - `data/quran/`: the Quran tab's data layer.
-  - `QuranRepository`: surah list, and Arabic text, translation and per-ayah audio URLs from the alquran.cloud API (`ar.alafasy` + `en.sahih` or `bn.bengali`). Every JSON response is cached in `files/quran/`. It also strips the basmala from ayah 1 (not for surahs 1 and 9), saves the last reading position in DataStore, and provides `SurahInfo.localized()` (Bangla names from `R.array.surah_names` / `surah_meanings`).
-  - `QuranFiles`: on-disk layout. Text JSON goes in `files/quran/`, audio in `files/quran/audio/<surah>/<ayah>.mp3`. A `.complete` marker means a surah finished downloading.
+  - `QuranText`: reads the surah list, Arabic text, translations and notes from `assets/quran`. Pure (takes an opener), so `QuranTextTest` compares every ayah with `content/`. Strips the basmala from ayah 1 at display (not for surahs 1 and 9) and builds each recitation address from the ayah's number, 1 to 6236.
+  - `QuranRepository`: serves that text off the main thread, saves the last reading position in DataStore, downloads recitation files, and deletes the text JSON that older versions fetched. `SurahInfo.localized()` gives Bangla names from `R.array.surah_names` / `surah_meanings`.
+  - `QuranFiles`: on-disk layout of downloads: `files/quran/audio/<surah>/<ayah>.mp3`. A `.complete` marker means a surah finished downloading.
+- Bundled texts (`content/`, `tools/content/`): the publishers' files stay untouched in `content/`; `build.py` turns them into assets and fails on any difference. Never edit a text by hand: report errors to the publisher and take their next version. See `content/README.md`.
+- Hadith (`domain/hadith/`, `data/hadith/`, `ui/hadith/`):
+  - `HadithGuide`: pure, unit-tested. Builds the day's deck of 12: one hadith for the occasion (`DayGuide.occasions`), up to three for what was logged in the last 7 days, then everyday ones from the source's "Virtues and Manners". Which hadith fits what is HadeethEnc's own category numbers. Only hadiths the source grades sahih or hasan, and short enough (450 letters) to show whole.
+  - `HadithText` / `HadithRepository`: `assets/hadith`, split over 64 files by id. With no files, everything about hadith stays hidden; debug builds use `src/debug/assets/hadith_sample` (placeholder text).
+  - `HadithCard` on Today (pager plus arrow buttons), `HadithScreen` (`HadithRoute(open)`: list, search, topics, reader).
+  - `reminders/DailyHadith.kt`: optional notification about 10 AM through WorkManager (`dailyHadith`, off by default), channel `daily_hadith_v1`.
+- Settings → Help → Sources lists every bundled text with its publisher and version.
   - `RecitationPlayer`: a `@Singleton` MediaController client for `RecitationService`. It exposes a `PlaybackState` flow (surah, ayah index, playing, buffering, failed) and plays local files when they exist, else streams.
   - `QuranDownloads` + `QuranDownloadWorker`: a download queue persisted in `files/quran/download_queue.txt`. One unique WorkManager job (`quran_downloads`, `APPEND_OR_REPLACE`) works through it one surah at a time, 4 ayahs in parallel, as a foreground `dataSync` job.
 - `playback/RecitationService.kt`: Media3 `MediaSessionService` with ExoPlayer, speech audio focus, pause on headphone unplug, network wake lock. Media3 posts the media notification. Tapping it sends `ACTION_OPEN_QURAN`, which opens the Quran tab.
@@ -185,8 +193,8 @@ Tests: 80 JVM unit tests (`./gradlew :app:testDebugUnitTest`) and 9 instrumented
   - The squad goal card stayed in Bangla. The cause was that `SquadSync` cached a translated `goal_title`. Fix: a new `goal_kind` column (Room auto-migration 3 → 4); `CoopGoalCard` builds the title from it. `goal_title` is kept only as a fallback for rows not yet re-synced.
   - The squad season label stayed in Bangla, because `SquadsViewModel` survives the locale change. Fix: the state now holds `seasonId`, and the screen formats it.
 - **Quran tab** (bottom bar: Today, Quran, Squads, Deeds):
-  - Content comes from api.alquran.cloud (free, no key). Recitation is Mishary Alafasy at 128 kbps, verse by verse, from `cdn.islamic.network`.
-  - The translation follows the app language: Saheeh International in English, Muhiuddin Khan in Bangla. Switching language while reading reloads the open surah.
+  - Text and translations are bundled. Recitation is Mishary Alafasy at 128 kbps, verse by verse, from `cdn.islamic.network`.
+  - The translation follows the app language: Noor International Center in English, Rowwad in Bangla, credited under the surah name. Switching language while reading reloads the open surah.
   - Bangla mode also shows Bangla surah names and meanings (typed by hand; see open items) and Bengali digits. Search accepts Bangla names and Bengali digits.
   - The reader highlights and auto-scrolls to the ayah being recited. Scroll position is saved, so the Continue reading card resumes at the last ayah in view.
   - Arabic uses `TextAlign.Right` + RTL text direction. `TextAlign.End` resolved to the left.
@@ -195,7 +203,7 @@ Tests: 80 JVM unit tests (`./gradlew :app:testDebugUnitTest`) and 9 instrumented
   - Each surah row and the reader header have a button that cycles: download, queued (clock), downloading (progress ring), downloaded (tick).
   - Tap a queued or downloading surah to cancel it. Tap a tick to delete, after a confirm.
   - "Download all" under the search box asks first, then queues every unsaved surah in order. While the queue runs it turns into "Cancel downloads".
-  - A download saves both translations, so a saved surah reads offline in either language.
+  - Downloads are for recitation only; the text always reads offline.
   - Notification channel `quran_download_v1`, LOW importance, public visibility:
     - progress notification, id 40: surah name, percent, how many surahs remain, and a Cancel action (WorkManager cancel intent);
     - "finished" notification, id 41.

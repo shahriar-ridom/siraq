@@ -27,6 +27,9 @@ jobs:
         with:
           ref: ${{ github.event.release.tag_name }}
 
+      - name: Check the texts against the published originals
+        run: python3 tools/content/build.py --check
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin

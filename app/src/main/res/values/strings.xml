@@ -816,7 +816,7 @@
     <string name="tour_heatmap_title">Your year of salah</string>
     <string name="tour_heatmap_body">One square a day: the deeper the colour, the fuller the day. Tap any day to see what you logged.</string>
     <string name="tour_quran_title">Quran</string>
-    <string name="tour_quran_body">Read any surah with translation and listen to the recitation, even with the screen off. Download surahs to read offline.</string>
+    <string name="tour_quran_body">Read any surah with its translation, no connection needed, and listen to the recitation, even with the screen off.</string>
     <string name="tour_dhikr_title">Dhikr</string>
     <string name="tour_dhikr_body">A tasbih counter you can feel, with the adhkar after salah and before sleep, and a library of duas.</string>
     <string name="tour_deeds_title">Deeds</string>

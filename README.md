@@ -63,8 +63,14 @@ Siraq is a native Android app built with Kotlin and Jetpack Compose (Material 3 
 - See each other's week, work on a shared goal, and send a gentle reminder before a wakt ends.
 
 **Quran**
-- Every surah with translation (English or Bangla) and recitation.
+- Every surah with translation (English or Bangla) and the translator's notes, all inside the app, so reading needs no connection.
+- Recitation by Mishary Alafasy, streamed or downloaded.
 - Background playback with media controls; download single surahs or all of them for offline use.
+
+**Hadith**
+- A card on Today with a few hadiths each day, picked by the date (Friday, Ramadan, fasting days…) and by what you logged this week. Swipe or use the arrows for another. The choice is made on the phone.
+- A hadith section with search, topics, grades and explanations, and an optional daily notification.
+- These appear once HadeethEnc's files are added; see [content/README.md](content/README.md).
 
 **Dhikr**
 - A tasbih counter with haptic feedback, the adhkar after salah and before sleep, and a library of duas.
@@ -264,7 +270,9 @@ app/src/main/java/app/wakt/
     └── components/     Shared components (account card, cards, pop-ups)
 supabase/               Migrations, local config
 docs/                   Website (GitHub Pages): home, privacy policy, terms
-.github/workflows/      Release workflow
+content/                Published Quran and hadith texts, untouched (see content/README.md)
+tools/content/          Scripts that fetch them and build the app's text files
+.github/workflows/      Branch build, weekly text check and release workflows
 ```
 
 ## How it works
@@ -330,4 +338,11 @@ Siraq is free software, released under the [GNU General Public License v3.0](LIC
 
 You may use, study, share and modify it. If you distribute the app or a modified version of it, you must release your source code under the same licence and keep the copyright notices.
 
-The Quran text, translations and recitations the app loads come from [Al Quran Cloud](https://alquran.cloud) and remain under their own terms.
+The licence covers Siraq's code. It does not cover the Quran, hadith and dua texts in `content/` and `app/src/main/assets/`, which keep their publishers' conditions: they may be passed on free of charge, unchanged, with the source and version named.
+
+- Bangla translation of the Quran: Rowwad Translation Center. Source: [QuranEnc.com](https://quranenc.com)
+- English translation of the Quran: Noor International Center. Source: [QuranEnc.com](https://quranenc.com)
+- Arabic text: [Tanzil Project](https://tanzil.net), from [Al Quran Cloud](https://alquran.cloud), which also serves the recitation
+- Hadiths, once added: [HadeethEnc.com](https://hadeethenc.com)
+
+Versions are in `content/manifest.json` and in the app under Settings → Sources.

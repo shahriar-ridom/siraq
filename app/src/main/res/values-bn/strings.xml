@@ -1020,7 +1020,7 @@
     <string name="tour_heatmap_title">আপনার নামাজের বছর</string>
     <string name="tour_heatmap_body">দিনে একটি ঘর: রং যত গাঢ়, দিন তত পূর্ণ। কী লগ করেছেন দেখতে যেকোনো দিনে চাপুন।</string>
     <string name="tour_quran_title">কুরআন</string>
-    <string name="tour_quran_body">অনুবাদসহ যেকোনো সূরা পড়ুন আর তিলাওয়াত শুনুন, স্ক্রিন বন্ধ থাকলেও। অফলাইনে পড়তে সূরা ডাউনলোড করুন।</string>
+    <string name="tour_quran_body">অনুবাদসহ যেকোনো সূরা পড়ুন, ইন্টারনেট লাগবে না। তিলাওয়াতও শুনুন, স্ক্রিন বন্ধ থাকলেও।</string>
     <string name="tour_dhikr_title">জিকির</string>
     <string name="tour_dhikr_body">হাতে অনুভব করা যায় এমন তাসবিহ কাউন্টার, নামাজের পর ও ঘুমের আগের জিকিরসহ, আর দোয়ার সংগ্রহ।</string>
     <string name="tour_deeds_title">আমল</string>

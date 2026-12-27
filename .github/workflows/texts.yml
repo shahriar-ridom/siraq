@@ -1,0 +1,22 @@
+# Tells you when a publisher has a newer version of a bundled Quran or hadith text. The run fails
+# (and GitHub mails you) when one is out; take it with tools/content/fetch.py on a branch.
+name: Check for newer texts
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays, 10 AM in Dhaka
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tools/content/build.py --check
+      - run: python3 tools/content/fetch.py --check
